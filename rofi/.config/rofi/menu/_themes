@@ -225,12 +225,14 @@ set_tmux() {
 
   # Statusline
   replace_var "$tmux_themes" "STATUSLINE_FG" "$(theme_get tmux_statusline_fg)"
+  replace_var "$tmux_themes" "STATUSLINE_FG_BRIGHT" "$(theme_get tmux_statusline_fg_bright)"
   replace_var "$tmux_themes" "STATUSLINE_BG" "$(theme_get tmux_statusline_bg)"
   replace_var "$tmux_themes" "STATUSLINE_BG_MESSAGE" "$(theme_get tmux_message_bg)"
   replace_var "$tmux_themes" "TMUX_VISUAL_BG" "$(theme_get tmux_visual_bg)"
 
   # Base colors
-  replace_var "$tmux_themes" "RED" "$GET_RED"
+  # replace_var "$tmux_themes" "RED" "$GET_RED"
+  replace_var "$tmux_themes" "RED" "$(theme_get tmux_red_fg)"
   replace_var "$tmux_themes" "BLUE" "$GET_BLUE"
   replace_var "$tmux_themes" "WHITE" "$GET_WHITE"
   replace_var "$tmux_themes" "GREEN" "$GET_GREEN"
@@ -251,7 +253,7 @@ set_herdr() {
   sleep 1
 
   # General
-  replace_var "$herdr_theme" "accent" "$(theme_get tmux_statusline_fg)"
+  replace_var "$herdr_theme" "accent" "$(theme_get tmux_tab_active_bg)"
 
   # Text
   replace_var "$herdr_theme" "subtext0" "$(theme_get tmux_statusline_fg)" # confirmed: inactive workspace names (not the line)

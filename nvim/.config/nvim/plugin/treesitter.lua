@@ -107,69 +107,82 @@ add {
 }
 
 local base_colorscheme = {
-  lackluster = {
-    kitty = {
-      treesittercontext_alter = 0.4,
-      -- snacksindentscope_alter = ,
-    },
-  },
+  -- lackluster = {
+  --   kitty = {
+  --     treesittercontext_alter = 0.4,
+  --     -- snacksindentscope_alter = ,
+  --   },
+  -- },
   ["ef-cherie"] = {
     kitty = {
-      snacksindentscope_alter = 0.8,
+      snacksindentscope_alter = -0.3,
     },
   },
-  gruvbox = {
-    kitty = {
-      snacksindentscope_alter = 0.25,
-    },
-  },
-  ["ef-dream"] = {
-    kitty = {
-      snacksindentscope_alter = 0.2,
-    },
-    ["ghostty-cairo"] = {
-      snacksindentscope_alter = 0.95,
-    },
-  },
-  imli = {
-    kitty = {
-      snacksindentscope_alter = 0.15,
-    },
-  },
+  -- gruvbox = {
+  --   kitty = {
+  --     snacksindentscope_alter = 0.25,
+  --   },
+  -- },
+  -- ["ef-dream"] = {
+  --   kitty = {
+  --     snacksindentscope_alter = 0.2,
+  --   },
+  --   ["ghostty-cairo"] = {
+  --     snacksindentscope_alter = 0.95,
+  --   },
+  -- },
+  -- imli = {
+  --   kitty = {
+  --     snacksindentscope_alter = 0.15,
+  --   },
+  -- },
+  -- kanagawa = {
+  --   ["ghostty-cairo"] = {
+  --     snacksindentscope_alter = 0.7,
+  --   },
+  -- },
   jellybeans = {
     kitty = {
-      snacksindentscope_alter = 0.3,
+      snacksindentscope_alter = -0.15,
     },
   },
-  techbase = {
-    kitty = {
-      snacksindentscope_alter = 0.3,
-    },
-    ["ghostty-cairo"] = {
-      snacksindentscope_alter = 0.77,
-    },
-  },
+  -- techbase = {
+  --   kitty = {
+  --     snacksindentscope_alter = 0.3,
+  --   },
+  --   ["ghostty-cairo"] = {
+  --     snacksindentscope_alter = 0.77,
+  --   },
+  -- },
   vscode = {
-    kitty = {
-      snacksindentscope_alter = 0.2,
+    ["ghostty-cairo"] = {
+      snacksindentscope_alter = -0.18,
     },
   },
-  zenburn = {
+  matrix = {
     kitty = {
-      snacksindentscope_alter = 0.1,
+      snacksindentscope_alter = -0.2,
     },
     ["ghostty-cairo"] = {
-      snacksindentscope_alter = 0.4,
+      snacksindentscope_alter = -0.3,
+    },
+  },
+  catppuccin = {
+    kitty = {
+      snacksindentscope_alter = 1,
+    },
+    ["ghostty-cairo"] = {
+      snacksindentscope_alter = 2,
     },
   },
   default = {
     kitty = {
       treesittercontext_alter = 0.15,
-      snacksindentscope_alter = 0.35,
+      snacksindentscope_alter = -0.25,
     },
     ["ghostty-cairo"] = {
       treesittercontext_alter = 0.1,
-      snacksindentscope_alter = 0.9,
+      snacksindentscope_alter = -0.25,
     },
   },
 }
@@ -200,7 +213,7 @@ local function resolve_col_scope(colorscheme)
   return col1, col2
 end
 
-local treesittercontext_alter, snacksindentscope_alter = resolve_col_scope(vim.g.colorscheme)
+local _, snacksindentscope_alter = resolve_col_scope(vim.g.colorscheme)
 
 add_on_event("UIEnter", {
   {
@@ -217,7 +230,7 @@ add_on_event("UIEnter", {
                 bg = {
                   from = "StatusLineTheme",
                   attr = "bg",
-                  alter = treesittercontext_alter,
+                  -- alter = treesittercontext_alter,
                 },
               },
             },
@@ -256,7 +269,7 @@ add_on_event("UIEnter", {
             },
             {
               SnacksIndentScope = {
-                fg = { from = "TreesitterContext", attr = "bg", alter = snacksindentscope_alter },
+                fg = { from = "WinSeparator", attr = "fg", alter = snacksindentscope_alter },
                 bg = "NONE",
               },
             },

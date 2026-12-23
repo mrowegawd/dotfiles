@@ -81,10 +81,10 @@ end
 -- ╎ Filter ╎
 -- └╌╌╌╌╌╌╌╌┘
 M.filter_by_tags = function()
-  tags().get_tags()
+  tags().match_tags()
 end
 M.last_filter_by_tags = function()
-  tags().get_tags(true)
+  tags().match_tags(true)
 end
 
 -- ┌╌╌╌╌╌╌╌╌┐
@@ -115,8 +115,12 @@ end
 M.remove_repeater_todo = function(opts)
   todo().remove_repeater_todo(opts)
 end
-M.toggle_agenda_dir = function()
-  todo().toggle_agenda_dir(true)
+---@param is_global boolean?
+---@param is_local boolean?
+M.toggle_agenda_dir = function(is_global, is_local)
+  is_global = is_global or false
+  is_local = is_local or false
+  todo().toggle_agenda_dir(true, is_global, is_local)
 end
 
 return M

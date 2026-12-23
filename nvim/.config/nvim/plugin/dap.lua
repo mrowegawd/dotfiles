@@ -651,22 +651,22 @@ local cmds = {
   --stylua: ignore
   { "<Leader>dl", function() dap.run_last() end, "run last" },
   --stylua: ignore
-  { "<Leader>dbb", function() dap.toggle_breakpoint() end, "toggle breakpoint" },
+  { "<Leader>db", function() dap.toggle_breakpoint() end, "toggle breakpoint" },
   --stylua: ignore
-  { "<Leader>dbC", function() dap.clear_breakpoints() end, "clear all breakpoint" },
+  { "<Leader>dC", function() dap.clear_breakpoints() end, "clear all breakpoint" },
   --stylua: ignore
-  { "<Leader>dbc", set_breakpoint_conditional, "conditional breakpoint" },
+  { "<Leader>dBB", set_breakpoint_conditional, "conditional breakpoint" },
   --stylua: ignore
-  { "<Leader>dbl", set_log_point,"set log breakpoint" },
+  { "<Leader>dBL", set_log_point,"set log breakpoint" },
   --stylua: ignore
-  { "<Leader>dbf", function() fzf.dap_breakpoints() end, "list breakpoints (fzflua)" },
+  { "<Leader>df", function() fzf.dap_breakpoints() end, "list breakpoints (fzflua)" },
   --stylua: ignore
   { "<Leader>dn", safe_continue, "run/start/continue" },
   { "<Leader>dR", recover_dap, "recovery session & adapter" },
   { "<Leader>dK", kill_all_known_adapter_ports, "kill all known adapter ports" },
   { "<Leader>dS", dap_status, "check status session & port" },
   --stylua: ignore
-  { "<Leader>dC", quit_dap, "quit/close" },
+  { "<Leader>dQ", quit_dap, "quit/close" },
   --stylua: ignore
   { "<S-Down>", function() if has_session() then dap.down() else move_line(vim.v.count1) end end, "step down (stack)" },
   --stylua: ignore

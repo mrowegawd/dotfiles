@@ -705,27 +705,6 @@ resolve_from_attribute = function(hl, attr)
     end
   end
 
-  -- 2. opacity: blend toward a background highlight group
-  --    1.0 → fully source color
-  --    0.0 → fully background color
-  if hl.opacity ~= nil then
-    if type(hl.opacity) ~= "number" or hl.opacity < 0 or hl.opacity > 1 then
-      notify_warn(
-        string.format(
-          "opacity: value must be a number between 0.0 and 1.0, got %s (%s). Field skipped.\n"
-            .. "  0.0 = fully background, 1.0 = fully source color\n"
-            .. "  Example: opacity = 0.7",
-          type(hl.opacity),
-          vim.inspect(hl.opacity)
-        ),
-        "Highlight: opacity"
-      )
-    else
-      local bg = resolve_opacity_bg(hl)
-      colour = M.blend(colour, bg, hl.opacity)
-    end
-  end
-
   -- 3. transparency: blend toward an explicit target color
   --    1.0 → fully source color
   --    0.0 → fully target color
@@ -792,6 +771,27 @@ resolve_from_attribute = function(hl, attr)
     end
   end
 
+  -- 2. opacity: blend toward a background highlight group
+  --    1.0 → fully source color
+  --    0.0 → fully background color
+  if hl.opacity ~= nil then
+    if type(hl.opacity) ~= "number" or hl.opacity < 0 or hl.opacity > 1 then
+      notify_warn(
+        string.format(
+          "opacity: value must be a number between 0.0 and 1.0, got %s (%s). Field skipped.\n"
+            .. "  0.0 = fully background, 1.0 = fully source color\n"
+            .. "  Example: opacity = 0.7",
+          type(hl.opacity),
+          vim.inspect(hl.opacity)
+        ),
+        "Highlight: opacity"
+      )
+    else
+      local bg = resolve_opacity_bg(hl)
+      colour = M.blend(colour, bg, hl.opacity)
+    end
+  end
+
   return colour
 end
 
@@ -813,12 +813,6 @@ function M.set(ns, name, opts)
   if type(ns) == "string" and type(name) == "table" then
     opts, name, ns = name, ns, 0
   end
-
-  vim.validate {
-    opts = { opts, "table" },
-    name = { name, "string" },
-    ns = { ns, "number" },
-  }
 
   local hl = opts.clear and {} or M.get_hl_as_hex { name = opts.inherit or name }
 

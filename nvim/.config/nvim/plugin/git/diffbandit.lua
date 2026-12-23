@@ -9,50 +9,95 @@ add {
     src = "CoreyKaylor/diffbandit.nvim",
     lazy = true,
     opts = function()
-      -- local H = lazy "utils.highlights"
-      -- H.plugin("DiffviewHiCol", {
-      --   theme = {
-      --     ["*"] = {
-      --       { DiffBanditAdd = { inherit = "diffAdded", fg = "NONE" } },
-      --       { DiffBanditSignAdd = { inherit = "DiffBanditAdd" } },
-      --       { DiffBanditConnectorAdd = { inherit = "DiffBanditAdd" } },
-      --
-      --       { DiffBanditSignChange = { inherit = "diffChanged", fg = "NONE" } },
-      --       { DiffBanditChangeLeft = { inherit = "DiffBanditSignChange" } },
-      --       { DiffBanditChangeRight = { inherit = "DiffBanditSignChange" } },
-      --       { DiffBanditConnectorChange = { inherit = "DiffBanditSignChange" } },
-      --       { DiffBanditLineNumberRightChange = { inherit = "DiffBanditSignChange" } },
-      --       { DiffBanditLineNumberLeftChange = { inherit = "DiffBanditSignChange" } },
-      --
-      --       { DiffBanditChangeEmphasis = { inherit = "DiffText" } },
-      --       --
-      --       -- { DiffBanditDelete = { inherit = "diffRemoved" } },
-      --       -- { DiffBanditConnectorDelete = { inherit = "diffRemoved" } },
-      --     },
-      --   },
-      -- })
+      local H = require "utils.highlights"
+      H.plugin("DiffBanditHiCol", {
+        theme = {
+          ["*"] = {
+            -- { DiffBanditAdd = { inherit = "diffAdded", fg = "NONE" } },
+            -- { DiffBanditSignAdd = { inherit = "DiffBanditAdd" } },
+            -- { DiffBanditConnectorAdd = { inherit = "DiffBanditAdd" } },
+            --
+            -- { DiffBanditSignChange = { inherit = "diffChanged", fg = "NONE" } },
+            -- { DiffBanditChangeLeft = { inherit = "DiffBanditSignChange" } },
+            -- { DiffBanditChangeRight = { inherit = "DiffBanditSignChange" } },
+            -- { DiffBanditConnectorChange = { inherit = "DiffBanditSignChange" } },
+            -- { DiffBanditLineNumberRightChange = { inherit = "DiffBanditSignChange" } },
+            -- { DiffBanditLineNumberLeftChange = { inherit = "DiffBanditSignChange" } },
+            --
+            --
+            -- { DiffBanditChangeEmphasis = { inherit = "DiffText" } },
+
+            -- { DiffBanditSplit = { fg = { from = "WinSepearator", attr = "fg" } } },
+            -- { DiffBanditHiddenSplit = { inherit = "WinSepearator" } },
+
+            { DiffBanditSplit = { fg = { from = "WinSeparator", attr = "fg" } } },
+            { DiffBanditHiddenSplit = { fg = { from = "DiffBanditSplit", attr = "fg" } } },
+            --
+            -- { DiffBanditDelete = { inherit = "diffRemoved" } },
+            -- { DiffBanditConnectorDelete = { inherit = "diffRemoved" } },
+          },
+        },
+      })
       return {
+        navigation = {
+          -- Hunk jumps in the diff view and from the commit panel. They step from
+          -- the cursor once it has moved off the last hunk jumped to.
+          hunk_keys = {
+            next = "<C-n>",
+            prev = "<C-p>",
+          },
+          document_keys = {
+            top = "[d",
+            bottom = "]d",
+          },
+          snap_key = "]s",
+          close_key = "<Leader>bk",
+          -- help_key = "g?",
+          -- Open the file in a new tab: from the diff at the cursor line, from the
+          -- commit panel at the active hunk. A review opens the working-tree file.
+          open_file_key = { "<Leader>oe", "<Leader>ov" },
+          -- open_file_cmd = "tabedit",
+          -- prompt_message = "Reached final change in this diff. Open next file with changes?",
+          -- on_request_next_file = nil,
+        },
         git = {
           file_keys = {
             next = "gn",
             prev = "gp",
           },
-          panel = {
-            staged_indicator = {
-              unstaged = "□",
-              partial = "◧",
-              staged = "▣",
+          log_keys = {
+            next = "<a-n>", -- older (down the log)
+            prev = "<a-p>", -- newer (up the log)
+            toggle_dock = "q",
+            focus_dock = "L",
+          },
+          log = {
+            follow = false,
+            keys = {
+              toggle_details = "K",
+              refresh = "<C-x>R",
+              focus_diff = "<Tab>",
+              focus_panel = "<a-e>",
             },
+          },
+          panel = {
             keys = {
               toggle_stage = "<Leader>gs",
               focus_diff = "<CR>",
-              focus_panel = "<Leader>op",
+              focus_panel = "<a-e>",
               focus_commit = "cc",
-              file_actions = "<Leader>ca",
-              toggle_amend = "<Leader>gA",
+              file_actions = "a",
+              toggle_amend = "<Space>",
+              toggle_view = "<S-Tab>",
+              toggle_dir = { "<Tab>", "za" },
               refresh = "<C-x>R",
-              toggle_panel = "<Leader>oo",
+              toggle_panel = "<a-e>",
               close = "<Leader>bk",
+              -- Scroll the previewed diff half a page without leaving the panel
+              -- (a count scrolls that many half pages). The scroll lock moves the
+              -- other pane.
+              scroll_diff_down = "J",
+              scroll_diff_up = "K",
             },
           },
         },
@@ -127,10 +172,15 @@ end, { desc = "Git: asdf [diffbandit]" })
 
 UtilKey.nnoremap("<Leader>gdl", function()
   load_diffbandit()
-  vim.cmd.DiffBanditGitLog()
+  vim.cmd "DiffBandit log"
 end, { desc = "Git: open log [diffbandit]" })
+
+UtilKey.nnoremap("<Leader>gdd", function()
+  load_diffbandit()
+  vim.cmd "DiffBandit menu"
+end, { desc = "Git: menu [diffbandit]" })
 
 UtilKey.nnoremap("<Leader>gdo", function()
   load_diffbandit()
-  vim.cmd.DiffBanditGit()
+  vim.cmd "DiffBandit git"
 end, { desc = "Git: open git [diffbandit]" })

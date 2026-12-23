@@ -390,6 +390,7 @@ local servers = {
 }
 
 add {
+  { src = "ray-x/lsp_signature.nvim", opts = {} },
   { src = "mason-org/mason.nvim" },
   { src = "mason-org/mason-lspconfig.nvim" },
   { src = "WhoIsSethDaniel/mason-tool-installer.nvim" },

@@ -60,6 +60,8 @@ M.base_mapping_clue = {
 
   --- GLOBAL <C-x>..
   { "<C-x>g", group = "git:commands" },
+  { "<C-x>F", group = "filter" },
+  { "<C-x><C-g>", group = "jump" },
   { "<C-x>u", group = "toggle:commands" },
   { "<C-x>l", group = "lsp:commands" },
   { "<C-x>o", group = "open", icon = { icon = "󰏌", color = "magenta" } },

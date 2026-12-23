@@ -69,7 +69,7 @@ local function call_overlook(is_grep)
   is_grep = is_grep or false
 
   return function(selected)
-    if not selected then
+    if not selected or vim.tbl_isempty(selected) then
       return
     end
 
@@ -114,11 +114,14 @@ add {
     src = "ibhagwan/fzf-lua",
     opts = function()
       local actions = lazy "fzf-lua.actions"
+      local utils = lazy "fzf-lua.utils"
+
       return {
         { "border-fused", "hide" },
         -- Make stuff better combine with the editor.
         fzf_colors = {
           fg = { "fg", "FzfLuaFilePart" },
+          -- fg = { "fg", "FzfLuaNormal" },
           bg = { "bg", "FzfLuaNormal" },
           ["fg+"] = { "fg", "FzfLuaSel" },
           ["bg+"] = { "bg", "FzfLuaSel" },
@@ -497,6 +500,87 @@ add {
               noclose = false,
               desc = "peek-file",
               header = "peek-file",
+            },
+            ["alt-o"] = {
+              fn = function(_, opts)
+                local base_cmd = opts.__call_opts._user_rg_base_cmd or opts._cmd or opts.cmd
+
+                local function do_input()
+                  vim.ui.input({
+                    prompt = "Fzf-lua rg glob opts: ",
+                    default = opts.__call_opts._user_rg_glob_opts_curr,
+                  }, function(input)
+                    if input == nil then
+                      opts.__call_fn(vim.tbl_deep_extend("keep", {
+                        resume = true,
+                        _user_rg_base_cmd = base_cmd,
+                      }, opts.__call_opts))
+                      return
+                    end
+
+                    opts.__call_opts._user_rg_glob_opts_curr = input
+                    local cmd = base_cmd
+                    if input and #vim.fn.trim(input) > 0 then
+                      cmd = utils.toggle_cmd_flag(base_cmd, input, true)
+                    end
+
+                    opts.__call_fn(vim.tbl_deep_extend("keep", {
+                      cmd = cmd,
+                      resume = true,
+                      _user_rg_base_cmd = base_cmd,
+                    }, opts.__call_opts))
+                  end)
+                end
+
+                vim.schedule(do_input)
+              end,
+              desc = "set-rg-opts",
+              header = function(opts)
+                local rg_user_opts = opts.__call_opts._user_rg_glob_opts_curr
+                if opts.cmd and rg_user_opts ~= nil and opts.cmd:match(utils.lua_regex_escape(rg_user_opts)) then
+                  return "Globs [" .. rg_user_opts .. "]"
+                else
+                  return "Globs []"
+                end
+              end,
+            },
+            ["alt-r"] = {
+              fn = function(_, opts)
+                local o = vim.tbl_deep_extend("keep", {
+                  cmd = utils.toggle_cmd_flag(opts._cmd or opts.cmd, "--fixed-strings"),
+                  resume = true,
+                }, opts.__call_opts or {})
+                opts.__call_fn(o)
+              end,
+              desc = "toggle-fixed-strings",
+              header = function(opts)
+                local flag = "--fixed-strings"
+                local cmd = opts.cmd or opts._cmd
+                if cmd and cmd:match(utils.lua_regex_escape(flag)) then
+                  return "[ ] Regex"
+                else
+                  return "[x] Regex"
+                end
+              end,
+            },
+            ["alt-c"] = {
+              fn = function(_, opts)
+                local o = vim.tbl_deep_extend("keep", {
+                  cmd = utils.toggle_cmd_flag(opts._cmd or opts.cmd, "--ignore-case"),
+                  resume = true,
+                }, opts.__call_opts or {})
+                opts.__call_fn(o)
+              end,
+              desc = "toggle-ignore-case",
+              header = function(opts)
+                local flag = "--ignore-case"
+                local cmd = opts.cmd or opts._cmd
+                if cmd and cmd:match(utils.lua_regex_escape(flag)) then
+                  return "[ ] Case-sensitive"
+                else
+                  return "[x] Case-sensitive"
+                end
+              end,
             },
             ["ctrl-x"] = {
               fn = function()

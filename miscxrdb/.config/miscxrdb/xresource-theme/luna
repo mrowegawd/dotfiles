@@ -29,7 +29,7 @@
 *.color7:       #c7c7c7
 *.color15:      #f0f0f0
 
-*.color16:      #e19067
+*.color16:      #8b6f9c
 
 ! Opsional: urxvt
 URxvt*highlightColor:      #384048

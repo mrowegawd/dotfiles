@@ -1,0 +1,30 @@
+*background:        #000000
+*foreground:        #d0d8d0
+
+*color0:            #000000
+*color1:            #ff5c5c
+*color2:            #20c84a
+*color3:            #ffb000
+*color4:            #6cb6ff
+*color5:            #c792ea
+*color6:            #39d0dd
+*color7:            #d0d8d0
+*color8:            #8b949e
+*color9:            #ff5c5c
+*color10:           #00ff41
+*color11:           #e6db74
+*color12:           #7cc7e8
+*color13:           #ff79c6
+*color14:           #39d0dd
+*color15:           #e0ffe8
+
+*color16:           #20c84a
+
+*cursorColor:       #00ff41
+*cursorColor2:      #000000
+
+*highlightColor:    #0a4d1c
+*highlightTextColor:#e0ffe8
+
+*colorBD:           #00ff41
+*colorUL:           #7dffa0

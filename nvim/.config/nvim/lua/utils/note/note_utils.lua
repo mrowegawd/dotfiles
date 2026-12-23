@@ -81,11 +81,11 @@ function M.extract_str_title(selected, filename, is_global)
   if is_global then
     lnum = tonumber(sel_slice[2]) or 1
     col = tonumber(sel_slice[3]) or 1
-    title_str = sel_slice[4]:gsub("*", "") or ""
+    title_str = (sel_slice[4]:gsub("*", "") or "") .. ((sel_slice[5] and ": " .. sel_slice[5]) or "")
   else
     lnum = tonumber(sel_slice[1]) or 1
     col = tonumber(sel_slice[2]) or 1
-    title_str = sel_slice[3]:gsub("*", "") or ""
+    title_str = (sel_slice[3]:gsub("*", "") or "") .. ((sel_slice[5] and ": " .. sel_slice[5]) or "")
   end
 
   local file_opts = {

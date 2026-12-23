@@ -23,17 +23,17 @@ add_local_or_remote {
         auto_refresh = false, -- use `R` to refresh it
         follow = false,
         win = { position = "bottom", relative = "win" },
-        -- preview = {
-        --   type = "float", -- can use: type = "split", relative = "win", position = "right",
-        --   scratch = true,
-        --   border = "rounded",
-        --   title = " Trouble Preview - [P] to disable it  ",
-        --   title_pos = "center",
-        --   size = { width = 0.6, height = 0.5 },
-        --   wo = {
-        --     winhighlight = "Normal:NormalFloat,CursorLine:CursorLineFloat",
-        --   },
-        -- },
+        preview = {
+          type = "float", -- can use: type = "split", relative = "win", position = "right",
+          scratch = true,
+          border = "rounded",
+          title = " Trouble Preview - [P] to disable it  ",
+          title_pos = "center",
+          size = { width = 0.6, height = 0.5 },
+          wo = {
+            winhighlight = "Normal:NormalFloat,CursorLine:CursorLineFloat",
+          },
+        },
 
         icons = {
           kinds = {

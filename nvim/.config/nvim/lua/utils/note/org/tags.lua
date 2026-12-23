@@ -3,260 +3,108 @@ local M = {}
 local lazy = require("utils.plugin").require_lazy
 
 local Log = lazy "utils.log"
-
+local orgagenda = lazy "org.agenda"
 local Fzflua = lazy "fzf-lua"
 
--- Stores the last state for each custom picker
-local last_state = {}
+local selected_tag, state_name = {}, {}
 
-local selected_tag = {}
+local function cache_tags(stat_name)
+  if not state_name[stat_name] then
+    state_name[stat_name] = {
+      val = {},
+      tags = {},
+      match_tag = "",
+    }
+  end
+  return state_name[stat_name]
+end
 
-local state_name = {
-  ["search tags"] = true,
-  ["insert tags"] = true,
-}
-
-local contents_tags = { val = {}, tags = {} }
-
-local function resume_picker(name)
-  local s = last_state[name]
+---@param stat_name "search tags" | "insert tags"
+local function __resume_picker(stat_name)
+  local s = cache_tags(stat_name)
   if not s then
-    Log.warn("No cache for picker: `" .. name .. "`")
+    Log.warn("No cache for picker: `" .. stat_name .. "`")
     return
   end
-  s.opts.resume = true
-  Fzflua.fzf_exec(s.contents, s.opts)
+  if s.match_tag then
+    orgagenda.open_tags(s.match_tag)
+  end
+end
+
+---@param select_from_picker table
+---@return string | nil
+local function __org_matching_tags(select_from_picker, contents)
+  local function item_of(items, entry)
+    local idx = tonumber(tostring(entry or ""):match "^%s*(%d+)\t")
+    return idx and items[idx] or nil
+  end
+
+  local chosen = {}
+
+  for _, e in ipairs(select_from_picker or {}) do
+    local it = item_of(contents.val, e)
+    if it then
+      chosen[#chosen + 1] = it
+    end
+  end
+
+  local match = chosen[1].value
+  contents.match_tag = match
+
+  local orgagenda_search = lazy "org.agenda.search"
+  local pred, err = orgagenda_search.try_compile(match)
+  if not pred then
+    Log.error("Orgagenda try compile went error: " .. tostring(err))
+    return nil
+  end
+
+  return match
 end
 
 local Mapping = {}
 
-function Mapping.open_tags(fn)
+function Mapping.open_tags(fn, contents)
   return {
     ["default"] = {
       fn = function(selection)
         if selection == nil then
           return
         end
+        local match_tag
         if selected_tag and #selected_tag > 0 then
-          require("org.agenda").open_tags(table.concat(selected_tag, "+"))
-          selected_tag = {}
-          fn()
-          return
+          match_tag = table.concat(selected_tag, "+")
+        else
+          match_tag = __org_matching_tags(selection, contents)
         end
-
-        -- local sel = {}
-        --
-        -- if #selection > 1 then
-        --   for _, x in pairs(selection) do
-        --     table.insert(sel, x)
-        --   end
-        --
-        --   match_tags = table.concat(sel, "+")
-        -- else
-        --   sel = { selection[1] }
-        --   match_tags = table.concat(sel, "")
-        -- end
-        --
-        -- if not sel then
-        --   return
-        -- end
-
-        -- Temporarily swap ke full wiki path
-        -- if M.note_mode == "org" then
-        local function item_of(items, entry)
-          local idx = tonumber(tostring(entry or ""):match "^%s*(%d+)\t")
-          return idx and items[idx] or nil
-        end
-
-        local chosen = {}
-        for _, e in ipairs(selection or {}) do
-          local it = item_of(contents_tags.val, e)
-          if it then
-            chosen[#chosen + 1] = it
-          end
-        end
-
-        local match = chosen[1].value
-
-        local pred, err = lazy("org.agenda.search").try_compile(match)
-        if not pred then
-          Log.error("Invalid match: " .. tostring(err))
-          fn()
-          return
-        end
-        require("org.agenda").open_tags(match)
+        orgagenda.open_tags(match_tag)
+        contents.match_tag = match_tag
         selected_tag = {}
         fn()
-        -- org.set_agenda_dir(org.path_local_wiki)
-
-        -- elseif M.note_mode == "markdown" then
-        --   local function gather_tag_picker_list(tag_locations, tags)
-        --     local entries = {}
-        --     for _, tag_loc in ipairs(tag_locations) do
-        --       for _, tag in ipairs(tags) do
-        --         if tag_loc.tag:lower() == tag:lower() or vim.startswith(tag_loc.tag:lower(), tag:lower() .. "/") then
-        --           local display = string.format("%s [%s] %s", tag_loc.note:display_name(), tag_loc.line, tag_loc.text)
-        --           entries[#entries + 1] = {
-        --             value = { path = tag_loc.path, line = tag_loc.line, col = tag_loc.tag_start },
-        --             display = display,
-        --             ordinal = display,
-        --             filename = tostring(tag_loc.path),
-        --             lnum = tag_loc.line,
-        --             col = tag_loc.tag_start,
-        --           }
-        --           break
-        --         end
-        --       end
-        --     end
-        --     if vim.tbl_isempty(entries) then
-        --       return
-        --     end
-        --
-        --     vim.schedule(function()
-        --       local obsidian = lazy "obsidian"
-        --       obsidian.picker.pick(entries, {
-        --         prompt_title = "#" .. table.concat(tags, ", #"),
-        --         actions = {
-        --           ["default"] = function(selected, fzf_opts)
-        --             local entry_to_file = lazy("fzf-lua.path").entry_to_file
-        --             local path = entry_to_file(selected[1], fzf_opts).path
-        --             if not path then
-        --               return
-        --             end
-        --
-        --             Log.info(path)
-        --
-        --             -- if path_only then
-        --             --   opts.callback(path)
-        --             -- else
-        --             --   opts.callback { filename = path }
-        --             -- end
-        --             -- elseif not opts.no_default_mappings then
-        --             --   lazy("fzf-lua.actions").file_edit_or_qf(selected, fzf_opts)
-        --             -- end
-        --           end,
-        --         },
-        --       })
-        --     end)
-        --   end
-        --
-        --   gather_tag_picker_list(contents_tags.val, sel)
-        -- end
       end,
       desc = "select+search tag",
-      header = "search+search tag",
+      header = "select+search tag",
     },
-
     ["alt-s"] = {
       fn = function(selection, opts)
         if selection == nil then
           return
         end
 
-        -- local sel = {}
-        --
-        -- if #selection > 1 then
-        --   for _, x in pairs(selection) do
-        --     table.insert(sel, x)
-        --   end
-        --
-        --   match_tags = table.concat(sel, "+")
-        -- else
-        --   sel = { selection[1] }
-        --   match_tags = table.concat(sel, "")
-        -- end
-        --
-        -- if not sel then
-        --   return
-        -- end
-
-        -- Temporarily swap ke full wiki path
-        -- if M.note_mode == "org" then
-        local function item_of(items, entry)
-          local idx = tonumber(tostring(entry or ""):match "^%s*(%d+)\t")
-          return idx and items[idx] or nil
-        end
-
-        local chosen = {}
-        for _, e in ipairs(selection or {}) do
-          local it = item_of(contents_tags.val, e)
-          if it then
-            chosen[#chosen + 1] = it
-          end
-        end
-
-        local match = chosen[1].value
-
-        local pred, err = lazy("org.agenda.search").try_compile(match)
-        if not pred then
-          Log.error("Invalid match: " .. tostring(err))
-          fn()
+        local match = __org_matching_tags(selection, contents)
+        if not match then
           return
         end
-        if match then
-          selected_tag[#selected_tag + 1] = match
+
+        selected_tag[#selected_tag + 1] = match
+
+        local msg = "selected tag"
+        if #selected_tag > 1 then
+          msg = "selected tags"
         end
 
-        Log.info("selected tag: " .. table.concat(selected_tag, " "))
+        Log.info(msg .. ": `" .. table.concat(selected_tag, " ") .. "`")
 
-        require("fzf-lua").resume(opts)
-        -- fn()
-
-        -- org.set_agenda_dir(org.path_local_wiki)
-
-        -- elseif M.note_mode == "markdown" then
-        --   local function gather_tag_picker_list(tag_locations, tags)
-        --     local entries = {}
-        --     for _, tag_loc in ipairs(tag_locations) do
-        --       for _, tag in ipairs(tags) do
-        --         if tag_loc.tag:lower() == tag:lower() or vim.startswith(tag_loc.tag:lower(), tag:lower() .. "/") then
-        --           local display = string.format("%s [%s] %s", tag_loc.note:display_name(), tag_loc.line, tag_loc.text)
-        --           entries[#entries + 1] = {
-        --             value = { path = tag_loc.path, line = tag_loc.line, col = tag_loc.tag_start },
-        --             display = display,
-        --             ordinal = display,
-        --             filename = tostring(tag_loc.path),
-        --             lnum = tag_loc.line,
-        --             col = tag_loc.tag_start,
-        --           }
-        --           break
-        --         end
-        --       end
-        --     end
-        --     if vim.tbl_isempty(entries) then
-        --       return
-        --     end
-        --
-        --     vim.schedule(function()
-        --       local obsidian = lazy "obsidian"
-        --       obsidian.picker.pick(entries, {
-        --         prompt_title = "#" .. table.concat(tags, ", #"),
-        --         actions = {
-        --           ["default"] = function(selected, fzf_opts)
-        --             local entry_to_file = lazy("fzf-lua.path").entry_to_file
-        --             local path = entry_to_file(selected[1], fzf_opts).path
-        --             if not path then
-        --               return
-        --             end
-        --
-        --             Log.info(path)
-        --
-        --             -- if path_only then
-        --             --   opts.callback(path)
-        --             -- else
-        --             --   opts.callback { filename = path }
-        --             -- end
-        --             -- elseif not opts.no_default_mappings then
-        --             --   lazy("fzf-lua.actions").file_edit_or_qf(selected, fzf_opts)
-        --             -- end
-        --           end,
-        --         },
-        --       })
-        --     end)
-        --   end
-        --
-        --   gather_tag_picker_list(contents_tags.val, sel)
-        -- end
+        Fzflua.resume(opts)
       end,
       desc = "select tag",
       header = "select tag",
@@ -272,37 +120,24 @@ local function opts_fzf(opts)
   }
 end
 
----@param name string -- id picker with name
 ---@param contents table
 ---@param opts table
-local function picker(name, contents, opts)
+local function picker(contents, opts)
   opts = opts or {}
-  if not state_name[name] then
-    Log.warn("There is no state name for `" .. name .. "`")
-    return
-  end
 
-  last_state[name] = { contents = contents.tags, opts = vim.deepcopy(opts) }
-
-  if name == "search tags" then
-    Fzflua.fzf_exec(contents.tags, opts_fzf(opts))
-  else
-    Fzflua.fzf_exec(contents.tags, opts_fzf(opts))
-  end
+  Fzflua.fzf_exec(contents.tags, opts_fzf(opts))
 end
 
--- ---@param opts? {last: boolean }
--- function M.insert_tag(opts)
 ---@param stat_name "search tags" | "insert tags"
 ---@param fn function
 ---@param opts? {last: boolean, title: string, use_plugin: boolean?}
 function M.insert_tag(stat_name, fn, opts)
   opts = opts or {}
 
-  if opts.last then
-    resume_picker(stat_name)
-    return
-  end
+  -- if opts.last then
+  --   __resume_picker(stat_name)
+  --   return
+  -- end
 
   if opts.use_plugin then
     vim.cmd "Org pick_set_tags"
@@ -367,43 +202,29 @@ function M.insert_tag(stat_name, fn, opts)
     end
 
     table.sort(names)
-    contents_tags.tags = names
+    local contents = cache_tags(stat_name)
+    contents.tags = names
 
-    if not contents_tags.tags or #contents_tags.tags == 0 then
+    if not contents.tags or #contents.tags == 0 then
       return
     end
-    picker("insert tags", contents_tags, optsfzf)
+    picker(contents, optsfzf)
   end
   fn()
-  -- elseif M.note_mode == "markdown" then
-  --   local search = lazy "obsidian.search"
-  --   search.find_tags_async("", function(tag_locations)
-  --     contents_tags.tags = list_tags(tag_locations)
-  --     contents_tags.val = tag_locations
-  --     if not contents_tags.tags or #contents_tags.tags == 0 then
-  --       return
-  --     end
-  --     picker("insert tags", contents_tags, optsfzf)
-  --   end)
-  --   return
 end
 
 ---@param stat_name "search tags" | "insert tags"
 ---@param fn function
 ---@param opts? {last: boolean, title: string}
-function M.get_tags(stat_name, fn, opts)
+function M.match_tags(stat_name, fn, opts)
   opts = opts or {}
 
+  selected_tag = {}
+
   if opts.last then
-    resume_picker(stat_name)
+    __resume_picker(stat_name)
     return
   end
-
-  -- if not set_global_agenda_files then
-  --   org.set_agenda_dir(org.path_global_wiki)
-  -- end
-
-  -- vim.cmd "Org pick_tag"
 
   local files = require "org.files"
   local sources = require "org.pickers.sources"
@@ -444,8 +265,9 @@ function M.get_tags(stat_name, fn, opts)
     entries[i] = i .. "\t" .. colored(it)
   end
 
-  contents_tags.tags = entries
-  contents_tags.val = tag_items
+  local contents = cache_tags(stat_name)
+  contents.tags = entries
+  contents.val = tag_items
 
   local fzfopts = {
     winopts = { title = opts.title },
@@ -457,9 +279,9 @@ function M.get_tags(stat_name, fn, opts)
       -- ["--no-multi"] = not spec.multi and true or nil,
     },
     -- previewer = spec.preview and previewer(spec.items) or nil,
-    actions = Mapping.open_tags(fn),
+    actions = Mapping.open_tags(fn, contents),
   }
-  picker("search tags", contents_tags, fzfopts)
+  picker(contents, fzfopts)
 end
 
 return M

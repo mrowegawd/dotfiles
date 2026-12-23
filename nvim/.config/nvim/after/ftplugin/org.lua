@@ -63,13 +63,42 @@ UtilKey.nnoremap(
 local whichkey = lazy "which-key"
 whichkey.add {
   { "<Localleader>aF", group = "filter/sort", buffer = api.nvim_get_current_buf() },
+
   { "<Localleader>as", group = "set:deadline/schedule/clock", buffer = api.nvim_get_current_buf() },
   { "<Localleader>asc", group = "set:clock", buffer = api.nvim_get_current_buf() },
-  { "<Localleader>asc", group = "set:clock", buffer = api.nvim_get_current_buf() },
   { "<Localleader>ase", group = "set:effort", buffer = api.nvim_get_current_buf() },
-  { "<Localleader>asp", group = "set:property", buffer = api.nvim_get_current_buf() },
+  { "<Localleader>asP", group = "set:property", buffer = api.nvim_get_current_buf() },
+  { "<Localleader>asa", group = "set:archive", buffer = api.nvim_get_current_buf() },
   { "<Localleader>au", group = "set:toggle", buffer = api.nvim_get_current_buf() },
+
   { "<Localleader>ar", group = "refile", buffer = api.nvim_get_current_buf() },
-  { "<Localleader>ao", group = "open:narrow", buffer = api.nvim_get_current_buf() },
-  { "<C-x>ic", group = "column", buffer = api.nvim_get_current_buf() },
+
+  { "<Localleader>ae", group = "exec", buffer = api.nvim_get_current_buf() },
+
+  { "<Localleader>ao", group = "open", buffer = api.nvim_get_current_buf() },
+
+  { "<Localleader>ai", group = "insert", buffer = api.nvim_get_current_buf() },
+  { "<Localleader>ail", group = "insert:links", buffer = api.nvim_get_current_buf() },
+  { "<Localleader>ait", group = "insert:todo/timestamp", buffer = api.nvim_get_current_buf() },
+  { "<Localleader>aih", group = "insert:heading", buffer = api.nvim_get_current_buf() },
+
+  { "<Localleader>av", group = "view", buffer = api.nvim_get_current_buf() },
+
+  { "<C-x>s", group = "set", buffer = api.nvim_get_current_buf() },
+  { "<C-x>sc", group = "set:clock", buffer = api.nvim_get_current_buf() },
+  { "<C-x>sa", group = "set:archive", buffer = api.nvim_get_current_buf() },
+  { "<C-x>sP", group = "set:property", buffer = api.nvim_get_current_buf() },
+
+  { "<C-x>b", group = "babel", buffer = api.nvim_get_current_buf() },
+  { "<C-x>be", group = "babel:execute", buffer = api.nvim_get_current_buf() },
+
+  { "<C-x>v", group = "view", buffer = api.nvim_get_current_buf() },
+
+  { "<C-x>i", group = "insert", buffer = api.nvim_get_current_buf() },
+  { "<C-x>ic", group = "insert:column", buffer = api.nvim_get_current_buf() },
+  { "<C-x>il", group = "insert:links", buffer = api.nvim_get_current_buf() },
+  { "<C-x>it", group = "insert:todo/timestamp", buffer = api.nvim_get_current_buf() },
+  { "<C-x>ih", group = "insert:heading", buffer = api.nvim_get_current_buf() },
+
+  { "<C-x>r", group = "refile", buffer = api.nvim_get_current_buf() },
 }

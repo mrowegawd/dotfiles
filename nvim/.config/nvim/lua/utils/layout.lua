@@ -311,7 +311,7 @@ function Win.disable()
     Win.is_set_layout_width = false
     msg = "Disabled"
   end
-  Log.info(msg)
+  Log.info("Layout " .. msg)
 end
 
 ---@param winid integer

@@ -44,10 +44,10 @@ local build_dir_img = function(input_png)
   if filetype_label == "org" then
     relative_image_path = "./" .. image_subdir .. "/" .. input_png
     maim_command = executable .. " " .. file_options .. " " .. absolute_image_path
-    image_insert_syntax = "[[file:" .. input_png .. "]]"
+    image_insert_syntax = "[[file:" .. relative_image_path .. "][" .. input_png .. "]]"
   end
 
-  if lazy("utils.file").file.exists(absolute_image_path) then
+  if lazy("utils.file").exists(absolute_image_path) then
     Log.warn "image name already exists"
     return
   end

@@ -5,52 +5,52 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 
 -- {{{ Generals
-o.jumpoptions = "clean,stack,view" -- clean unloaded buffers, maintain jump history as a stack, and restore window views
+o.jumpoptions = "view"
 o.breakindent = true -- start wrapped lines indented
 
--- local is_ssh = (vim.env.SSH_TTY or vim.env.SSH_CONNECTION) ~= nil
--- o.clipboard = is_ssh and "" or "unnamedplus"
--- o.clipboard = "unnamedplus"
+local is_ssh = (vim.env.SSH_TTY or vim.env.SSH_CONNECTION) ~= nil
+o.clipboard = is_ssh and "" or "unnamedplus"
+o.clipboard = "unnamedplus"
 
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  Remove this option if you want your OS clipboard to remain independent.
 --  See `:help 'clipboard'`
-vim.schedule(function()
-  vim.opt.clipboard:append "unnamedplus"
-
-  -- Fix "waiting for osc52 response from terminal" message
-  -- https://github.com/neovim/neovim/issues/28611
-
-  if vim.env.SSH_TTY ~= nil then
-    -- Set up clipboard for ssh
-
-    local function my_paste(_)
-      return function(_)
-        local content = vim.fn.getreg '"'
-        return vim.split(content, "\n")
-      end
-    end
-
-    vim.g.clipboard = {
-      name = "OSC 52",
-      copy = {
-        ---@diagnostic disable-next-line: assign-type-mismatch
-        ["+"] = require("vim.ui.clipboard.osc52").copy "+",
-        ---@diagnostic disable-next-line: assign-type-mismatch
-        ["*"] = require("vim.ui.clipboard.osc52").copy "*",
-      },
-      paste = {
-        -- No OSC52 paste action since wezterm doesn't support it
-        -- Should still paste from nvim
-        ---@diagnostic disable-next-line: assign-type-mismatch
-        ["+"] = my_paste "+",
-        ---@diagnostic disable-next-line: assign-type-mismatch
-        ["*"] = my_paste "*",
-      },
-    }
-  end
-end)
+-- vim.schedule(function()
+--   vim.opt.clipboard:append "unnamedplus"
+--
+--   -- Fix "waiting for osc52 response from terminal" message
+--   -- https://github.com/neovim/neovim/issues/28611
+--
+--   if vim.env.SSH_TTY ~= nil then
+--     -- Set up clipboard for ssh
+--
+--     local function my_paste(_)
+--       return function(_)
+--         local content = vim.fn.getreg '"'
+--         return vim.split(content, "\n")
+--       end
+--     end
+--
+--     vim.g.clipboard = {
+--       name = "OSC 52",
+--       copy = {
+--         ---@diagnostic disable-next-line: assign-type-mismatch
+--         ["+"] = require("vim.ui.clipboard.osc52").copy "+",
+--         ---@diagnostic disable-next-line: assign-type-mismatch
+--         ["*"] = require("vim.ui.clipboard.osc52").copy "*",
+--       },
+--       paste = {
+--         -- No OSC52 paste action since wezterm doesn't support it
+--         -- Should still paste from nvim
+--         ---@diagnostic disable-next-line: assign-type-mismatch
+--         ["+"] = my_paste "+",
+--         ---@diagnostic disable-next-line: assign-type-mismatch
+--         ["*"] = my_paste "*",
+--       },
+--     }
+--   end
+-- end)
 
 -- if is_ssh then
 --   local osc52 = require "vim.ui.clipboard.osc52"
@@ -74,7 +74,13 @@ o.cursorline = true
 o.encoding = "utf-8"
 o.errorbells = false -- disable error bells (no beep/flash)
 opt.fileformats = { "unix", "mac", "dos" }
-o.guifont = "SF Mono:h11"
+
+if vim.g.neovide then
+  vim.o.guifont = "Cartograph CF:h9"
+else
+  o.guifont = "SF Mono:h11"
+end
+
 o.helpheight = 12
 o.hidden = true -- do not unload buffer when abandoned
 o.hlsearch = true -- highlight all text matching current search pattern

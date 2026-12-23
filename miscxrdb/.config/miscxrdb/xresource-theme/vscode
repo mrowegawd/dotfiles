@@ -21,7 +21,7 @@
 *.color14: #7EE0CB
 *.color15: #FFFFFF
 
-*.color16: #c586c0
+*.color16: #2167a1
 
 Nsxiv.window.foreground: #608b4e
 Nsxiv.mark.foreground: #f44747

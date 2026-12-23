@@ -17,7 +17,7 @@ add {
           ["*"] = {
             { DiffviewDiffAdd = { inherit = "diffAdded", fg = "NONE" } },
             { DiffviewDiffChange = { inherit = "diffChanged", fg = "NONE" } },
-            { DiffViewDiffDelete = { inherit = "diffRemoved", fg = "NONE" } },
+            { DiffViewDiffDelete = { inherit = "diffRemoved", fg = { from = "diffRemoved", attr = "fg" } } },
             {
               DiffviewDiffDeleteDim = {
                 fg = { from = "Normal", attr = "bg", alter = 0.5 },
@@ -35,7 +35,8 @@ add {
             { DiffviewStatusDeleted = { inherit = "GitSignsDelete", bg = "NONE" } },
 
             { DiffviewHash = { fg = { from = "diffAdded", attr = "fg" } } },
-            { DiffviewNonText = { fg = { from = "TroubleIndent", attr = "fg", alter = 0.1 } } },
+            { DiffviewNonText = { fg = { from = "TroubleIndent", attr = "fg" } } },
+            { DiffviewFolderSign = { fg = { from = "TroubleIndentFoldClosed", attr = "fg" } } },
 
             { DiffviewFilePanelCounter = { fg = { from = "Directory", attr = "fg", alter = -0.3 } } },
             { DiffviewFilePanelDeletions = { inherit = "DiffviewStatusDeleted" } },
@@ -56,6 +57,7 @@ add {
                   combine_mode = "screen",
                   combine_intensity = 0.1,
                   transparency = 0.2,
+                  opacity = 0.4,
                   color = { from = "Normal", attr = "bg" },
                 },
               },
@@ -67,7 +69,12 @@ add {
                 fg = { from = "String", attr = "fg", transparency = 0.7, color = { from = "Directory", attr = "fg" } },
               },
             },
-            { DiffviewFilePanelFileName = { fg = { from = "DiffviewFilePanelPath", attr = "fg", alter = 0.2 } } },
+            {
+              DiffviewFilePanelFileName = {
+                fg = { from = "DiffviewFilePanelPath", attr = "fg", alter = 0.2 },
+                bg = { from = "PanelSideNormal", attr = "bg" },
+              },
+            },
 
             {
               DiffviewReference = {
@@ -150,11 +157,12 @@ add {
             { "n", "<Leader>ot", actions.goto_file_tab, { desc = "Git: open in newtab [diffview-view]" } },
 
             { "n", "o", actions.focus_files, { desc = "Git: bring focus to the file panel [diffview-view]" } },
-            { "n", "<C-x>ue", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-view]" } },
+            { "n", "<a-e>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-view]" } },
 
             --  ───────────────────────────[ GIT CONFLICT ]────────────────────────
             { "n", "<C-x><C-n>", actions.next_conflict, { desc = "Git: next conflict [diffview-view]" } },
             { "n", "<C-x><C-p>", actions.prev_conflict, { desc = "Git: prev conflict [diffview-view]" } },
+
 
             { "n", "<C-x>c1", actions.conflict_choose "ours", { desc = "Git: choose OURS conflict [diffview-view]" } },
             { "n", "<C-x>c3", actions.conflict_choose "theirs", { desc = "Git: choose THEIRS conflict [diffview-view]" }, },
@@ -178,6 +186,7 @@ add {
             { "n", "o", actions.select_entry, { desc = "Git: open entry [diffview-panel]" }, },
             { "n", "<CR>", actions.select_entry, { desc = "Git: open entry (alternative) [diffview-panel]" }, },
             { "n", "<2-LeftMouse>", actions.select_entry, { desc = "Git: open entry (alternative-back) [diffview-panel]" }, },
+            { "n", "<a-e>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-panel]" } },
 
             { "n", "h", false },
 

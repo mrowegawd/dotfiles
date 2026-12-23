@@ -91,7 +91,7 @@ function M.build_colors()
   -- ├──────────────────────────────┤ Base palette ├──────────────────────────────┤
   local bg, fg = get("Normal", "bg"), get("Normal", "fg")
   local sep = get("WinSeparator", "fg")
-  local keyword = get("Keyword", "fg")
+  local keyword = get("FloatTitle", "bg")
   local func = get("Function", "fg")
   local error = get("Error", "fg")
   local removed = get("diffRemoved", "fg")
@@ -130,16 +130,21 @@ function M.build_colors()
   local critical_fg = tint(critical_bg, 2.5)
   local critical_frame = tint(critical_bg, 0.5)
 
-  if theme_is { "catppuccin", "techbase" } then
+  if theme_is { "techbase" } then
     normal_bg = tint(normal_bg, 0.3)
     normal_frame = tint(normal_bg, 0.8)
   end
-  if theme_is { "gruvbox", "imli", "vscode" } then
+  if theme_is { "catppuccin" } then
+    normal_bg = tint(normal_bg, 0.3)
+    normal_frame = tint(normal_bg, 0.8)
+    -- statusline.fg = darken(fg, 0.25, normal_bg)
+  end
+  if theme_is { "imli", "vscode" } then
     normal_bg = tint(normal_bg, 0.2)
     normal_fg = tint(normal_bg, 4)
     normal_frame = tint(normal_bg, 0.8)
   end
-  if theme_is { "intent", "kanagawa", "tokyonight-night" } then
+  if theme_is { "intent", "tokyonight-night" } then
     normal_bg = tint(normal_bg, 0.5)
     normal_fg = tint(normal_bg, 5)
     normal_frame = tint(normal_bg, 1)
@@ -155,6 +160,11 @@ function M.build_colors()
   if theme_is { "zenburn" } then
     normal_fg = tint(normal_bg, 7)
     normal_frame = tint(normal_bg, 0.3)
+  end
+
+  if theme_is { "matrix" } then
+    normal_fg = tint(fg, 1)
+    normal_frame = tint(sep, 1)
   end
 
   normal_fg = normal_fg or darken(fg, 0.7, normal_bg)
@@ -191,6 +201,7 @@ function M.build_colors()
       tab_active_bg = tab_active.bg,
 
       statusline_fg = statusline.fg,
+      statusline_fg_bright = tint(statusline.fg, 0.5),
       statusline_bg = statusline.bg,
 
       session_fg = statusline.raw_fg,
@@ -198,6 +209,8 @@ function M.build_colors()
 
       message_bg = tint(darken(func, 0.6, bg), 0.7),
       visual_bg = get("CurSearch", "bg"),
+
+      red_fg = get("Error", "fg"),
 
       border_active = border_active,
       border_inactive = border_inactive,
@@ -291,7 +304,7 @@ function M.build_colors()
 
     eww = {
       bg = bg,
-      fg = darken(statusline.fg, 0.5, bg),
+      fg = darken(statusline.fg, 0.8, bg),
       fg2 = tint(changed, -0.3),
 
       bg_darken = tint(bg, -0.3),
@@ -351,10 +364,10 @@ function M.build_colors()
       foreground = normal_bg,
 
       background = normal_bg,
-      background_alt = normal_fg,
+      background_alt = darken(normal_fg, 0.6, normal_bg),
 
       selected = normal_fg,
-      selected_alt = tint(keyword, -0.25),
+      selected_alt = tint(darken(keyword, 0.8, normal_bg), 0.5),
 
       keyword = keyword,
 

@@ -40,6 +40,131 @@ end, {
   complete = complete_packages,
 })
 
+local function pack_lock_path()
+  return vim.fs.joinpath(vim.fn.stdpath "config", "nvim-pack-lock.json")
+end
+
+local function read_pack_lock()
+  local path = pack_lock_path()
+  if vim.fn.filereadable(path) ~= 1 then
+    return {}, path
+  end
+
+  local fd = vim.uv.fs_open(path, "r", 438)
+  if not fd then
+    return {}, path
+  end
+  local stat = vim.uv.fs_fstat(fd)
+  if not stat then
+    vim.uv.fs_close(fd)
+    return {}, path
+  end
+  local data = vim.uv.fs_read(fd, stat.size, 0)
+  vim.uv.fs_close(fd)
+
+  local ok, decoded = pcall(vim.json.decode, data)
+  if not ok or type(decoded) ~= "table" then
+    return {}, path
+  end
+
+  local plugins = decoded.plugins or decoded
+  if type(plugins) ~= "table" then
+    return {}, path
+  end
+
+  local names = {}
+  for name in pairs(plugins) do
+    if type(name) == "string" then
+      names[name] = true
+    end
+  end
+  return names, path
+end
+
+local function active_pack_names()
+  local out = {}
+  if vim.pack and type(vim.pack.get) == "function" then
+    local ok, list = pcall(vim.pack.get)
+    if ok and type(list) == "table" then
+      for _, pkg in ipairs(list) do
+        if type(pkg) == "table" then
+          local name = pkg.name
+            or (type(pkg.spec) == "table" and pkg.spec.name)
+            or (type(pkg.path) == "string" and vim.fn.fnamemodify(pkg.path, ":t"))
+          if name and pkg.active then
+            out[name] = true
+          end
+        end
+      end
+    end
+  end
+  return out
+end
+
+CreateCmd("PackClean", function(info)
+  local pack = require "vim-pack"
+
+  local declared = {}
+  for name in pairs(pack.specs) do
+    declared[name] = true
+  end
+
+  local lock_names, lock_path = read_pack_lock()
+
+  local active = active_pack_names()
+
+  local unused, active_unused, kept = {}, {}, {}
+  for name in pairs(lock_names) do
+    if declared[name] then
+      table.insert(kept, name)
+    else
+      table.insert(unused, name)
+      if active[name] then
+        table.insert(active_unused, name)
+      end
+    end
+  end
+
+  table.sort(unused)
+  table.sort(active_unused)
+  table.sort(kept)
+
+  if #unused == 0 then
+    Log.info(("No unused packages (%d in lock, all declared)."):format(#kept))
+    return
+  end
+
+  Log.info(
+    ("Lock file: %s\n\nUnused (%d):\n  %s\n\nStill declared (%d):\n  %s"):format(
+      lock_path,
+      #unused,
+      table.concat(unused, "\n  "),
+      #kept,
+      table.concat(kept, "\n  ")
+    )
+  )
+
+  if #active_unused > 0 and not info.bang then
+    Log.warn(
+      ("Some unused packages are still active: %s\nRestart Neovim or use :PackClean!"):format(
+        table.concat(active_unused, ", ")
+      )
+    )
+    return
+  end
+
+  local ok, choice = pcall(vim.fn.confirm, ("Delete %d unused package(s)?"):format(#unused), "&Yes\n&No", 2)
+  if not ok or choice ~= 1 then
+    return
+  end
+
+  Log.info(("Deleting %d unused package(s)."):format(#unused))
+  vim.pack.del(unused, { force = info.bang })
+end, {
+  desc = "Delete installed but undeclared packages",
+  bang = true,
+})
+
 --stylua: ignore
 CreateCmd("ChangeMasterTheme", lazy("utils.themechange").change_colorscheme_global, { desc = "Misc: change colorscheme global" })
 --stylua: ignore
@@ -47,7 +172,7 @@ CreateCmd("ImgInsert", lazy("utils.maim").insert, { desc = "Misc: insert image" 
 --stylua: ignore
 CreateCmd("E", function() vim.cmd [[ vnew ]] end, { desc = "Misc: start enew" })
 --stylua: ignore
-CreateCmd("PackDelete", function(info) vim.pack.del(info.fargs, { force = info.bang }) end, { desc = "Delete packages", nargs = "+", bang = true, complete = complete_packages, })
+CreateCmd("PackDelete", function(info) vim.pack.del(info.fargs, { force = true }) end, { desc = "Delete packages", nargs = "+", bang = true, complete = complete_packages, })
 --stylua: ignore
 CreateCmd("Snippets", lazy("utils.cmd").edit_snippet, { desc = "Misc: edit snippet file" })
 --stylua: ignore
@@ -175,14 +300,14 @@ end, {
 
 CreateCmd("OrgChangeDirAgenda", function(args)
   if #args.fargs == 0 then
-    lazy("utils.note").toggle_agenda_dir(true)
+    lazy("utils.note").toggle_agenda_dir()
     return
   end
 end, { desc = "Change agenda dir", nargs = "*" })
 
 CreateCmd("OrgChangeDirAgendaMinimal", function(args)
   if #args.fargs == 0 then
-    lazy("utils.note").toggle_agenda_dir(true, true)
+    lazy("utils.note").toggle_agenda_dir(false, true)
     return
   end
 end, { desc = "Change agenda dir", nargs = "*" })

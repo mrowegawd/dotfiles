@@ -24,29 +24,108 @@ _zle_fresh_prompt() {
 # ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
 
 build-nvim() {
-  [[ -n $PROJECTS_DIR ]] || { _warn "PROJECTS_DIR belum di-set"; return 1; }
+  [[ -n $PROJECTS_DIR ]] || { _warn "PROJECTS_DIR is not set"; return 1; }
 
   local dir="$PROJECTS_DIR/contrib/neovim"
   local prefix="$HOME/neovim"
+  local zig_shim_dir="$PROJECTS_DIR/contrib/zig-shim"
 
+  # 1. Resolve the REAL Zig binary (before PATH is modified).
+  local zig_bin real_zig
+  zig_bin=$(whence -p zig) || { _warn "Zig not found in PATH"; return 1; }
+  real_zig=$(readlink -f "$zig_bin") ||
+    { _warn "Cannot resolve Zig binary: $zig_bin"; return 1; }
+  [[ -x $real_zig ]] || { _warn "Zig binary is not executable: $real_zig"; return 1; }
+  _log "Real Zig: $real_zig ($("$real_zig" version))"
+
+  # 2. Create a Zig shim that hides Git from Ghostty's build.zig.
+  mkdir -p "$zig_shim_dir"
+  cat > "$zig_shim_dir/zig" <<EOF
+#!/bin/sh
+export GIT_DIR=/nonexistent
+export GIT_WORK_TREE=/nonexistent
+exec "$real_zig" "\$@"
+EOF
+  chmod +x "$zig_shim_dir/zig"
+
+  # 3. Clone repo if missing.
   if [[ ! -d $dir/.git ]]; then
     git clone https://github.com/neovim/neovim.git "$dir" || return 1
   fi
 
   pushd -q "$dir" || return 1
   {
-    _log "sync tag nightly"
-    # `nightly` is a moving tag -> fetch --force.
-    # `.deps` is preserved so dependencies aren't recompiled on every build.
+    _log "Syncing nightly tag"
     git fetch --tags --force --prune origin &&
       git checkout --force nightly &&
-      git clean -fdx -e .deps &&
-      make CMAKE_BUILD_TYPE=Release CMAKE_EXTRA_FLAGS="-DCMAKE_INSTALL_PREFIX=$prefix" ||
+      git clean -fdx -e .deps ||
       return 1
 
-    # The old install is only removed AFTER a successful build.
+    # 4. Remove ONLY Ghostty's ExternalProject artifacts so CMake re-discovers
+    # the Zig shim from PATH instead of reusing the cached asdf shim path.
+    # Other bundled deps (libuv, luv, tree-sitter, ...) are preserved.
+    _log "Clearing cached Ghostty build artifacts..."
+    rm -rf .deps/build/src/ghostty \
+           .deps/build/src/ghostty-build \
+           .deps/build/src/ghostty-stamp \
+           .deps/build/src/ghostty-download
+
+    _log "Building Neovim with Zig shim..."
+    PATH="$zig_shim_dir:$PATH" \
+      make CMAKE_BUILD_TYPE=Release \
+           CMAKE_EXTRA_FLAGS="-DCMAKE_INSTALL_PREFIX=$prefix" ||
+      return 1
+
     rm -rf -- "$prefix"
     make install
+  } always {
+    popd -q
+  }
+}
+
+build-neovide() {
+  [[ -n $PROJECTS_DIR ]] || { _warn "PROJECTS_DIR is not set"; return 1; }
+
+  local dir="$PROJECTS_DIR/contrib/neovide"
+  local prefix="$HOME/.local"
+  local bin_dir="$prefix/bin"
+
+  # 1. Verify Rust toolchain is available.
+  if ! command -v cargo >/dev/null 2>&1; then
+    _warn "cargo not found in PATH. Install Rust via rustup first."
+    return 1
+  fi
+  _log "Rust: $(rustc --version) / Cargo: $(cargo --version)"
+
+  # 2. Clone the Neovide repository if missing.
+  if [[ ! -d $dir/.git ]]; then
+    git clone https://github.com/neovide/neovide.git "$dir" || return 1
+  fi
+
+  pushd -q "$dir" || return 1
+  {
+    _log "Syncing main branch"
+    # Neovide's main branch is the active development branch.
+    # Use --force to handle any local changes from previous builds.
+    git fetch --tags --force --prune origin &&
+      git checkout --force main &&
+      git clean -fdx -e target ||
+      return 1
+
+    # 3. Build in release mode. `--locked` uses the exact dependency versions
+    #    pinned in Cargo.lock, which makes builds reproducible.
+    _log "Building Neovide (release, locked)..."
+    cargo build --release --locked ||
+      return 1
+
+    # 4. Install the resulting binary. Cargo places the executable at
+    #    target/release/neovide on Linux/macOS.
+    _log "Installing binary to $bin_dir"
+    mkdir -p "$bin_dir"
+    install -m 0755 target/release/neovide "$bin_dir/neovide" ||
+      return 1
+
+    _log "Neovide installed: $bin_dir/neovide"
   } always {
     popd -q
   }

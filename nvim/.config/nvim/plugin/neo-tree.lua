@@ -61,7 +61,7 @@ add {
               },
             },
 
-            { NeoTreeIndentMarker = { fg = { from = "TroubleIndent", attr = "fg" }, bold = false } },
+            { NeoTreeIndentMarker = { fg = { from = "TroubleIndent", attr = "fg" }, bg = "NONE", bold = false } },
             { NeoTreeTabSeparatorActive = { inherit = "PanelSideNormal", fg = { from = "Comment" } } },
 
             { NeoTreeGitAdded = { inherit = "GitSignsAdd" } },
@@ -480,8 +480,8 @@ add {
             ["zO"] = "expand_all_nodes",
             ["o"] = "open",
 
-            ["th"] = "prev_source",
-            ["tl"] = "next_source",
+            -- ["gp"] = "prev_source",
+            -- ["gn"] = "next_source",
             ["gh"] = "prev_source",
             ["gl"] = "next_source",
 
@@ -511,14 +511,6 @@ UtilKey.nnoremap("<a-e>", function()
     vim.cmd "Neotree toggle"
   end)
 end, { desc = "Open: file explore [neotree]" })
-
-UtilKey.nnoremap("<F1>", function()
-  -- local j = lazy("utils.layout").get_support_win_layout()
-  -- vim.notify(vim.inspect(j))
-  for _, mode in ipairs { "n", "i", "v", "t" } do
-    print(mode, vim.inspect(vim.fn.maparg("<S-CR>", mode)))
-  end
-end, { desc = "Open: test commands [neotree]" })
 
 local UtilAugroup = lazy("utils.map").augroup
 local whichkey = lazy "which-key"

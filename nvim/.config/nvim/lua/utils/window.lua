@@ -15,18 +15,20 @@ function M._only()
   local deleted, modified = 0, 0
 
   for _, n in ipairs(vim.api.nvim_list_bufs()) do
-    -- If the iter buffer is modified one, then don't do anything
-    ---@diagnostic disable-next-line: redundant-parameter
-    if option("modified", { buf = n }) then
-      modified = modified + 1
+    if vim.api.nvim_buf_is_valid(n) then
+      -- If the iter buffer is modified one, then don't do anything
+      ---@diagnostic disable-next-line: redundant-parameter
+      if option("modified", { buf = n }) then
+        modified = modified + 1
 
       -- iter is not equal to current buffer
       -- iter is modifiable or del_non_modifiable == true
       -- `modifiable` check is needed as it will prevent closing file tree ie. NERD_tree
       ---@diagnostic disable-next-line: redundant-parameter
-    elseif n ~= cur and (option("modifiable", { buf = n }) or del_non_modifiable) then
-      vim.api.nvim_buf_delete(n, {})
-      deleted = deleted + 1
+      elseif n ~= cur and (option("modifiable", { buf = n }) or del_non_modifiable) then
+        vim.api.nvim_buf_delete(n, {})
+        deleted = deleted + 1
+      end
     end
   end
 

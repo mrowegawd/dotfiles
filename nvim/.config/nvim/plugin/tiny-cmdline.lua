@@ -2,8 +2,6 @@ local add = require("vim-pack").add
 
 local lazy = require("utils.plugin").require_lazy
 
--- local add_on_event = require("vim-pack").add_on_event
-
 add {
   {
     src = "rachartier/tiny-cmdline.nvim",

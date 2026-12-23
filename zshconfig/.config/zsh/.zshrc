@@ -61,14 +61,14 @@ KEYTIMEOUT=20   # 0.2s; reduce the delay when typing 'h' due to the 'hh' binding
 
 autoload -Uz colors && colors
 
-colorline="#373731"
-colorsuggest="#373737"
-colorprompt_fg="#0b0b0b"
-colorprompt_bg="#c86a38"
-colorpromptbright_bg="#462514"
+colorline="#393939"
+colorsuggest="#4b4b4b"
+colorprompt_fg="#191919"
+colorprompt_bg="#2167a1"
+colorpromptbright_bg="#0c2438"
 colorbranch=150
-colorrprompt_bg="#111111"
-colorrprompt_fg="#555555"
+colorrightprompt_bg="#202020"
+colorrightprompt_fg="#626262"
 
 # ── FPATH / PATH / FUNCS ──────────────────────────────────────────────
 
@@ -92,12 +92,15 @@ autoload -Uz compinit
 () {
   setopt localoptions extendedglob
   local zcd=$_zcache/.zcompdump
-  # Rebuild the dump if missing or older than 24 hours; otherwise, use the cache.
   if [[ ! -f $zcd || -n $zcd(#qN.mh+24) ]]; then
     compinit -d $zcd
-    { zcompile $zcd } &|
+    touch $zcd   # reset umur file supaya tidak rebuild terus
   else
     compinit -C -d $zcd
+  fi
+  # Compile hanya jika .zwc belum ada atau lebih tua dari dump
+  if [[ ! -f $zcd.zwc || $zcd -nt $zcd.zwc ]]; then
+    { rm -f $zcd.zwc; zcompile $zcd } &|
   fi
 }
 
@@ -292,8 +295,13 @@ typeset -g __G_BRANCH=$'\ue0a0'   #
 typeset -g __G_PY=$'\ue73c'       #
 
 __build_prompt() {
-  local dir_bg=$colorprompt_bg dir_fg=$colorprompt_fg git_bg=$colorpromptbright_bg dir_rbg=$colorrprompt_bg dir_rfg=$colorrprompt_fg
-  local venv_bg=65 venv_fg=255
+  local dir_bg=$colorprompt_bg
+  local dir_fg=$colorprompt_fg
+  local git_bg=$colorpromptbright_bg
+  local dir_rbg=$colorrightprompt_bg
+  local dir_rfg=$colorrightprompt_fg
+  local venv_bg=65
+  local venv_fg=255
 
   # Segment 1: directory
   local top="%K{$dir_bg}%F{$dir_fg}%B ${__G_FOLDER} %1~ %b"
@@ -309,7 +317,8 @@ __build_prompt() {
 
   # Segment 3: virtual environment
   if [[ -n $VIRTUAL_ENV ]]; then
-    top+=" %K{$venv_bg}%F{$venv_fg} ${__G_PY} ${VIRTUAL_ENV:t//\%/%%} %k%F{$venv_bg}${__G_SEP}%f"
+    local venv_name=${${VIRTUAL_ENV:t}//\%/%%}
+    top+=" %K{$venv_bg}%F{$venv_fg} ${__G_PY} ${venv_name} %k%F{$venv_bg}${__G_SEP}%f"
   fi
 
   # Background jobs

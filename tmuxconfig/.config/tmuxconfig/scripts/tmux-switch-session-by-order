@@ -1,0 +1,27 @@
+#!/bin/sh
+
+index=${1-}
+client=${2-}
+
+# Only allow session positions 1 through 9.
+case "$index" in
+    [1-9]) ;;
+    *) exit 0 ;;
+esac
+
+# Get session names sorted alphabetically.
+session=$(
+    tmux list-sessions -F '#{session_name}' 2>/dev/null |
+        LC_ALL=C sort |
+        sed -n "${index}p"
+)
+
+# Do nothing if the requested position doesn't exist.
+[ -n "$session" ] || exit 0
+
+# Switch the session for the invoking client.
+if [ -n "$client" ]; then
+    exec tmux switch-client -c "$client" -t "=$session"
+fi
+
+exec tmux switch-client -t "=$session"

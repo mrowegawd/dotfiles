@@ -85,16 +85,22 @@ M.todo = {
   remove_repeater_todo = function(opts)
     require("utils.note.org.todo").remove_repeater_todo(opts)
   end,
-  toggle_agenda_dir = function(notify, is_set)
+  toggle_agenda_dir = function(notify, is_force_global, is_force_minimal)
     notify = notify or false
-    is_set = is_set or false
+    is_force_global = is_force_global or false
+    is_force_minimal = is_force_minimal or false
 
-    if set_global_agenda_files or is_set then
+    if is_force_minimal then
       org.set_agenda_dir(org.path_local_wiki)
       set_global_agenda_files = false
     else
-      org.set_agenda_dir(org.path_global_wiki)
-      set_global_agenda_files = true
+      if not set_global_agenda_files or is_force_global then
+        org.set_agenda_dir(org.path_global_wiki)
+        set_global_agenda_files = true
+      else
+        org.set_agenda_dir(org.path_local_wiki)
+        set_global_agenda_files = false
+      end
     end
 
     if notify then
@@ -103,7 +109,7 @@ M.todo = {
   end,
 }
 M.tags = {
-  get_tags = function(is_last)
+  match_tags = function(is_last)
     is_last = is_last or false
     local opts = {
       last = is_last,
@@ -112,7 +118,7 @@ M.tags = {
     if not set_global_agenda_files then
       org.set_agenda_dir(org.path_global_wiki)
     end
-    tags.get_tags("search tags", function()
+    tags.match_tags("search tags", function()
       org.set_agenda_dir(org.path_local_wiki)
     end, opts)
   end,

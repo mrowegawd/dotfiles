@@ -38,9 +38,12 @@ copy_mode = "prefix+shift+v"
 # +------------------------------------------------------------------------------+
 
 new_workspace = "prefix+shift+n"
-previous_workspace = "prefix+ctrl+k"
-next_workspace = "prefix+ctrl+j"
+
+# previous_workspace = "prefix+ctrl+k"
+# next_workspace = "prefix+ctrl+j"
+
 close_workspace = "prefix+shift+x"
+
 switch_workspace = "prefix+1..9"
 workspace_picker = "prefix+w"
 
@@ -56,6 +59,7 @@ new_worktree = ""
 # +------------------------------------------------------------------------------+
 
 new_tab = "alt+shift+n"
+switch_tab = "alt+1..9"
 
 next_tab = "alt+ctrl+l"
 previous_tab = "alt+ctrl+h"
@@ -82,26 +86,42 @@ last_pane = "prefix+;"  # tmux last-pane | default: "" (unset)
 [[keys.command]]
 key = "alt+h"
 type = "plugin_action"
-command = "smart-splits.nvim.left"
-description = "navigate left (vim/herdr)"
+command = "herdr-splits.nav-left"
 
 [[keys.command]]
 key = "alt+j"
 type = "plugin_action"
-command = "smart-splits.nvim.down"
-description = "navigate down (vim/herdr)"
+command = "herdr-splits.nav-down"
 
 [[keys.command]]
 key = "alt+k"
 type = "plugin_action"
-command = "smart-splits.nvim.up"
-description = "navigate up (vim/herdr)"
+command = "herdr-splits.nav-up"
 
 [[keys.command]]
 key = "alt+l"
 type = "plugin_action"
-command = "smart-splits.nvim.right"
-description = "navigate right (vim/herdr)"
+command = "herdr-splits.nav-right"
+
+[[keys.command]]
+key = "alt+shift+h"
+type = "plugin_action"
+command = "herdr-splits.resize-left"
+
+[[keys.command]]
+key = "alt+shift+j"
+type = "plugin_action"
+command = "herdr-splits.resize-down"
+
+[[keys.command]]
+key = "alt+shift+k"
+type = "plugin_action"
+command = "herdr-splits.resize-up"
+
+[[keys.command]]
+key = "alt+shift+l"
+type = "plugin_action"
+command = "herdr-splits.resize-right"
 
 # +------------------------------------------------------------------------------+
 # | MISC or CUSTOM BINDING                                                       |

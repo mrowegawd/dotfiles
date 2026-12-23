@@ -8,6 +8,9 @@ local lazy = require("utils.plugin").require_lazy
 local UtilKey = lazy "utils.map"
 local Log = lazy "utils.log"
 
+local diag = UtilKey.lsp.diagnostic_goto
+local Snacks = lazy "snacks"
+
 ---@param min_height? integer
 local function allow_height(min_height)
   local ui = vim.api.nvim_list_uis()[1]
@@ -62,6 +65,72 @@ local function set_img_dashboard()
   }
 end
 
+local jump_scope = function(is_prev)
+  vim.fn.win_execute(vim.api.nvim_get_current_win(), "normal! m'")
+  Snacks.scope.jump { bottom = not is_prev }
+end
+
+---@param is_prev boolean?
+---@param is_diag boolean?
+local function __jump_lsp_mark_githunk(is_prev, is_diag)
+  is_prev = is_prev or false
+  is_diag = is_diag or false
+
+  local exclude_win = { "codecompanion", "pdfview", "NeogitStatus" }
+  if vim.tbl_contains(exclude_win, vim.bo.filetype) then
+    return
+  end
+
+  local key = {
+    hilist = is_prev and "Hi{" or "Hi}",
+    snack_word = is_prev and -vim.v.count1 or vim.v.count1,
+    neogidiffview = is_prev and "}" or "{",
+    wo_diff = is_prev and "[c" or "]c",
+    gs_hunk = is_prev and "prev" or "next",
+    diagnostic = is_prev and -1 or 1,
+  }
+
+  local ok, hilist = pcall(vim.fn.HiList)
+  if ok and hilist and #hilist > 0 then
+    return vim.cmd(key.hilist)
+  end
+
+  if vim.g.snacks_word_highlight then
+    Snacks.words.jump(key.snack_word, true)
+    return
+  end
+
+  if is_diag then
+    diag(key.diagnostic)()
+    return
+  end
+
+  if vim.wo.diff then
+    vim.cmd.normal { key.wo_diff, bang = true }
+    return
+  end
+
+  if vim.bo.filetype == "NeogitDiffView" then
+    UtilKey.feedkey(key.neogidiffview, "m")
+    return
+  end
+
+  local gs = package.loaded.gitsigns
+  if gs then
+    vim.schedule(function()
+      gs.nav_hunk(key.gs_hunk, {
+        navigation_message = false,
+        foldopen = true,
+      })
+    end)
+    return
+  end
+
+  -- vim.fn.win_execute(vim.api.nvim_get_current_win(), "normal! m'")
+  -- Snacks.scope.jump { bottom = not is_prev }
+  jump_scope(is_prev)
+end
+
 add {
   {
     src = "folke/snacks.nvim",
@@ -71,6 +140,7 @@ add {
           enabled = true,
           -- level = vim.log.levels.TRACE,
         },
+        input = { enabled = true },
         words = { enabled = false },
         image = {
           enabled = true,
@@ -321,6 +391,10 @@ add {
           win = {
             input = {
               keys = {
+
+                ["<a-n>"] = { "list_down", mode = { "i", "n" } },
+                ["<a-p>"] = { "list_up", mode = { "i", "n" } },
+
                 ["<a-c>"] = { "toggle_cwd", mode = { "n", "i" } },
                 ["<c-o>"] = { "toggle_hidden", mode = { "i", "n" } },
                 ["<F5>"] = { "toggle_preview", mode = { "i", "n" } },
@@ -334,6 +408,9 @@ add {
             },
             list = {
               keys = {
+                ["<a-n>"] = "list_down",
+                ["<a-p>"] = "list_up",
+
                 ["<F4>"] = "cycle_win",
                 ["<F3>"] = "toggle_maximize",
 
@@ -385,161 +462,91 @@ add {
         },
       }
     end,
-    on_setup = function()
-      local Snacks = lazy "snacks"
-
-      local diag = UtilKey.lsp.diagnostic_goto
-
-      Snacks.toggle.option("wrap", { name = "Wrap" }):map "<Leader>uw"
-      Snacks.toggle.zen():map "<Leader>uz"
-      Snacks.toggle.zoom():map "<Leader>mm"
-
-      UtilKey.nnoremap("<Leader>ii", function()
-        Snacks.picker.icons()
-      end)
-
-      local jump_scope = function(is_prev)
-        vim.fn.win_execute(vim.api.nvim_get_current_win(), "normal! m'")
-        Snacks.scope.jump { bottom = not is_prev }
-      end
-
-      ---@param is_prev boolean?
-      ---@param is_diag boolean?
-      local function __jump_lsp_mark_githunk(is_prev, is_diag)
-        is_prev = is_prev or false
-        is_diag = is_diag or false
-
-        local exclude_win = { "codecompanion", "pdfview" }
-        if vim.tbl_contains(exclude_win, vim.bo.filetype) then
-          return
-        end
-
-        local key = {
-          hilist = is_prev and "Hi{" or "Hi}",
-          snack_word = is_prev and -vim.v.count1 or vim.v.count1,
-          neogidiffview = is_prev and "}" or "{",
-          wo_diff = is_prev and "[c" or "]c",
-          gs_hunk = is_prev and "prev" or "next",
-          diagnostic = is_prev and -1 or 1,
-        }
-
-        local ok, hilist = pcall(vim.fn.HiList)
-        if ok and hilist and #hilist > 0 then
-          return vim.cmd(key.hilist)
-        end
-
-        if vim.g.snacks_word_highlight then
-          Snacks.words.jump(key.snack_word, true)
-          return
-        end
-
-        if is_diag then
-          diag(key.diagnostic)()
-          return
-        end
-
-        if vim.wo.diff then
-          vim.cmd.normal { key.wo_diff, bang = true }
-          return
-        end
-
-        if vim.bo.filetype == "NeogitDiffView" then
-          UtilKey.feedkey(key.neogidiffview, "m")
-          return
-        end
-
-        local gs = package.loaded.gitsigns
-        if gs then
-          vim.schedule(function()
-            gs.nav_hunk(key.gs_hunk, {
-              navigation_message = false,
-              foldopen = true,
-            })
-          end)
-          return
-        end
-
-        -- vim.fn.win_execute(vim.api.nvim_get_current_win(), "normal! m'")
-        -- Snacks.scope.jump { bottom = not is_prev }
-        jump_scope(is_prev)
-      end
-
-      UtilKey.nnoremap("<C-j>", function()
-        __jump_lsp_mark_githunk(false, true)
-      end)
-
-      UtilKey.nnoremap("<C-k>", function()
-        __jump_lsp_mark_githunk(true, true)
-      end)
-
-      UtilKey.nnoremap("<C-x><C-g>k", function()
-        jump_scope(true) -- go up
-      end, { desc = "Jump: go up scope [snacks.nvim])" })
-      UtilKey.nnoremap("<C-x><C-g>j", function()
-        jump_scope(false) -- go down
-      end, { desc = "Jump: go down scope [snacks.nvim])" })
-
-      UtilKey.nnoremap("<Leader>cF", function()
-        Snacks.rename.rename_file()
-      end, { desc = "Action: rename file" })
-
-      UtilKey.nnoremap("<LocalLeader>nw", function()
-        lazy("snacks.notifier").show_history {
-          filter = function(n)
-            local lvl = vim.log.levels[n.level:upper()] -- only show -> WARN and ERROR
-            return lvl >= vim.log.levels.WARN
-          end,
-        }
-      end, { desc = "Notify: show WARN/ERROR history [snacks.nvim]" })
-
-      UtilKey.nnoremap("<LocalLeader>nd", function()
-        lazy("snacks.notifier").hide()
-      end, { desc = "Notify: dismiss all notifications [snacks.nvim]" })
-
-      UtilKey.nnoremap("<LocalLeader>nl", function()
-        lazy("snacks.notifier").show_history {
-          -- filter = function(n)
-          --   return vim.log.levels[n.level:upper()] >= vim.log.levels.TRACE
-          -- end,
-        }
-      end, { desc = "Notify: show notification history [snacks.nvim]" })
-
-      UtilKey.nnoremap("<LocalLeader>no", function()
-        vim.cmd "messages"
-      end, { desc = "Notify: show messages" })
-
-      UtilKey.nnoremap("<c-n>", function()
-        __jump_lsp_mark_githunk()
-      end, { desc = "LSP: next -> snack scope, mark, githunk, highlighter" })
-
-      UtilKey.nnoremap("<c-p>", function()
-        __jump_lsp_mark_githunk(true)
-      end, { desc = "LSP:prev -> snack scope, mark, githunk, highlighter" })
-
-      local is_set_toggle_words = false
-      local function toggle_words()
-        local is_enabled = Snacks.words.enabled
-
-        if is_enabled and is_set_toggle_words then
-          Snacks.words.disable()
-          is_set_toggle_words = false
-        else
-          Snacks.words.enable()
-          is_set_toggle_words = true
-        end
-        Log.info("Jump Word: " .. tostring(not is_enabled))
-      end
-
-      UtilKey.nnoremap("<Leader>lh", function()
-        vim.schedule(function()
-          toggle_words()
-        end)
-        if vim.g.snacks_word_highlight then
-          vim.g.snacks_word_highlight = false
-          return
-        end
-        vim.g.snacks_word_highlight = true
-      end, { desc = "LSP: toggle word references" })
-    end,
+    on_setup = function() end,
   },
 }
+
+UtilKey.nnoremap("<c-n>", function()
+  __jump_lsp_mark_githunk()
+end, { desc = "LSP: next -> snack scope, mark, githunk, highlighter" })
+
+UtilKey.nnoremap("<c-p>", function()
+  __jump_lsp_mark_githunk(true)
+end, { desc = "LSP:prev -> snack scope, mark, githunk, highlighter" })
+
+Snacks.toggle.option("wrap", { name = "Wrap" }):map "<Leader>uw"
+Snacks.toggle.zen():map "<Leader>uz"
+Snacks.toggle.zoom():map "<Leader>mm"
+
+UtilKey.nnoremap("<Leader>ii", function()
+  Snacks.picker.icons()
+end)
+
+UtilKey.nnoremap("<C-j>", function()
+  __jump_lsp_mark_githunk(false, true)
+end)
+
+UtilKey.nnoremap("<C-k>", function()
+  __jump_lsp_mark_githunk(true, true)
+end)
+
+UtilKey.nnoremap("<C-x><C-g>k", function()
+  jump_scope(true) -- go up
+end, { desc = "Jump: go up scope [snacks.nvim])" })
+UtilKey.nnoremap("<C-x><C-g>j", function()
+  jump_scope(false) -- go down
+end, { desc = "Jump: go down scope [snacks.nvim])" })
+
+UtilKey.nnoremap("<Leader>cF", function()
+  Snacks.rename.rename_file()
+end, { desc = "Action: rename file" })
+
+UtilKey.nnoremap("<LocalLeader>nw", function()
+  lazy("snacks.notifier").show_history {
+    filter = function(n)
+      local lvl = vim.log.levels[n.level:upper()] -- only show -> WARN and ERROR
+      return lvl >= vim.log.levels.WARN
+    end,
+  }
+end, { desc = "Notify: show WARN/ERROR history [snacks.nvim]" })
+
+UtilKey.nnoremap("<LocalLeader>nd", function()
+  lazy("snacks.notifier").hide()
+end, { desc = "Notify: dismiss all notifications [snacks.nvim]" })
+
+UtilKey.nnoremap("<LocalLeader>nl", function()
+  lazy("snacks.notifier").show_history {
+    -- filter = function(n)
+    --   return vim.log.levels[n.level:upper()] >= vim.log.levels.TRACE
+    -- end,
+  }
+end, { desc = "Notify: show notification history [snacks.nvim]" })
+
+UtilKey.nnoremap("<LocalLeader>no", function()
+  vim.cmd "messages"
+end, { desc = "Notify: show messages" })
+
+local is_set_toggle_words = false
+local function toggle_words()
+  local is_enabled = Snacks.words.enabled
+
+  if is_enabled and is_set_toggle_words then
+    Snacks.words.disable()
+    is_set_toggle_words = false
+  else
+    Snacks.words.enable()
+    is_set_toggle_words = true
+  end
+  Log.info("Jump Word: " .. tostring(not is_enabled))
+end
+
+UtilKey.nnoremap("<Leader>lh", function()
+  vim.schedule(function()
+    toggle_words()
+  end)
+  if vim.g.snacks_word_highlight then
+    vim.g.snacks_word_highlight = false
+    return
+  end
+  vim.g.snacks_word_highlight = true
+end, { desc = "LSP: toggle word references" })

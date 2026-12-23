@@ -65,7 +65,7 @@ run_once xsettingsd xsettingsd
 # getcolors
 
 getcolors() {
-  eval "$(rdb -query 2>/dev/null | awk '
+  eval "$(xrdb -query 2>/dev/null | awk '
     {
       key = $1
       sub(/:$/, "", key)              # buang colon di akhir

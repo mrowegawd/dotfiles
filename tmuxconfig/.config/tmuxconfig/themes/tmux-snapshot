@@ -6,48 +6,49 @@
 
 # --- Statusline ---------------------------------------------------------------
 
-STATUSLINE_FG="#575757"
-STATUSLINE_BG="#0f0f0f"
-STATUSLINE_BG_MESSAGE="#88a7e4"
+STATUSLINE_FG="#484848"
+STATUSLINE_FG_BRIGHT="#6c6c6c"
+STATUSLINE_BG="#121212"
+STATUSLINE_BG_MESSAGE="#f1f1be"
 
 # --- Tabs / Windows -----------------------------------------------------------
 
-TAB_ACTIVE_FG="#0b0b0b"
-TAB_ACTIVE_BG="#c86a38"
+TAB_ACTIVE_FG="#191919"
+TAB_ACTIVE_BG="#2167a1"
 
 TAB_INACTIVE_FG="#7fa9cc"
 TAB_INACTIVE_BG="#374a59"
 
 # --- Session ------------------------------------------------------------------
 
-SESSION_BG="#0f0f0f"
-SESSION_FG="#575757"
+SESSION_BG="#121212"
+SESSION_FG="#484848"
 
 # --- Tmux ---------------------------------------------------------------------
 
-TMUX_BG="#0b0b0b"
-TMUX_FG="#b0ac95"
-TMUX_INACTIVE_BG="#090909"
-TMUX_KEYWORD="#957fb8"
-TMUX_VISUAL_BG="#2d4f67"
+TMUX_BG="#191919"
+TMUX_FG="#aaaaaa"
+TMUX_INACTIVE_BG="#151515"
+TMUX_KEYWORD="#2167a1"
+TMUX_VISUAL_BG="#fce094"
 
 # --- File manager -------------------------------------------------------------
 
 # Background used when yazi/file-manager is active.
 # Kept in sync with the file-manager background used by Neovim.
-FM_BG="#090909"
+FM_BG="#121212"
 
 # --- Pane borders -------------------------------------------------------------
-BORDER_ACTIVE="#272727"
-BORDER_INACTIVE="#0d0d0d"
-BORDER_INACTIVE_STATUS_FG="#0d0d0d"
+BORDER_ACTIVE="#363636"
+BORDER_INACTIVE="#1d1d1d"
+BORDER_INACTIVE_STATUS_FG="#1d1d1d"
 
 # --- General colors -----------------------------------------------------------
 
-RED="#d8616b"
-BLUE="#7E9CD8"
-WHITE="#c8c093"
-GREEN="#98BB6C"
+RED="#ca827c"
+BLUE="#569CD6"
+WHITE="#D4D4D4"
+GREEN="#73C991"
 YELLOW="#dcdcaa"
 
 
@@ -149,7 +150,7 @@ set -g status-right "\
 #[fg=$RED]#{?pane_input_off,🔒 Input OFF,}\
 #[default] \
 #[fg=$BLUE] #($HOME/.config/tmuxconfig/scripts/status-ses-tmux \"#S\") \
-#[fg=$YELLOW]  #(date +\"%A %d-%b-%Y\" | sed \
+#[fg=$STATUSLINE_FG_BRIGHT]  #(date +\"%A %d-%b-%Y\" | sed \
 -e 's/Monday/Senin/' \
 -e 's/Tuesday/Selasa/' \
 -e 's/Wednesday/Rabu/' \
@@ -168,123 +169,56 @@ set -g status-right "\
 # STATUS LEFT
 # ==============================================================================
 
-set -g status-left-length 100
+# Italic glyph (/tab/). Use this code to prevent it from breaking when copied and pasted.
+SL="\ue0ba"
+SR="\ue0bc"
 
-# Session name.
-#
-# Wide terminal:
-#   use normal session block.
-#
-# Narrow terminal:
-#   use a wider invisible/padded area before the session name so that
-#   the statusline remains visually balanced.
+set -g window-status-separator ""
 
 set -g status-left "\
-#{?#{>=:#{window_width},80},\
-#[bg=$SESSION_FG]#[fg=$SESSION_BG] ❐ #[bold]#S,\
-#[bg=$SESSION_BG]#[fg=$SESSION_FG]\
-#(printf '%*s' $(( $(tmux display -p '#{window_width}') * 18 / 100 )) '')\
- ❐ #[bold]#S \
-}\
-\
-#{?#{==:#I,1},\
-\
-#{?#{==:#{pane_mode},copy-mode},\
-\
-#{?#{>=:#{window_width},80},\
-#[fg=$SESSION_BG]#[bg=$RED],\
-#[fg=$STATUSLINE_BG]#[bg=$RED]\
-},\
-\
-#{?#{>=:#{window_width},80},\
-#[fg=$SESSION_BG]#[bg=$TAB_ACTIVE_BG],\
-#[fg=$STATUSLINE_BG]#[bg=$TAB_ACTIVE_BG]\
-}\
-}\
-,\
-\
-#{?#{>=:#{window_width},80},\
-#[fg=$SESSION_BG]#[bg=$STATUSLINE_BG],\
-#[fg=$STATUSLINE_BG]#[bg=$STATUSLINE_BG]\
-}\
-\
+#{?#{e|>=:#{client_width},80},\
+#[fg=$SESSION_BG]#[bg=$SESSION_FG] ❐ #[bold]#S #[nobold]\
+#[fg=$SESSION_FG]\
+#{?#{==:#I,1},#[bg=$TAB_ACTIVE_BG],#[bg=$STATUSLINE_BG]}\
+${SR},\
 }"
-
 
 # ==============================================================================
 # WINDOW STATUS — ACTIVE
 # ==============================================================================
 
 set -g window-status-current-format "\
-#{?pane_in_mode,\
-\
-#{?#{==:#I,1},\
-#[fg=$RED]#[bg=$RED],\
-#[fg=$STATUSLINE_BG]#[bg=$RED]\
+#{?#{&&:#{==:#I,1},#{e|>=:#{client_width},80}},,\
+#[fg=$TAB_ACTIVE_BG]#[bg=$STATUSLINE_BG]${SL}\
 }\
-#[fg=$STATUSLINE_BG]#[bg=$RED],\
-\
-#{?#{==:#I,1},\
-#[fg=$TAB_ACTIVE_BG]#[bg=$TAB_ACTIVE_BG],\
-#[fg=$STATUSLINE_BG]#[bg=$TAB_ACTIVE_BG]\
-}\
-#[fg=$TAB_ACTIVE_FG]#[bg=$TAB_ACTIVE_BG]\
-}\
-\
-#[none,bold] #I:\
-#{?#{==:#{automatic-rename},1},\
-#{=30:#{b:pane_current_path}},\
-#{window_name}\
-}\
+#[fg=$TAB_ACTIVE_FG]#[bg=$TAB_ACTIVE_BG]#[bold] #I:\
+#{?#{==:#{automatic-rename},1},#{=30:#{b:pane_current_path}},#{window_name}}\
 #[nobold]\
-\
 #{?window_zoomed_flag,\
-#{?pane_in_mode,\
-#[fg=$TMUX_BG]󰁌 ,\
-#[fg=$YELLOW]󰁌 \
-},\
-}\
-\
+#{?pane_in_mode,#[fg=$TMUX_BG],#[fg=$YELLOW]} 󰁌,\
+} \
 #{?#{==:#{pane_mode},copy-mode},\
-\
 #{?#{e|>:#{search_count},0},\
-\
-#[fg=$RED]#[bg=$WHITE]\
-#[bg=$WHITE]#[fg=$TMUX_BG]#[bold] Found #{search_count} \
-#[fg=$WHITE]#[bg=$STATUSLINE_BG_MESSAGE],\
-\
-#[fg=$RED]#[bg=$STATUSLINE_BG_MESSAGE]\
+#[fg=$TAB_ACTIVE_BG]#[bg=$WHITE]${SR}\
+#[fg=$TMUX_BG]#[bold] Found #{search_count} #[nobold]\
+#[fg=$WHITE]#[bg=$STATUSLINE_BG_MESSAGE]${SR},\
+#[fg=$TAB_ACTIVE_BG]#[bg=$STATUSLINE_BG_MESSAGE]${SR}\
 }\
-\
-#[fg=$STATUSLINE_BG] ℓ \
-#{e|-|:#{history_size},#{scroll_position}}\
-/#{history_size} \
-#[fg=$STATUSLINE_BG_MESSAGE]#[bg=$STATUSLINE_BG],\
-\
-#[fg=$TAB_ACTIVE_BG]#[bg=$STATUSLINE_BG]\
+#[fg=$STATUSLINE_BG] ℓ #{e|-|:#{history_size},#{scroll_position}}/#{history_size} \
+#[fg=$STATUSLINE_BG_MESSAGE]#[bg=$STATUSLINE_BG]${SR},\
+#[fg=$TAB_ACTIVE_BG]#[bg=$STATUSLINE_BG]${SR}\
 }"
-
 
 # ==============================================================================
 # WINDOW STATUS — INACTIVE
 # ==============================================================================
 
 set -g window-status-format "\
-#[fg=$STATUSLINE_BG,bg=$STATUSLINE_BG]\
-#[fg=$STATUSLINE_FG,bg=$STATUSLINE_BG,noreverse] \
-#[none]#I:\
-#{?#{==:#{automatic-rename},1},\
-#{=30:#{b:pane_current_path}},\
-#{window_name}\
-} \
-\
-#{?window_zoomed_flag,\
-#[fg=$YELLOW]󰁌 ,\
-}\
-\
-#[fg=$STATUSLINE_BG,bg=$STATUSLINE_BG]\
-"
-
+#[fg=$STATUSLINE_FG]#[bg=$STATUSLINE_BG]#[none]\
+#{?#{&&:#{==:#I,1},#{e|>=:#{client_width},80}}, ,  }\
+#I:\
+#{?#{==:#{automatic-rename},1},#{=30:#{b:pane_current_path}},#{window_name}}\
+#{?window_zoomed_flag,#[fg=$YELLOW] 󰁌,}  "
 
 # ==============================================================================
 # OPTIONAL / DEBUG FORMATS

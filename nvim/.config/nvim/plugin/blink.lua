@@ -118,21 +118,6 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
           end,
           "fallback",
         },
-        -- ["<c-y>"] = {
-        --   function(cmp)
-        --     local luasnip = lazy "luasnip"
-        --     if cmp.is_visible() then
-        --       return cmp.select_and_accept()
-        --     elseif luasnip.expand_or_jumpable() then
-        --       return cmp.accept()
-        --     elseif luasnip.get_active_snip() then
-        --       return luasnip.jump(1)
-        --     elseif vim.snippet.active() then
-        --       return vim.snippet.jump(1)
-        --     end
-        --   end,
-        --   "fallback",
-        -- },
         ["<Tab>"] = {
           function()
             local luasnip = lazy "luasnip"
@@ -159,11 +144,6 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
             end
           end,
         },
-        -- ["<a-g>"] = {
-        --   function(cmp)
-        --     return cmp.show { providers = { "ripgrep" } }
-        --   end,
-        -- },
         ["<a-r>"] = {
           function(cmp)
             local current_provider = providers[idx]
@@ -341,7 +321,6 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
         },
       },
       snippets = { preset = "luasnip" },
-      -- Disable command line completion:
       cmdline = {
         completion = { menu = { auto_show = true }, ghost_text = { enabled = false } },
         keymap = {
@@ -350,7 +329,6 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
           ["<Left>"] = false,
 
           ["<a-y>"] = { "select_and_accept" },
-          -- ["<c-y>"] = { "select_and_accept" },
 
           ["<a-j>"] = {
             function()
@@ -463,20 +441,129 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
               before_reload_cache = function() end,
             },
           },
-          -- ripgrep = {
-          --   name = "RG",
-          --   module = "blink-ripgrep",
-          --   opts = {
-          --     project_root_marker = { "package.json", ".git" },
-          --     backend = {
-          --       use = "gitgrep-or-ripgrep",
-          --     },
-          --   },
-          -- },
+          lsp = {
+            name = "LSP",
+            module = "blink.cmp.sources.lsp",
+            score_offset = 0,
+            -- I need a way to show completion items that match the current cursor
+            -- context. For example, if the cursor is inside a function, its parameters
+            -- should appear in the completion popup. If it's inside a struct object,
+            -- its fields and properties should show up, and so on.
+            transform_items = function(_, items)
+              local ok, ctx = pcall(function()
+                return lazy("utils.lsp.blink-ts-context").get()
+              end)
+              if not ok or not ctx then
+                return items
+              end
+
+              local K = vim.lsp.protocol.CompletionItemKind
+
+              local function add(item, delta)
+                item.score_offset = (item.score_offset or 0) + delta
+              end
+
+              for _, item in ipairs(items) do
+                local kind = item.kind
+
+                -- 1. Parameter functions
+                if ctx.inside_function and not ctx.after_member_access and not ctx.type_context then
+                  if ctx.params[item.label] then
+                    add(item, 120)
+                  elseif ctx.locals[item.label] then
+                    add(item, 80)
+                  elseif kind == K.Variable then
+                    add(item, 20)
+                  end
+                end
+
+                -- 2. Struct literal / member access
+                if ctx.struct_literal or ctx.after_member_access then
+                  if kind == K.Field or kind == K.Property then
+                    add(item, 110)
+                  elseif kind == K.Method then
+                    add(item, 90)
+                  end
+                end
+
+                -- 3. Type annotation
+                if ctx.type_context then
+                  if
+                    kind == K.Class
+                    or kind == K.Struct
+                    or kind == K.Interface
+                    or kind == K.Enum
+                    or kind == K.TypeParameter
+                  then
+                    add(item, 130)
+                  elseif kind == K.EnumMember then
+                    add(item, 60)
+                  end
+                end
+
+                -- 4. Import statement
+                if ctx.import_context then
+                  if kind == K.Module or kind == K.Namespace or kind == K.File then
+                    add(item, 130)
+                  end
+                end
+
+                -- 5. Call argument → variabel / const / functions
+                if ctx.call_argument then
+                  if kind == K.Variable or kind == K.Constant or kind == K.EnumMember then
+                    add(item, 40)
+                  elseif kind == K.Function or kind == K.Method then
+                    add(item, 30)
+                  end
+                end
+
+                -- 6. Table key → field / property
+                if ctx.table_key then
+                  if kind == K.Field or kind == K.Property then
+                    add(item, 120)
+                  end
+                end
+
+                -- 7. Assignment RHS → variabel / const / function
+                if ctx.assignment_rhs then
+                  if kind == K.Variable or kind == K.Constant then
+                    add(item, 50)
+                  elseif kind == K.Function then
+                    add(item, 30)
+                  end
+                end
+
+                -- 8. For-loop header → variabel / const (iterable, index)
+                if ctx.for_header then
+                  if kind == K.Variable or kind == K.Constant then
+                    add(item, 40)
+                  end
+                end
+              end
+
+              return items
+            end,
+          },
         },
       },
       appearance = {
         kind_icons = lazy("icons").kinds,
+      },
+      fuzzy = {
+        implementation = "rust",
+        sorts = {
+          "score",
+          function(a, b)
+            -- A safe replacement for "sort_text".
+            -- Return nil if either item doesn't have sortText,
+            -- so blink can fall back to the next sorter.
+            if a.sortText == nil or b.sortText == nil or a.sortText == b.sortText then
+              return nil
+            end
+            return a.sortText < b.sortText
+          end,
+          "label",
+        },
       },
     },
   },
