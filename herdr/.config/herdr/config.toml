@@ -71,9 +71,9 @@ move_tab_next = "alt+ctrl+Right"
 # | PANE                                                                         |
 # +------------------------------------------------------------------------------+
 
-split_vertical = ["prefix+l", "prefix+enter"]
-split_horizontal = ["prefix+j", "prefix+shift+enter"]
-zoom = "alt+shift+m"
+split_vertical = "prefix+l"
+split_horizontal = "prefix+j"
+zoom = "prefix+shift+m"
 last_pane = "prefix+;"  # tmux last-pane | default: "" (unset)
 
 # focus_pane_left = "alt+h"  # tmux h/j/k/l  | default: "prefix+h" (unchanged)
@@ -84,22 +84,22 @@ last_pane = "prefix+;"  # tmux last-pane | default: "" (unset)
 # ├──────────────────────────────┤ NAVIGATE PANE ├────────────────────────────┤
 
 [[keys.command]]
-key = "alt+h"
+key = "ctrl+h"
 type = "plugin_action"
 command = "herdr-splits.nav-left"
 
 [[keys.command]]
-key = "alt+j"
+key = "ctrl+j"
 type = "plugin_action"
 command = "herdr-splits.nav-down"
 
 [[keys.command]]
-key = "alt+k"
+key = "ctrl+k"
 type = "plugin_action"
 command = "herdr-splits.nav-up"
 
 [[keys.command]]
-key = "alt+l"
+key = "ctrl+l"
 type = "plugin_action"
 command = "herdr-splits.nav-right"
 
@@ -190,11 +190,19 @@ height = "80%"
 # command = "herdr-float.toggle"
 # description = "Toggle floating scratch shell"
 
+# install: herdr plugin install meerzulee/herdr-float --yes
+[[keys.command]]
+key = "alt+shift+t"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+width = "80%"
+height = "50%"
+
 [[keys.command]]
 key = "alt+f"
 type = "shell"
-command = "hd-toggle-pane handle_split_term"
-description = "Toggle Split term"
+command = "$HOME/.config/miscxrdb/bin/hd-toggle-pane handle_split_term"
+description = "toggle vsplit term"
 
 # ╒══════════════════════════════════════════════════════════════════════════════╕
 #                                      THEMES

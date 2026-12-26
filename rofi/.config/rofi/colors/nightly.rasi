@@ -1,17 +1,17 @@
 * {
-    background:                     #151515;
-    foreground:                     #151515;
-    background-alt:                 #7e7e7e;
-    border:               			    #7E9CD8;
-    border-alt:               		  #FF9E3B;
-    selected:               		    #7e7e7e;
-    selected-alt:               		#705f8a;
-    urgent:                         #a48ec7;
+    background:                     #282828;
+    foreground:                     #282828;
+    background-alt:                 #888888;
+    border:               			    #f470df;
+    border-alt:               		  #e5b76f;
+    selected:               		    #c8c8c8;
+    selected-alt:               		#3387ce;
+    urgent:                         #ef80bf;
 
-    green:                          #080f0d;
-    red:                            #734a41;
-    blue:                           #7E9CD8;
-    yellow:                         #FF9E3B;
+    green:                          #111916;
+    red:                            #764c48;
+    blue:                           #f470df;
+    yellow:                         #e5b76f;
 
-    keyword:                        #957fb8;
+    keyword:                        #2167a1;
 }

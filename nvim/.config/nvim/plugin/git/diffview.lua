@@ -158,19 +158,20 @@ add {
 
             { "n", "o", actions.focus_files, { desc = "Git: bring focus to the file panel [diffview-view]" } },
             { "n", "<a-e>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-view]" } },
+            { "n", "<a-E>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-view]" } },
 
             --  ───────────────────────────[ GIT CONFLICT ]────────────────────────
-            { "n", "<C-x><C-n>", actions.next_conflict, { desc = "Git: next conflict [diffview-view]" } },
-            { "n", "<C-x><C-p>", actions.prev_conflict, { desc = "Git: prev conflict [diffview-view]" } },
+            { "n", "<C-x>gn", actions.next_conflict, { desc = "Git: next conflict [diffview-view]" } },
+            { "n", "<C-x>gp", actions.prev_conflict, { desc = "Git: prev conflict [diffview-view]" } },
 
 
-            { "n", "<C-x>c1", actions.conflict_choose "ours", { desc = "Git: choose OURS conflict [diffview-view]" } },
-            { "n", "<C-x>c3", actions.conflict_choose "theirs", { desc = "Git: choose THEIRS conflict [diffview-view]" }, },
-            { "n", "<C-x>c0", actions.conflict_choose "base", { desc = "Git: choose BASE (kosong) conflict [diffview-view]" } },
-            { "n", "<C-x>c2", actions.conflict_choose "all", { desc = "Git: choose BOTH conflict [diffview-view]" } },
+            { "n", "<C-x>g1", actions.conflict_choose "ours", { desc = "Git: choose OURS conflict [diffview-view]" } },
+            { "n", "<C-x>g3", actions.conflict_choose "theirs", { desc = "Git: choose THEIRS conflict [diffview-view]" }, },
+            { "n", "<C-x>g0", actions.conflict_choose "base", { desc = "Git: choose BASE (kosong) conflict [diffview-view]" } },
+            { "n", "<C-x>g2", actions.conflict_choose "all", { desc = "Git: choose BOTH conflict [diffview-view]" } },
 
-            { "n", "<C-x>cN", actions.conflict_choose "none", { desc = "Git: delete region conflict [diffview-view]" } },
-            { "n", "<C-x>cA", actions.conflict_choose_all "none", { desc = "Git: delete all region conflict [diffview-view]" }, },
+            { "n", "<C-x>gN", actions.conflict_choose "none", { desc = "Git: delete region conflict [diffview-view]" } },
+            { "n", "<C-x>gA", actions.conflict_choose_all "none", { desc = "Git: delete all region conflict [diffview-view]" }, },
 
             --  ───────────────────────────────[ MISC ]────────────────────────────
             { "n", "<F4>", actions.cycle_layout, { desc = "Git: cycle through available layouts [diffview-view]" } },
@@ -187,6 +188,7 @@ add {
             { "n", "<CR>", actions.select_entry, { desc = "Git: open entry (alternative) [diffview-panel]" }, },
             { "n", "<2-LeftMouse>", actions.select_entry, { desc = "Git: open entry (alternative-back) [diffview-panel]" }, },
             { "n", "<a-e>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-panel]" } },
+            { "n", "<a-E>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-panel]" } },
 
             { "n", "h", false },
 
@@ -202,8 +204,8 @@ add {
             { "n", "<PageUp>", actions.scroll_view(-0.25), { desc = "Git: scroll view up [diffview-panel]" } },
             { "n", "<PageDown>", actions.scroll_view(0.25), { desc = "Git: scroll view down [diffview-panel]" } },
 
-            { "n", "<a-n>", actions.select_next_entry, { desc = "Git: next select entry [diffview-panel]" }, },
-            { "n", "<a-p>", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-panel]" }, },
+            { "n", "<C-n>", actions.select_next_entry, { desc = "Git: next select entry [diffview-panel]" }, },
+            { "n", "<C-p>", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-panel]" }, },
             { "n", "gn", actions.select_next_entry, { desc = "Git: next select entry [diffview-panel]" }, },
             { "n", "gp", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-panel]" }, },
 
@@ -219,18 +221,18 @@ add {
             { "n", "zM", actions.close_all_folds, { desc = "Git: close all folds [diffview-panel]" } },
 
             { "n", "<tab>", actions.toggle_fold, { desc = "Git: toggle fold (alternative-back) [diffview-panel]" } },
-            { "n", "<s-tab>", actions.close_all_folds, { desc = "Git: close all folds (alternative-back) [diffview-panel]" }, },
+            { "n", "zr", actions.toggle_fold, { desc = "Git: toggle fold [diffview-panel]" } },
 
             --  ───────────────────────────[ GIT CONFLICT ]────────────────────────
-            { "n", "<C-x><C-n>", actions.next_conflict, { desc = "Git: next git conflict [diffview-panel]" } },
-            { "n", "<C-x><C-p>", actions.prev_conflict, { desc = "Git: prev git conflict [diffview-panel]" } },
+            { "n", "<C-x>gn", actions.next_conflict, { desc = "Git: next git conflict [diffview-panel]" } },
+            { "n", "<C-x>gp", actions.prev_conflict, { desc = "Git: prev git conflict [diffview-panel]" } },
 
-            { "n", "<C-x>c1", actions.conflict_choose_all "ours", { desc = "Git: choose ALL OURS conflict [diffview-panel]" }, },
-            { "n", "<C-x>c3", actions.conflict_choose_all "theirs", { desc = "Git: choose ALL THEIRS conflict [diffview-panel]" }, },
-            { "n", "<C-x>c0", actions.conflict_choose_all "base", { desc = "Git: choose ALL BASE conflict [diffview-panel]" }, },
-            { "n", "<C-x>c2", actions.conflict_choose_all "all", { desc = "Git: choose ALL BOTH conflict [diffview-panel]" }, },
+            { "n", "<C-x>g1", actions.conflict_choose_all "ours", { desc = "Git: choose ALL OURS conflict [diffview-panel]" }, },
+            { "n", "<C-x>g3", actions.conflict_choose_all "theirs", { desc = "Git: choose ALL THEIRS conflict [diffview-panel]" }, },
+            { "n", "<C-x>g0", actions.conflict_choose_all "base", { desc = "Git: choose ALL BASE conflict [diffview-panel]" }, },
+            { "n", "<C-x>g2", actions.conflict_choose_all "all", { desc = "Git: choose ALL BOTH conflict [diffview-panel]" }, },
 
-            { "n", "<C-x>cA", actions.conflict_choose_all "none", { desc = "Git: delete all region conflict [diffview-panel]" }, },
+            { "n", "<C-x>gA", actions.conflict_choose_all "none", { desc = "Git: delete all region conflict [diffview-panel]" }, },
 
             --  ───────────────────────────────[ MISC ]────────────────────────────
             { "n", "g?", actions.help "file_panel", { desc = "Git: open the help panel [diffview-panel]" } },
@@ -248,6 +250,7 @@ add {
             { "n", "o", actions.select_entry, { desc = "Git: open the diff for the selected entry [diffview-history]" }, },
             { "n", "<2-LeftMouse>", actions.select_entry, { desc = "Git: open the diff for the selected entry [diffview-history]" }, },
             { "n", "<CR>", actions.select_entry, { desc = "Git: open the diff for the selected entry [diffview-history]" }, },
+            { "n", "<a-e>", actions.toggle_files, { desc = "Git: toggle the file panel [diffview-panel]" } },
 
             { "n", "h", false },
 
@@ -270,8 +273,8 @@ add {
             { "n", "<PageUp>", actions.scroll_view(-0.25), { desc = "Git: scroll view up [diffview-history]" } },
             { "n", "<PageDown>", actions.scroll_view(0.25), { desc = "Git: scroll view down [diffview-history]" } },
 
-            { "n", "<a-n>", actions.select_next_entry, { desc = "Git: next select entry [diffview-history]" } },
-            { "n", "<a-p>", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-history]" }, },
+            { "n", "<c-n>", actions.select_next_entry, { desc = "Git: next select entry [diffview-history]" } },
+            { "n", "<c-p>", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-history]" }, },
             { "n", "gn", actions.select_next_entry, { desc = "Git: next select entry [diffview-history]" } },
             { "n", "gp", actions.select_prev_entry, { desc = "Git: prev select entry [diffview-history]" }, },
 

@@ -197,15 +197,10 @@ add_local_or_remote {
           },
         },
         keymaps = {
-          actions = { -- General actions
-            up = { "<a-p>", "<C-k>", "k" },
-            down = { "<a-n>", "<C-j>", "j" },
+          actions = {
+            quit = { "q", "<Esc>", "<C-c>" },
 
-            next_item = "<a-n>",
-            prev_item = "<a-p>",
-
-            quit = { "q", "<Esc>","<C-c>" },
-
+            tab = { "<C-t>", "tn" },
             diselect_all = { "D" },
           },
 
@@ -290,8 +285,8 @@ add_local_or_remote {
 
             -- rename_title = "sT",
             --
-            -- add_item_to_qf = "st",
-            -- add_item_to_loc = "sy",
+            layout_up = "<a-k>",
+            layout_down = "<a-j>",
 
             integrations = {
               custom = {
@@ -371,9 +366,6 @@ add_local_or_remote {
             add_fix = "<C-x><C-f>",
             add_debug = "<C-x><C-d>",
             add_mark_annotation = "<C-x><C-n>",
-
-            move_item_down = "<C-n>",
-            move_item_up = "<C-p>",
 
             next_mark = "gn",
             prev_mark = "gp",

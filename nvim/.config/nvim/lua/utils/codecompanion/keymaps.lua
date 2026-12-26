@@ -137,10 +137,10 @@ function M.chat_keymaps()
       description = "Codecompanion: regenerate the last response",
     },
     -- Navigations
-    next_chat = { modes = { n = "<C-n>" } },
-    previous_chat = { modes = { n = "<C-p>" } },
-    previous_header = { modes = { n = "<A-p>" } },
-    next_header = { modes = { n = "<A-n>" } },
+    next_chat = { modes = { n = "<a-n>" } },
+    previous_chat = { modes = { n = "<a-p>" } },
+    previous_header = { modes = { n = "<C-p>" } },
+    next_header = { modes = { n = "<C-n>" } },
     fold_code = { modes = { n = "zc" } },
     goto_file_under_cursor = { modes = { n = { "gf", "<Leader>oe" } } },
 

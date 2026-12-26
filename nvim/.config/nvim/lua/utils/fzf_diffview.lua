@@ -36,7 +36,7 @@ local status_cmd_git = {
 
   ["compare current with specific hash diffbandit"] = function(commit_hash)
     lazy("vim-pack").load_now "diffbandit.nvim"
-    vim.cmd("DiffBanditGit --current --base " .. commit_hash)
+    vim.cmd("DiffBandit git --current --base " .. commit_hash)
   end,
 
   ["compare current with specific hash gitsigns"] = function(commit_hash)

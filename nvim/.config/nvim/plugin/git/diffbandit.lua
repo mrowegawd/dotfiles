@@ -43,8 +43,8 @@ add {
           -- Hunk jumps in the diff view and from the commit panel. They step from
           -- the cursor once it has moved off the last hunk jumped to.
           hunk_keys = {
-            next = "<C-n>",
-            prev = "<C-p>",
+            next = "<a-n>",
+            prev = "<a-p>",
           },
           document_keys = {
             top = "[d",
@@ -66,8 +66,8 @@ add {
             prev = "gp",
           },
           log_keys = {
-            next = "<a-n>", -- older (down the log)
-            prev = "<a-p>", -- newer (up the log)
+            next = "<C-n>", -- older (down the log)
+            prev = "<C-p>", -- newer (up the log)
             toggle_dock = "q",
             focus_dock = "L",
           },
@@ -109,8 +109,8 @@ add {
             alternate_toggle_expand = "za",
             expand_all = "zR",
             collapse_all = "zM",
-            next_diff = "<C-n>",
-            prev_diff = "<C-p",
+            next_diff = "<a-n>",
+            prev_diff = "<a-p",
             refresh = "<C-x>R",
             filter = "<C-x>F",
             -- close = { "q", "<Leader>bk" },
@@ -127,15 +127,15 @@ add {
         },
         merge = {
           keys = {
-            next_conflict = "<C-x><C-n>",
-            prev_conflict = "<C-x><C-p>",
-            accept_local = "<C-x>c1",
-            accept_remote = "<C-x>c3",
-            accept_both = "<C-x>c2",
+            next_conflict = "<C-x>gn",
+            prev_conflict = "<C-x>gp",
+            accept_local = "<C-x>g1",
+            accept_remote = "<C-x>g3",
+            accept_both = "<C-x>g2",
             apply_non_conflicting = "gA",
             focus_panel = "<Leader>op",
             snap = "]s",
-            toggle_panel = "<Leader>oo",
+            toggle_panel = "<a-e>",
             toggle_local = "gzh",
             toggle_remote = "gzl",
             show_all = "gza",

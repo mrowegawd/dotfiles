@@ -10,21 +10,21 @@ file-renamed-label = [R]
 # file-decoration-style = "#606018" overline
 file-style = syntax bold
 hunk-header-decoration-style = none
-hunk-header-style = "#9e88ac" bold "#19161b"
+hunk-header-style = "#a4d8ff" bold "#3e4b6c"
 line-numbers = true
 line-numbers-left-format = "▎{nm:>1} ▎"
 # line-numbers-left-style = green
-line-numbers-minus-style = "#9b433b"
-line-numbers-plus-style = "#0e9065"
+line-numbers-minus-style = "#a76e73"
+line-numbers-plus-style = "#4da894"
 line-numbers-right-format =  "▎{np:>1} ▎"
 # line-numbers-right-style = green
-line-numbers-zero-style = "#090909"
+line-numbers-zero-style = "#161621"
 
-minus-emph-style = "#ff796a" bold "#130b0b"
-minus-style = "#9b433b" bold "#130b0b"
+minus-emph-style = "#ffc6cf" bold "#292231"
+minus-style = "#a76e73" bold "#292231"
 
-plus-emph-style = "#19ffb6" bold "#07130f"
-plus-style = "#0e9065" bold "#07130f"
+plus-emph-style = "#8bffff" bold "#1d2935"
+plus-style = "#4da894" bold "#1d2935"
 
 syntax-theme = TwoDark
 whitespace-error-style = "#280050" reverse

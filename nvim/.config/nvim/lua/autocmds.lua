@@ -88,7 +88,7 @@ UtilAugroup("SmartClose", {
   command = function(event)
     vim.bo[event.buf].buflisted = false
     if vim.api.nvim_buf_is_valid(event.buf) and (#vim.api.nvim_list_wins() > 1) then
-      for _, x in pairs { "q", "<c-q>" } do
+      for _, x in pairs { "q", "<C-q>" } do
         vim.keymap.set("n", x, function()
           if vim.bo[event.buf].filetype == "qf" then
             local cmd_qf = "cclose"

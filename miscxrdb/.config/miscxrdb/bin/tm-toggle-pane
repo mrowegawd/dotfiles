@@ -520,67 +520,121 @@ handle_open_filetree() {
 # ╎ SPLIT TERMINAL                                           ╎
 # └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
 
+# handle_split_term_bak() {
+#   if [[ "$GET_TOTAL_ACTIVE_PANES" == 1 ]]; then
+#     setup_layout_workspace "$LAYOUT_SIDE"
+#   fi
+#
+#   update_global_pane_ids
+#
+#   TOGGLE_TERM_PANE_ID=$(__get_toggle_term_id "$CURRENT_SESSION" "$WINDOW_ID")
+#
+#   local get_pane_id_below_main_id
+#
+#   if ! __is_pane_id_exists "$TOGGLE_TERM_PANE_ID" || [[ "$TOGGLE_TERM_PANE_ID" == "$MAIN_PANE_ID" ]]; then
+#     _go_select_pane_with_id "$MAIN_PANE_ID"
+#     if [[ "$LAYOUT_SIDE" == "right" ]] || [[ "$LAYOUT_SIDE" == "left" ]]; then
+#       get_pane_id_below_main_id=$(_get_pane_below_main_pane_id "$MAIN_PANE_ID")
+#
+#       if [[ -n "$get_pane_id_below_main_id" ]]; then
+#         _go_select_pane_with_id "$get_pane_id_below_main_id"
+#         TOGGLE_TERM_PANE_ID=$(tmux split-window -hl 20 \
+#           -c '#{pane_current_path}' -P -F "#{pane_id}")
+#         _reset_pane_size
+#       else
+#         TOGGLE_TERM_PANE_ID=$(tmux split-window -vl 20 \
+#           -c '#{pane_current_path}' -P -F "#{pane_id}")
+#       fi
+#
+#     elif [[ "$LAYOUT_SIDE" == "nvim" ]]; then
+#       TOGGLE_TERM_PANE_ID=$(_get_pane_below_main_pane_id "$MAIN_PANE_ID")
+#     fi
+#
+#     if ! __is_pane_id_exists "$TOGGLE_TERM_PANE_ID"; then
+#       update_global_pane_ids
+#     fi
+#
+#     __update_pane_toggle_term "$CURRENT_SESSION" "$WINDOW_ID" "$TOGGLE_TERM_PANE_ID"
+#   fi
+#
+#   # Cek posisi pane saat ini (dari origin pane)
+#   local is_at_top is_at_bottom current_pane
+#   is_at_top=$(tmux display -p -t "$ORIGIN_PANE" '#{pane_at_top}')
+#   is_at_bottom=$(tmux display -p -t "$ORIGIN_PANE" '#{pane_at_bottom}')
+#
+#   if [[ "$is_at_top" == 1 && "$is_at_bottom" == 1 ]]; then
+#     if [[ "$ORIGIN_PANE" != "$TOGGLE_TERM_PANE_ID" ]]; then
+#       _go_select_pane_with_id "$MAIN_PANE_ID"
+#     else
+#       tmux split-window -vl 15 -c '#{pane_current_path}'
+#       _go_select_pane_with_id "$TOGGLE_TERM_PANE_ID"
+#     fi
+#     return
+#   fi
+#
+#   if [[ $is_at_top == 1 ]]; then
+#     _go_last_pane
+#     tmux resize-pane -t "$TOGGLE_TERM_PANE_ID" -y "$FIXED_HEIGHT_BELOW_PANE"
+#   elif [[ $is_at_bottom == 1 ]]; then
+#     _go_select_pane_with_id "$MAIN_PANE_ID"
+#     current_pane=$(tmux display-message -p '#{pane_id}')
+#     if [[ "$current_pane" != "$TOGGLE_TERM_PANE_ID" ]]; then
+#       tmux resize-pane -t "$MAIN_PANE_ID" -y "$FIXED_HEIGHT_MAIN_PANE"
+#     fi
+#   fi
+# }
+
+_pane_in_window() {
+  [[ -n "$1" ]] &&
+    tmux list-panes -t "$ORIGIN_PANE" -F '#{pane_id}' | grep -Fxq -- "$1"
+}
+
+_find_main_pane() {
+  tmux list-panes -t "$ORIGIN_PANE" -F '#{pane_id} #{pane_width} #{pane_height}' |
+    awk -v a="$1" -v b="$2" '$1 != a && $1 != b { print $2 * $3, $1 }' |
+    sort -rn | awk 'NR==1 { print $2 }'
+}
+
 handle_split_term() {
-  if [[ "$GET_TOTAL_ACTIVE_PANES" == 1 ]]; then
-    setup_layout_workspace "$LAYOUT_SIDE"
-  fi
+  [[ -s "$PATH_PANE_COLLECT_JSON" ]] || echo '{}' >"$PATH_PANE_COLLECT_JSON"
 
-  update_global_pane_ids
-
+  CURRENT_SESSION="$ORIGIN_SESSION"
+  WINDOW_ID="$ORIGIN_WINDOW"
+  MAIN_PANE_ID=$(__get_main_pane_id "$CURRENT_SESSION" "$WINDOW_ID")
   TOGGLE_TERM_PANE_ID=$(__get_toggle_term_id "$CURRENT_SESSION" "$WINDOW_ID")
+  FILE_MANAGER_PANE_ID=$(__get_file_manager_pane_id "$CURRENT_SESSION" "$WINDOW_ID")
 
-  local get_pane_id_below_main_id
+  _pane_in_window "$TOGGLE_TERM_PANE_ID" || TOGGLE_TERM_PANE_ID=""
 
-  if ! __is_pane_id_exists "$TOGGLE_TERM_PANE_ID" || [[ "$TOGGLE_TERM_PANE_ID" == "$MAIN_PANE_ID" ]]; then
-    _go_select_pane_with_id "$MAIN_PANE_ID"
-    if [[ "$LAYOUT_SIDE" == "right" ]] || [[ "$LAYOUT_SIDE" == "left" ]]; then
-      get_pane_id_below_main_id=$(_get_pane_below_main_pane_id "$MAIN_PANE_ID")
+  if ! _pane_in_window "$MAIN_PANE_ID" ||
+    [[ "$MAIN_PANE_ID" == "$TOGGLE_TERM_PANE_ID" ||
+      "$MAIN_PANE_ID" == "$FILE_MANAGER_PANE_ID" ]]; then
 
-      if [[ -n "$get_pane_id_below_main_id" ]]; then
-        _go_select_pane_with_id "$get_pane_id_below_main_id"
-        TOGGLE_TERM_PANE_ID=$(tmux split-window -hl 20 \
-          -c '#{pane_current_path}' -P -F "#{pane_id}")
-        _reset_pane_size
-      else
-        TOGGLE_TERM_PANE_ID=$(tmux split-window -vl 20 \
-          -c '#{pane_current_path}' -P -F "#{pane_id}")
-      fi
-
-    elif [[ "$LAYOUT_SIDE" == "nvim" ]]; then
-      TOGGLE_TERM_PANE_ID=$(_get_pane_below_main_pane_id "$MAIN_PANE_ID")
-    fi
-
-    if ! __is_pane_id_exists "$TOGGLE_TERM_PANE_ID"; then
-      update_global_pane_ids
-    fi
-
-    __update_pane_toggle_term "$CURRENT_SESSION" "$WINDOW_ID" "$TOGGLE_TERM_PANE_ID"
-  fi
-
-  # Cek posisi pane saat ini (dari origin pane)
-  local is_at_top is_at_bottom current_pane
-  is_at_top=$(tmux display -p -t "$ORIGIN_PANE" '#{pane_at_top}')
-  is_at_bottom=$(tmux display -p -t "$ORIGIN_PANE" '#{pane_at_bottom}')
-
-  if [[ "$is_at_top" == 1 && "$is_at_bottom" == 1 ]]; then
-    if [[ "$ORIGIN_PANE" != "$TOGGLE_TERM_PANE_ID" ]]; then
-      _go_select_pane_with_id "$MAIN_PANE_ID"
+    if [[ "$ORIGIN_PANE" != "$TOGGLE_TERM_PANE_ID" &&
+      "$ORIGIN_PANE" != "$FILE_MANAGER_PANE_ID" ]]; then
+      MAIN_PANE_ID="$ORIGIN_PANE"
     else
-      tmux split-window -vl 15 -c '#{pane_current_path}'
-      _go_select_pane_with_id "$TOGGLE_TERM_PANE_ID"
+      MAIN_PANE_ID=$(_find_main_pane "$TOGGLE_TERM_PANE_ID" "$FILE_MANAGER_PANE_ID")
     fi
-    return
+
+    if [[ -z "$MAIN_PANE_ID" ]]; then
+      MAIN_PANE_ID=$(tmux split-window -vb -t "$ORIGIN_PANE" \
+        -c '#{pane_current_path}' -P -F '#{pane_id}')
+    fi
+    __update_main_pane_id "$CURRENT_SESSION" "$WINDOW_ID" "$MAIN_PANE_ID"
   fi
 
-  if [[ $is_at_top == 1 ]]; then
-    _go_last_pane
-    tmux resize-pane -t "$TOGGLE_TERM_PANE_ID" -y "$FIXED_HEIGHT_BELOW_PANE"
-  elif [[ $is_at_bottom == 1 ]]; then
+  if [[ -z "$TOGGLE_TERM_PANE_ID" ]]; then
+    TOGGLE_TERM_PANE_ID=$(tmux split-window -v -l "$FIXED_HEIGHT_BELOW_PANE" \
+      -t "$MAIN_PANE_ID" -c '#{pane_current_path}' -P -F '#{pane_id}')
+    __update_pane_toggle_term "$CURRENT_SESSION" "$WINDOW_ID" "$TOGGLE_TERM_PANE_ID"
+    _go_select_pane_with_id "$TOGGLE_TERM_PANE_ID"
+  elif [[ "$ORIGIN_PANE" == "$TOGGLE_TERM_PANE_ID" ]]; then
     _go_select_pane_with_id "$MAIN_PANE_ID"
-    current_pane=$(tmux display-message -p '#{pane_id}')
-    if [[ "$current_pane" != "$TOGGLE_TERM_PANE_ID" ]]; then
-      tmux resize-pane -t "$MAIN_PANE_ID" -y "$FIXED_HEIGHT_MAIN_PANE"
-    fi
+    tmux resize-pane -t "$TOGGLE_TERM_PANE_ID" -y 1
+  else
+    tmux resize-pane -t "$TOGGLE_TERM_PANE_ID" -y "$FIXED_HEIGHT_BELOW_PANE"
+    _go_select_pane_with_id "$TOGGLE_TERM_PANE_ID"
   fi
 }
 

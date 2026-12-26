@@ -87,6 +87,13 @@ add_on_event("ColorScheme", {
               return true
             end
 
+            for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+              local is_float = vim.api.nvim_win_get_config(win).relative ~= ""
+              if is_float or vim.api.nvim_win_get_height(win) <= 1 then
+                return true
+              end
+            end
+
             local ok, _ = lazy("utils.window").call_stack_peek()
             if ok then
               return true
@@ -95,7 +102,6 @@ add_on_event("ColorScheme", {
             local ft = vim.bo[buf].filetype
             local buft = vim.bo[buf].buftype
 
-            local is_float = vim.api.nvim_win_get_config(0).relative ~= ""
             local is_buftype = vim.tbl_contains({ "prompt", "nofile" }, buft)
             local is_buftype_with_no_file = vim.tbl_contains({ "prompt" }, buft)
             local is_filetype = vim.tbl_contains({
@@ -118,14 +124,14 @@ add_on_event("ColorScheme", {
 
             if buft == "nofile" then
               local path = vim.fn.expand "%:p"
-              if #path > 0 and not is_float and not is_buftype_with_no_file and not is_filetype then
+              if #path > 0 and not is_buftype_with_no_file and not is_filetype then
                 return false
               end
 
               return not vim.tbl_contains({ "dapui_watches", "dapui_stacks", "dapui_breakpoints", "dapui_scopes" }, ft)
             end
 
-            return is_float or is_buftype or is_filetype
+            return is_buftype or is_filetype
           end,
         },
       }

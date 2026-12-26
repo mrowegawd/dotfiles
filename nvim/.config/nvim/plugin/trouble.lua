@@ -82,47 +82,24 @@ add_local_or_remote {
           ["<TAB>"] = "fold_toggle",
 
           ["<C-s>"] = "jump_split_aboveleft_close",
-          ["<a-n>"] = "next",
           ["<c-n>"] = "next",
-          ["<a-p>"] = "prev",
           ["<c-p>"] = "prev",
 
           s = false,
 
-          ["<C-x>ub"] = {
+          ["<C-x>Fb"] = {
             action = function(view)
               view:filter({ buf = 0 }, { toggle = true })
             end,
             desc = "Toggle Current Buffer Filter",
           },
-          ["<C-x>ue"] = {
+          ["<C-x>FB"] = {
             action = function(view)
               view:filter({ ["not"] = { buf = 0 } }, { id = "not-buf", toggle = true })
             end,
             desc = "Exclude Current Buffer",
           },
-
-          -- gy = {
-          --   action = function(view)
-          --     local items = view:get()
-          --     local __items = items[1].view.renderer._locations
-          --
-          --     -- local lines = {}
-          --     for _, item in ipairs(__items) do
-          --       for _, i in pairs(item.node) do
-          --         Log.info(vim.inspect(i))
-          --       end
-          --
-          --       -- local item_main = item.view._main
-          --       -- lines[#lines + 1] = item_main.filename .. ":" .. item_main.cursor[1] .. ":" .. item_main.cursor[2]
-          --     end
-          --     -- vim.fn.setreg("+", table.concat(lines, "\n"))
-          --     -- vim.notify(("Copied %d items"):format(#lines))
-          --   end,
-          --   desc = "Yank All Items",
-          -- },
-
-          ["<C-x>uF"] = {
+          ["<C-x>Fu"] = {
             action = function(view)
               local f = view:get_filter "severity"
               local severity = ((f and f.filter.severity or 0) + 1) % 5
@@ -134,7 +111,7 @@ add_local_or_remote {
             end,
             desc = "Toggle Severity Filter",
           },
-          ["<C-x>ee"] = {
+          ["<C-x>Fe"] = {
             action = function(view)
               view:filter({ severity = vim.diagnostic.severity.ERROR }, { id = "severity", toggle = true })
             end,

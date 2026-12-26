@@ -655,7 +655,7 @@ local cmds = {
   --stylua: ignore
   { "<Leader>dC", function() dap.clear_breakpoints() end, "clear all breakpoint" },
   --stylua: ignore
-  { "<Leader>dBB", set_breakpoint_conditional, "conditional breakpoint" },
+  { "<Leader>dBC", set_breakpoint_conditional, "conditional breakpoint" },
   --stylua: ignore
   { "<Leader>dBL", set_log_point,"set log breakpoint" },
   --stylua: ignore

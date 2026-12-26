@@ -22,8 +22,8 @@ configuration {
 
     kb-remove-to-eol:             "";
     kb-accept-entry:              "Control+m,Return,KP_Enter";
-    kb-row-up:                    "Alt+p";
-    kb-row-down:                  "Alt+n";
+    kb-row-up:                    "Ctrl+p";
+    kb-row-down:                  "Ctrl+n";
 }
 
 * {

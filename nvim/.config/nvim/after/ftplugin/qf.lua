@@ -96,15 +96,26 @@ end
 
 local function peek_item_qf()
   local cursor_lnum = vim.api.nvim_win_get_cursor(0)[1]
-  local is_loc = UtilQf.is_loclist()
-  local qflist = UtilQf.get_list_qf(is_loc)
+  local qflist = UtilQf.get_list_qf(UtilQf.is_loclist())
   local item = qflist.items[cursor_lnum]
 
+  if not item or not item.bufnr or item.bufnr == 0 or not vim.api.nvim_buf_is_valid(item.bufnr) then
+    Log.warn "No file for this item"
+    return
+  end
+
+  local buf = lazy("utils.cmd").get_or_create_bufnr(item.bufnr)
+
+  local line_count = vim.api.nvim_buf_line_count(buf)
+  local lnum = math.min(math.max(item.lnum or 1, 1), line_count)
+  local line = vim.api.nvim_buf_get_lines(buf, lnum - 1, lnum, false)[1] or ""
+  local col = math.min(math.max(item.col or 1, 1), #line + 1)
+
   lazy("overlook.window").open_popup {
-    target_bufnr = item.bufnr,
-    lnum = item.lnum,
-    col = item.col,
-    title = vim.fn.bufname(item.bufnr),
+    target_bufnr = buf,
+    lnum = lnum,
+    col = col,
+    title = vim.fn.bufname(buf),
   }
 end
 

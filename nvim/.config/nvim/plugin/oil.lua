@@ -2,7 +2,7 @@ local add = require("vim-pack").add
 
 local lazy = require("utils.plugin").require_lazy
 
-local ConfigPath = lazy("config").path
+-- local ConfigPath = lazy("config").path
 local UtilKey = lazy "utils.map"
 
 local Log = lazy "utils.log"
@@ -122,37 +122,37 @@ add {
             end
           end,
         },
-        ["<a-o>"] = {
-          function()
-            local reverse = {}
-            local dropbox_path = ConfigPath.dropbox_path
-            local path_fzmark = dropbox_path .. "/data.programming.forprivate/marked-pwd"
-
-            local cat_fzmark = vim.api.nvim_exec2("!cat " .. path_fzmark, { output = true })
-            if cat_fzmark.output ~= nil then
-              local res = vim.split(cat_fzmark.output, "\n")
-              for index = 2, #res - 1 do
-                if #res[index] > 1 then
-                  reverse[#reverse + 1] = res[index]
-                end
-              end
-            end
-            return lazy("fzf-lua").fzf_exec(reverse, {
-              actions = {
-                ["default"] = {
-                  fn = function(e)
-                    if not e then
-                      return
-                    end
-
-                    vim.cmd.cd(e[1])
-                    lazy("oil").open(e[1])
-                  end,
-                },
-              },
-            })
-          end,
-        },
+        -- ["<a-o>"] = {
+        --   function()
+        --     local reverse = {}
+        --     local dropbox_path = ConfigPath.dropbox_path
+        --     local path_fzmark = dropbox_path .. "/data.programming.forprivate/marked-pwd"
+        --
+        --     local cat_fzmark = vim.api.nvim_exec2("!cat " .. path_fzmark, { output = true })
+        --     if cat_fzmark.output ~= nil then
+        --       local res = vim.split(cat_fzmark.output, "\n")
+        --       for index = 2, #res - 1 do
+        --         if #res[index] > 1 then
+        --           reverse[#reverse + 1] = res[index]
+        --         end
+        --       end
+        --     end
+        --     return lazy("fzf-lua").fzf_exec(reverse, {
+        --       actions = {
+        --         ["default"] = {
+        --           fn = function(e)
+        --             if not e then
+        --               return
+        --             end
+        --
+        --             vim.cmd.cd(e[1])
+        --             lazy("oil").open(e[1])
+        --           end,
+        --         },
+        --       },
+        --     })
+        --   end,
+        -- },
         ["<a-G>"] = {
           function()
             lazy("utils.terminal").lazygit()
@@ -171,7 +171,7 @@ add {
             lazy("utils.terminal").open_terminal_in_filetree(dir)
           end,
         },
-        ["<C-x><C-f>"] = {
+        ["<C-x>ff"] = {
           desc = "find files in dir",
           function()
             local dir = lazy("oil").get_current_dir()
@@ -182,7 +182,7 @@ add {
             fzf_lua.files { cwd = dir }
           end,
         },
-        ["<C-x><C-g>"] = {
+        ["<C-x>fg"] = {
           desc = "Find grep in dir",
           function()
             local dir = lazy("oil").get_current_dir()
@@ -229,7 +229,6 @@ UtilAugroup("oil", {
   pattern = "oil",
   command = function(ev)
     whichkey.add {
-      { "<C-x>f", group = "find", buffer = ev.buf },
       { "<C-x>v", group = "view", buffer = ev.buf },
     }
   end,

@@ -92,16 +92,8 @@ end
 --- zf → open fold at cursor, rest closed according to current level
 --- If cursor is not inside a closed fold, just re-apply level
 function M.focus_current()
-  local current = get_current_level()
-
   -- Close everything first according to current level
-  if current == 99 then
-    vim.cmd "normal! zR"
-  elseif current == 0 then
-    vim.cmd "normal! zM"
-  else
-    vim.wo.foldlevel = current
-  end
+  vim.cmd "normal! zM"
 
   -- Open fold at cursor (zv = open just enough to see cursor line)
   wrap_fold_cmd "normal! zvzz"

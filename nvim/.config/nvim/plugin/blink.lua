@@ -50,6 +50,35 @@ local Icons = lazy "icons"
 local providers = { "lsp", "snippets", "buffer" } -- remove codeium
 local idx = 1
 
+-- To resolve the menu draws over tiny cmdline
+-- taken from here: https://github.com/rachartier/tiny-cmdline.nvim/issues/22
+local function fix_north_menu()
+  local menu = lazy "blink.cmp.completion.windows.menu"
+  local cmd_win = require("vim._core.ui2").wins.cmd
+  local menu_win = menu.win:get_win()
+  if vim.fn.mode() ~= "c" or not menu_win or not vim.api.nvim_win_is_valid(cmd_win) then
+    return
+  end
+
+  local cmd_top = vim.api.nvim_win_get_config(cmd_win).row
+  local cfg = vim.api.nvim_win_get_config(menu_win)
+  if cfg.row >= cmd_top then
+    return -- south: already below the window
+  end
+
+  local border = menu.win:get_border_size().vertical
+  local height = math.min(cfg.height, cmd_top - border)
+  if height < 1 then
+    return
+  end
+  vim.api.nvim_win_set_config(menu_win, {
+    relative = "editor",
+    row = cmd_top - height - border - 1,
+    col = cfg.col,
+    height = height,
+  })
+end
+
 -- Auto-completion and snippets.
 add_on_event({ "CmdlineEnter", "InsertEnter" }, {
   { src = "saghen/blink.lib", setup = false },
@@ -103,7 +132,7 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
         ["<C-e>"] = {},
         ["<C-b>"] = {},
 
-        ["<a-y>"] = {
+        ["<c-y>"] = {
           function(cmp)
             local luasnip = lazy "luasnip"
             if cmp.is_visible() then
@@ -144,20 +173,20 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
             end
           end,
         },
-        ["<a-r>"] = {
+        ["<c-r>"] = {
           function(cmp)
             local current_provider = providers[idx]
             cmp.show { providers = { current_provider } }
             idx = (idx % #providers) + 1
           end,
         },
-        ["<a-q>"] = { "hide" },
-        ["<a-s>"] = {
+        ["<c-q>"] = { "hide" },
+        ["<c-s>"] = {
           "hide",
           "cancel",
           "show",
         },
-        ["<a-n>"] = {
+        ["<c-n>"] = {
           function(cmp)
             if not cmp.is_visible() then
               cmp.show {}
@@ -166,7 +195,7 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
             end
           end,
         },
-        ["<a-p>"] = {
+        ["<c-p>"] = {
           function(cmp)
             if cmp.is_visible() then
               cmp.select_prev()
@@ -174,8 +203,8 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
           end,
         },
 
-        ["<C-p>"] = { "scroll_documentation_up", "fallback" },
-        ["<C-n>"] = { "scroll_documentation_down", "fallback" },
+        ["<a-p>"] = { "scroll_documentation_up", "fallback" },
+        ["<a-n>"] = { "scroll_documentation_down", "fallback" },
       },
       completion = {
         accept = { auto_brackets = { enabled = true } },
@@ -328,9 +357,9 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
           ["<Right>"] = false,
           ["<Left>"] = false,
 
-          ["<a-y>"] = { "select_and_accept" },
+          ["<c-y>"] = { "select_and_accept" },
 
-          ["<a-j>"] = {
+          ["<c-j>"] = {
             function()
               local type = vim.fn.getcmdtype()
               if type == "/" or type == "?" then
@@ -341,7 +370,7 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
               end
             end,
           },
-          ["<a-k>"] = {
+          ["<c-k>"] = {
             function()
               local type = vim.fn.getcmdtype()
               if type == "/" or type == "?" then
@@ -352,7 +381,7 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
               end
             end,
           },
-          ["<a-n>"] = {
+          ["<c-n>"] = {
             function(cmp)
               if not cmp.is_visible() then
                 local type = vim.fn.getcmdtype()
@@ -367,7 +396,7 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
               end
             end,
           },
-          ["<a-p>"] = {
+          ["<c-p>"] = {
             function(cmp)
               if not cmp.is_visible() then
                 local type = vim.fn.getcmdtype()
@@ -382,17 +411,17 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
               end
             end,
           },
-          ["<a-r>"] = {
+          ["<c-r>"] = {
             "hide",
             "cancel",
             "show",
           },
-          ["<a-s>"] = {
+          ["<c-s>"] = {
             "hide",
             "cancel",
             "show",
           },
-          ["<a-q>"] = {
+          ["<c-q>"] = {
             "hide",
             "cancel",
             function()
@@ -566,6 +595,11 @@ add_on_event({ "CmdlineEnter", "InsertEnter" }, {
         },
       },
     },
+    -- To resolve the menu draws over tiny cmdline:
+    on_setup = function()
+      ---@diagnostic disable-next-line: undefined-field
+      lazy("blink.cmp.completion.windows.menu").position_update_emitter:on(fix_north_menu)
+    end,
   },
 })
 

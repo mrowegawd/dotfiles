@@ -45,7 +45,7 @@ end
 local function chat_title(chat)
   -- Status counts cover every open chat, while the trailing title is local
   local counts, open_chat_count = state_helpers.get_turn_state_counts()
-  local chat_count = "󰭹" .. state_helpers.superscript(open_chat_count)
+  local chat_count = " 󰭹" .. state_helpers.superscript(open_chat_count)
   local statuses = {}
   for _, state in ipairs { "attention", "running", "ready", "stopped" } do
     if counts[state] then
@@ -72,8 +72,7 @@ local function chat_title(chat)
   end
   local chat_name = truncate(state_helpers.get_chat_title(chat), math.max(1, width - left_width - 3))
 
-  title[#title + 1] = { " · " .. chat_name, "FloatTitle" }
-  return title
+  title[#title + 1] = { " · " .. chat_name .. " ", "FloatTitle" }
 end
 
 local function chat_footer(chat)

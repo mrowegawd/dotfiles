@@ -33,7 +33,8 @@ add {
         search = { enabled = false },
         char = {
           enabled = false,
-          keys = { "f", "F", "t", "T", ";" },
+          -- keys = { "f", "F", "t", "T", ";" },
+          keys = { "t", "T", ";" },
         },
       },
     },
@@ -46,7 +47,7 @@ local load_flash = function()
 end
 
 --stylua: ignore
-UtilKey.noremap({ "n", "o", "x" }, "gs", function() load_flash() lazy("flash").jump() end, { desc = "Flash: jump [flash]" })
+UtilKey.noremap({ "n", "o", "x" }, "f", function() load_flash() lazy("flash").jump() end, { desc = "Flash: jump [flash]" })
 --stylua: ignore
 UtilKey.onoremap("r", function() load_flash() lazy("flash").treesitter_search() end, { desc = "Flash: treesitter search" })
 --stylua: ignore

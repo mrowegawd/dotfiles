@@ -15,10 +15,10 @@ add {
     opts = {
       auto_sync_herdr = true,
       nav_keys = {
-        left = "<M-h>",
-        down = "<M-j>",
-        up = "<M-k>",
-        right = "<M-l>",
+        left = "<C-h>",
+        down = "<C-j>",
+        up = "<C-k>",
+        right = "<C-l>",
       },
       resize_keys = {
         left = "<M-S-h>",
@@ -30,14 +30,16 @@ add {
     on_setup = function()
       local herdr_splits = lazy "herdr-splits"
       local cmds = {
-        { "<a-h>", herdr_splits.move_cursor_left, "left" },
+        { "<C-h>", herdr_splits.move_cursor_left, "left" },
+        { "<C-j>", herdr_splits.move_cursor_down, "down" },
+        { "<C-k>", herdr_splits.move_cursor_up, "up" },
+        { "<C-l>", herdr_splits.move_cursor_right, "right" },
+
         { "<C-x><C-h>", herdr_splits.move_cursor_left, "left" },
-        { "<a-j>", herdr_splits.move_cursor_down, "down" },
         { "<C-x><C-j>", herdr_splits.move_cursor_down, "down" },
-        { "<a-k>", herdr_splits.move_cursor_up, "up" },
         { "<C-x><C-k>", herdr_splits.move_cursor_up, "up" },
-        { "<a-l>", herdr_splits.move_cursor_right, "right" },
         { "<C-x><C-l>", herdr_splits.move_cursor_right, "right" },
+
         { "<a-H>", herdr_splits.resize_left, "resize left" },
         { "<a-J>", herdr_splits.resize_down, "resize down" },
         { "<a-K>", herdr_splits.resize_up, "resize up" },
@@ -47,7 +49,7 @@ add {
       for _, cmd in ipairs(cmds) do
         UtilKey.nnoremap(cmd[1], function()
           cmd[2]()
-        end, { desc = ("Window: %s [smart-split]"):format(cmd[3]) })
+        end, { desc = ("Window: %s [smart-split]"):format(cmd[3]), force = true })
       end
     end,
   },

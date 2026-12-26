@@ -48,15 +48,15 @@ add {
             },
             {
               NeoTreeTabActive = {
-                fg = { from = "Keyword", attr = "fg" },
+                fg = { from = "FloatTitle", attr = "bg", alter = 0.5 },
                 bg = { from = "PanelSideBackground", attr = "bg" },
                 bold = true,
               },
             },
             {
               NeoTreeTabInActive = {
-                fg = { from = "QuickFixWinbar", attr = "fg" },
-                bg = { from = "QuickFixWinbar", attr = "bg" },
+                fg = { from = "PanelSideBackground", attr = "bg", alter = 0.55, contrast = 0.1 },
+                bg = { from = "PanelSideBackground", attr = "bg", alter = -0.4 },
                 bold = true,
               },
             },
@@ -133,21 +133,23 @@ add {
           window = {
             mappings = {
               ["H"] = "toggle_hidden",
-              ["<C-n>"] = "next_git_modified",
-              ["<C-p>"] = "prev_git_modified",
 
+              ["<a-n>"] = "next_git_modified",
+              ["<a-p>"] = "prev_git_modified",
               ["gn"] = "next_git_modified",
               ["gp"] = "prev_git_modified",
 
               ["<C-x>Fd"] = "fuzzy_finder_directory",
+              ["<C-x>fg"] = "open_grep_at_cursor",
+              ["<C-x>ff"] = "open_find_files_at_cursor",
               ["<C-x>Fg"] = "fuzzy_finder",
               ["<C-x>Fs"] = "fuzzy_sorter", -- fuzzy sorting using the fzy algorithm
               ["<C-x>Ff"] = "filter_on_submit",
               ["<C-x>FC"] = "clear_filter",
             },
             fuzzy_finder_mappings = {
-              ["<a-n>"] = "move_cursor_down",
-              ["<a-p>"] = "move_cursor_up",
+              ["<C-n>"] = "move_cursor_down",
+              ["<C-p>"] = "move_cursor_up",
             },
           },
         },
@@ -329,10 +331,11 @@ add {
             end
           end,
 
-          open_search_cd_and_grep = function()
-            local cmds = { "Grep string in file", "Search name of file" }
+          open_search_cd_and_grep = function(state)
+            local node = state.tree:get_node()
+            local cmds = { "Grep strings at cursor", "Find file at cursor" }
             vim.ui.select(cmds, {
-              prompt = "Select commands",
+              prompt = "Select command",
               format_item = function(item)
                 return "CMD: " .. item
               end,
@@ -344,6 +347,7 @@ add {
                 vim.cmd "wincmd l"
                 vim.schedule(function()
                   lazy("fzf-lua").live_grep {
+                    cwd = node.path,
                     actions = {
                       ["default"] = {
                         fn = function(e)
@@ -357,19 +361,21 @@ add {
                           end
 
                           local res = vim.split(sel, "\t")
+                          if not res then
+                            return
+                          end
 
-                          local filename = res[1]
-                          local slice_text_2 = res[2]
-
-                          local split_text = vim.split(slice_text_2, ":")
+                          local split_text = vim.split(res[1], ":")
                           local path_fdname = split_text[1]
                           local row = split_text[2]
                           local col = split_text[3]
 
-                          filename = path_fdname .. "/" .. filename
+                          local filename = node.path .. "/" .. path_fdname
                           vim.cmd("e  " .. filename)
 
-                          vim.api.nvim_win_set_cursor(0, { tonumber(row), tonumber(col) })
+                          vim.schedule(function()
+                            vim.api.nvim_win_set_cursor(0, { tonumber(row), tonumber(col) })
+                          end)
                         end,
                       },
                     },
@@ -380,6 +386,7 @@ add {
               if choice == cmds[2] then
                 vim.cmd "wincmd l"
                 lazy("fzf-lua").files {
+                  cwd = node.path,
                   actions = {
                     ["default"] = {
                       fn = function(e)
@@ -387,24 +394,88 @@ add {
                           return
                         end
                         local sel = lazy("utils.cmd").__strip_str(e[1])
-                        if sel then
-                          local res = vim.split(sel, "\t")
-                          local filepath = res[2]
-                          local filename = res[1]
-                          -- TODO: seharusnya dicheck format selection nya apakah
-                          -- itu: vidio, pdf, image, dan sebagainya
-                          if filepath then
-                            local fullname = vim.fn.fnamemodify(filepath .. "/" .. filename, ":.")
-                            vim.cmd("e  " .. fullname)
-                            vim.cmd.cd(res[2])
-                          end
+                        if not sel then
+                          return
                         end
+
+                        -- local res = vim.split(sel, "\t")
+                        -- local filepath = res[2]
+                        -- local filename = res[1]
+
+                        -- TODO: seharusnya dicheck format selection nya apakah
+                        -- itu: vidio, pdf, image, dan sebagainya
+                        -- if filepath then
+                        local fullname = node.path .. "/" .. sel
+                        vim.cmd("e  " .. fullname)
+                        -- vim.cmd.cd(res[2])
+                        -- end
                       end,
                     },
                   },
                 }
               end
             end)
+          end,
+
+          open_grep_at_cursor = function(state)
+            local node = state.tree:get_node()
+            vim.cmd "wincmd l"
+            lazy("fzf-lua").live_grep {
+              cwd = node.path,
+              actions = {
+                ["default"] = {
+                  fn = function(e)
+                    if not e or #e == 0 then
+                      return
+                    end
+
+                    local sel = lazy("utils.cmd").__strip_str(e[1])
+                    if not sel then
+                      return
+                    end
+
+                    local res = vim.split(sel, "\t")
+                    if not res then
+                      return
+                    end
+
+                    local split_text = vim.split(res[1], ":")
+                    local path_fdname = split_text[1]
+                    local row = split_text[2]
+                    local col = split_text[3]
+
+                    local filename = node.path .. "/" .. path_fdname
+                    vim.cmd("e  " .. filename)
+
+                    vim.schedule(function()
+                      vim.api.nvim_win_set_cursor(0, { tonumber(row), tonumber(col) })
+                    end)
+                  end,
+                },
+              },
+            }
+          end,
+
+          open_find_files_at_cursor = function(state)
+            local node = state.tree:get_node()
+            lazy("fzf-lua").files {
+              cwd = node.path,
+              actions = {
+                ["default"] = {
+                  fn = function(e)
+                    if not e or #e == 0 then
+                      return
+                    end
+                    local sel = lazy("utils.cmd").__strip_str(e[1])
+                    if not sel then
+                      return
+                    end
+                    local fullname = node.path .. "/" .. sel
+                    vim.cmd("e  " .. fullname)
+                  end,
+                },
+              },
+            }
           end,
         },
         git_status = {
@@ -457,7 +528,7 @@ add {
             ["b"] = "bookmark_cycle_save",
             ["B"] = "bookmark_cycle_cycle",
 
-            ["<a-o>"] = "fzmark",
+            ["<c-o>"] = "fzmark",
             ["K"] = "show_file_details",
 
             ["P"] = {
@@ -470,9 +541,9 @@ add {
 
             ["<C-x><C-t>"] = "open_cwd_in_terminal",
 
+            ["<Tab>"] = "select",
             ["<S-Tab>"] = "invert_selection",
             ["<C-c>"] = "clear_selection",
-            ["<Tab>"] = "select",
 
             ["zM"] = "close_all_nodes",
             ["zc"] = "close_node",

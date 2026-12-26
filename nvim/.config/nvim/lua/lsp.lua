@@ -287,9 +287,9 @@ local function get_keys()
     { "K", vim.lsp.buf.hover, has = "hover", desc = "LSP: Hover" },
 
     --stylua: ignore
-    { "<C-x>ls", function() lazy("utils.hover_eldoc").show "float" end, has = "hover", desc = "LSP: show hover [hover_eglot]" },
+    { "<Leader>lE", function() lazy("utils.hover_eldoc").show "float" end, has = "hover", desc = "LSP: show hover [hover_eglot]" },
     --stylua: ignore
-    { "<C-x>lS", function() lazy("utils.hover_eldoc").toggle "float" end, has = "hover", desc = "LSP: toggle hover [hover_eglot]" },
+    { "<Leader>le", function() lazy("utils.hover_eldoc").toggle "float" end, has = "hover", desc = "LSP: toggle hover [hover_eglot]" },
 
     --stylua: ignore
     { "<C-s>", function() lazy("utils.hover_eldoc").toggle_auto_hover() end, has = "hover", desc = "LSP: show signature [hover_eglot]", mode = { "i", "v" }, },

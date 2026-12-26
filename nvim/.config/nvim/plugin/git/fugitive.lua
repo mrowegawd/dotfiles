@@ -30,14 +30,14 @@ UtilAugroup("ps_fugitive", {
     -- |                                 NAVIGATION                                  |
     -- +-----------------------------------------------------------------------------+
     --stylua: ignore
-    UtilKey.nnoremap("<a-n>", "]m", { buffer = e.buf, remap = true, desc = "Fugitive: next item and close diff", force =true })
+    UtilKey.nnoremap("<C-n>", "]m", { buffer = e.buf, remap = true, desc = "Fugitive: next item and close diff", force =true })
     --stylua: ignore
-    UtilKey.nnoremap("<a-p>", "[m", { buffer = e.buf, remap = true, desc = "Fugitive: prev item and close diff", force =true })
+    UtilKey.nnoremap("<C-p>", "[m", { buffer = e.buf, remap = true, desc = "Fugitive: prev item and close diff", force = true })
 
     UtilKey.nnoremap("<Tab>", "=zt", { buffer = e.buf, remap = true, desc = "Fugitive: unfold/fold", force = true })
 
-    UtilKey.nnoremap("<C-n>", ")", { buffer = e.buf, remap = true, desc = "Fugitive: next diff", force = true })
-    UtilKey.nnoremap("<C-p>", "(", { buffer = e.buf, remap = true, desc = "Fugitive: prev diff", force = true })
+    UtilKey.nnoremap("<a-n>", ")", { buffer = e.buf, remap = true, desc = "Fugitive: next diff", force = true })
+    UtilKey.nnoremap("<a-p>", "(", { buffer = e.buf, remap = true, desc = "Fugitive: prev diff", force = true })
 
     -- +-----------------------------------------------------------------------------+
     -- |                                    OPEN                                     |

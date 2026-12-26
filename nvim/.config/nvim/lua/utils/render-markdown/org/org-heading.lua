@@ -1,13 +1,41 @@
 local M = {}
 local ns = vim.api.nvim_create_namespace "org_heading_render"
 
+-- To create symbol nerds,
+-- run at cli: `python3 -c 'print(hex(ord("✺")))'`
+
+local signs = { "", "", "", "", "", "", "" }
 -- local signs = { "1", "2", "3", "4", "5", "6", "7" }
 -- local icons = { "󰲡", "󰲣", "󰲥", "󰲧", "󰲩", "󰲫" } -- "●", "○", "◆" ..
+
+-- local icons = { "󰲡", "󰲣", "󰲥", "󰲧", "󰲩", "󰲫" } -- "●", "○", "◆" ..
+
 -- local icons = { "", "", "", "", "", "", "" } -- "●", "○", "◆" ..
-local icons = { "●", "○", "◆", "◇", "■", "□", "▲" }
+-- local icons = { "●", "○", "◆", "◇", "■", "□", "▲" }
+-- local icons = {
+--   "✱", -- Level 1
+--   "✲", -- Level 2
+--   "✳", -- Level 3
+--   "✴", -- Level 4
+--   "✵", -- Level 5
+--   "✶", -- Level 6
+--   "✷", -- Level 7
+-- }
 -- "●", "○", "◆" ..
--- local icons = { "① ", "② ", "③ ", "④ ", "⑤ " }
-local signs = { "① ", "② ", "③ ", "④ ", "⑤ ", "⑥ ", "⑦ " }
+-- local signs = { "① ", "② ", "③ ", "④ ", "⑤ ", "⑥ ", "⑦ " }
+-- local icons = { "\u{f0ca1} ", "\u{f0ca3} ", "\u{f0ca5} ", "\u{f0ca7} ", "\u{f0ca9} ", "\u{f0cab} " }
+
+-- local icons = { "●", "○", "◆", "◇", "■", "□", "▲" }
+-- local icons = { "\u{25cf}", "\u{25cb}", "\u{25c6}", "\u{25c7}", "\u{25a0}", "\u{25a1}" }
+--
+-- local icons = = { "◉", "○", "✸", "✿" },
+
+--local icons = { "◉", "○", "✸", "✿", "✽", "❀", "✺", }
+-- local icons = { "\u{25c9}", "\u{25cb}", "\u{2738}", "\u{273f}", "\u{273d}", "\u{2740}", "\u{273a}" }
+
+local icons = { "\u{f0aa5}", "\u{f0e95}", "\u{f192}", "\u{f10c}", "\u{ea71}", "\u{2740}", "\u{273a}" }
+
+-- local icons = { "\u{f03a4}", "\u{f03a7}", "\u{f03aa}", "\u{f03ad}", "\u{f03b1}", "\u{f03b3}" }
 
 local hl_groups = {
   "@org.headline.level1",

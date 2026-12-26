@@ -31,7 +31,7 @@ create_if_needed_and_attach() {
   # jika output 0, dalam tmux mode
   # jika output 1, tidak dalam tmux mode
   if not_in_tmux; then
-    session=$(sesh list -t -c | fzf --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
+    session=$(sesh list -t -c | sk --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
     [[ -z "$session" ]] && return
     sesh connect "$session"
   else

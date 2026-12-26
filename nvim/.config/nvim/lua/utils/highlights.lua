@@ -197,7 +197,7 @@ end
 
 --- Convert a hex string ("#rrggbb") to an {r, g, b} table (values 0–255).
 --- "NONE" and nil are treated as black.
-local function hex_to_rgb(hex_str)
+function M.hex_to_rgb(hex_str)
   if not hex_str or hex_str == "NONE" then
     return { 0, 0, 0 }
   end
@@ -208,7 +208,7 @@ local function hex_to_rgb(hex_str)
   if not hex_str:find(pat) then
     error(
       string.format(
-        "hex_to_rgb: invalid color format '%s'\n"
+        "M.hex_to_rgb: invalid color format '%s'\n"
           .. "  Expected format: #rrggbb (e.g. #ff0000, #1a2b3c)\n"
           .. "  Got: '%s'",
         original,
@@ -247,7 +247,7 @@ end
 function M.lighten(color, amount)
   assert(type(color) == "string", "lighten: 'color' must be a hex string, got: " .. type(color))
   assert(type(amount) == "number", "lighten: 'amount' must be a number, got: " .. type(amount))
-  local c = hex_to_rgb(color)
+  local c = M.hex_to_rgb(color)
   return rgb_to_hex(
     clamp(c[1] + (255 - c[1]) * amount),
     clamp(c[2] + (255 - c[2]) * amount),
@@ -262,7 +262,7 @@ end
 function M.darken_pct(color, amount)
   assert(type(color) == "string", "darken_pct: 'color' must be a hex string, got: " .. type(color))
   assert(type(amount) == "number", "darken_pct: 'amount' must be a number, got: " .. type(amount))
-  local c = hex_to_rgb(color)
+  local c = M.hex_to_rgb(color)
   return rgb_to_hex(clamp(c[1] * (1 - amount)), clamp(c[2] * (1 - amount)), clamp(c[3] * (1 - amount)))
 end
 
@@ -302,8 +302,8 @@ function M.blend(fg, bg, alpha)
   assert(type(bg) == "string", "blend: 'bg' must be a hex string, got: " .. type(bg))
   assert(type(alpha) == "number", "blend: 'alpha' must be a number, got: " .. type(alpha))
   alpha = math.max(0.0, math.min(1.0, alpha))
-  local f = hex_to_rgb(fg)
-  local b = hex_to_rgb(bg)
+  local f = M.hex_to_rgb(fg)
+  local b = M.hex_to_rgb(bg)
   return string.format(
     "#%02x%02x%02x",
     clamp(alpha * f[1] + (1 - alpha) * b[1]),
@@ -352,7 +352,7 @@ function M.contrast(color, amount)
   assert(type(color) == "string", "contrast: 'color' must be a hex string, got: " .. type(color))
   assert(type(amount) == "number", "contrast: 'amount' must be a number (0.0–1.0), got: " .. type(amount))
   amount = math.max(0.0, math.min(1.0, amount))
-  local c = hex_to_rgb(color)
+  local c = M.hex_to_rgb(color)
   local lum = luminance(c)
   local r, g, b
   if lum < 128 then
@@ -392,7 +392,7 @@ function M.combine(a, b, intensity, mode)
   intensity = math.max(0.0, math.min(1.0, intensity))
   mode = mode or "add"
 
-  local ca, cb = hex_to_rgb(a), hex_to_rgb(b)
+  local ca, cb = M.hex_to_rgb(a), M.hex_to_rgb(b)
 
   local ops = {
     add = function(x, y)
@@ -437,7 +437,7 @@ function M.increase_saturation(hex, percentage)
   assert(type(hex) == "string", "increase_saturation: 'hex' must be a string, got: " .. type(hex))
   assert(type(percentage) == "number", "increase_saturation: 'percentage' must be a number, got: " .. type(percentage))
 
-  local rgb = hex_to_rgb(hex)
+  local rgb = M.hex_to_rgb(hex)
   local orig = { rgb[1], rgb[2], rgb[3] }
   local sorted = { rgb[1], rgb[2], rgb[3] }
   table.sort(sorted)

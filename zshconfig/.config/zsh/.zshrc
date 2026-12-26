@@ -61,11 +61,11 @@ KEYTIMEOUT=20   # 0.2s; reduce the delay when typing 'h' due to the 'hh' binding
 
 autoload -Uz colors && colors
 
-colorline="#393939"
-colorsuggest="#4b4b4b"
-colorprompt_fg="#191919"
-colorprompt_bg="#2167a1"
-colorpromptbright_bg="#0c2438"
+colorline="#2b2b2b"
+colorsuggest="#474747"
+colorprompt_fg="#151515"
+colorprompt_bg="#9f4e3b"
+colorpromptbright_bg="#381b15"
 colorbranch=150
 colorrightprompt_bg="#202020"
 colorrightprompt_fg="#626262"
@@ -386,7 +386,8 @@ source_if_exists "$HOME/.config/bashrc/aliases.bashrc"
 
 bindkey -v
 
-source_if_exists "$HOME/.fzf.zsh"
+eval "$(sk --shell zsh --shell-bindings)"
+# source_if_exists "$HOME/.fzf.zsh"
 source_if_exists "$HOME/.config/miscxrdb/fzf/fzf.config"
 
 bindkey '^y' autosuggest-accept

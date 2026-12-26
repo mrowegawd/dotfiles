@@ -17,8 +17,8 @@ configuration {
 
     kb-remove-to-eol:               "";
     kb-accept-entry:                "Control+m,Return,KP_Enter";
-    kb-row-up:                      "Up,Alt+p";
-    kb-row-down:                    "Down,Alt+n";
+    kb-row-up:                      "Up,Ctrl+p";
+    kb-row-down:                    "Down,Ctrl+n";
 }
 
 * {
@@ -44,7 +44,7 @@ prompt {
     enabled: 						            true;
     spacing: 					              0;
     border: 					              0;
-    padding: 						            1.5% 0 0 1.5%;
+    padding: 						            1.5% 0 0 0.8%;
     text-color: 					          @background;
     background-color: 				      @keyword;
 }
@@ -64,7 +64,7 @@ entry {
 
 inputbar {
     spacing:    				            0px;
-    background-color:               @background-alt;
+    background-color:               @background;
     text-color: 				            @border;
     padding:    				            1px;
     children: 					            [ prompt, entry ];

@@ -11,6 +11,42 @@ add_on_event("UIEnter", {
       local H = lazy "utils.highlights"
       H.plugin("org.nvim", {
         theme = {
+          ["catppuccin"] = {
+            {
+              OrgBlockDelimiter = {
+                fg = {
+                  from = "CodeBlock",
+                  attr = "bg",
+                  alter = 3,
+                  transparency = 0.4,
+                  color = { from = "NormalNote", attr = "bg" },
+                },
+              },
+            },
+            {
+              OrgContext = {
+                bg = {
+                  from = "NormalNote",
+                  attr = "bg",
+                  alter = 0.4,
+                },
+              },
+            },
+
+            {
+              OrgContextBottom = {
+                underline = true,
+                reverse = false,
+                sp = {
+                  from = "OrgContext",
+                  attr = "bg",
+                  alter = 1,
+                  transparency = 0,
+                  color = { from = "OrgContext", attr = "bg" },
+                },
+              },
+            },
+          },
           ["*"] = {
             {
               OrgLink = {
@@ -49,8 +85,8 @@ add_on_event("UIEnter", {
                 fg = {
                   from = "CodeBlock",
                   attr = "bg",
-                  alter = 2,
-                  transparency = 0.5,
+                  alter = 3,
+                  transparency = 0.6,
                   color = { from = "NormalNote", attr = "bg" },
                 },
               },
@@ -84,26 +120,27 @@ add_on_event("UIEnter", {
               OrgAgendaDate = {
                 fg = { from = "Directory", attr = "fg" },
                 bg = {
-                  from = "Directory",
-                  attr = "fg",
-                  alter = 0.2,
-                  transparency = 0.1,
-                  color = { from = "NormalNote", attr = "bg" },
+                  from = "Normal",
+                  attr = "bg",
+                  alter = 1,
+                  combine = { from = "FloatTitle", attr = "bg" },
+                  combine_mode = "screen",
+                  combine_intensity = 0.1,
                 },
               },
             },
 
             {
               OrgAgendaDateToday = {
-                fg = { from = "String", attr = "fg" },
+                fg = { from = "Normal", attr = "bg" },
                 bg = {
-                  from = "String",
-                  attr = "fg",
-                  alter = 0.2,
-                  transparency = 0.08,
-                  color = { from = "NormalNote", attr = "bg" },
+                  from = "FloatTitle",
+                  attr = "bg",
+                  -- alter = 0.2,
+                  -- transparency = 0.08,
+                  -- color = { from = "NormalNote", attr = "bg" },
                 },
-                underline = true,
+                underline = false,
                 reverse = false,
                 bold = true,
               },
@@ -131,6 +168,31 @@ add_on_event("UIEnter", {
                   alter = 0.2,
                   transparency = 0.1,
                   color = { from = "NormalNote", attr = "bg" },
+                },
+              },
+            },
+          },
+          ["vscode"] = {
+            {
+              OrgContext = {
+                bg = {
+                  from = "NormalNote",
+                  attr = "bg",
+                  alter = 0.4,
+                },
+              },
+            },
+
+            {
+              OrgContextBottom = {
+                underline = true,
+                reverse = false,
+                sp = {
+                  from = "OrgContext",
+                  attr = "bg",
+                  alter = 1,
+                  transparency = 0.4,
+                  color = { from = "OrgContext", attr = "bg" },
                 },
               },
             },
@@ -219,7 +281,7 @@ add_on_event("UIEnter", {
 
         -- NOTE: this is just a test of custom_commands in the agenda.
         agenda = {
-          window = "vsplit",
+          window = "split",
           custom_commands = {
             K = {
               description = "Agenda with no -workout",
@@ -300,7 +362,7 @@ add_on_event("UIEnter", {
             help = "g?",
             -- visibility
             cycle = "<Tab>",
-            global_cycle = "<S-Tab>",
+            global_cycle = "zr",
             -- context / links
             context_action = { "<C-x>ec", "<prefix><CR>" },
             open_at_point = { "<CR>", "<Leader>ld", "<Leader>lv" },
@@ -346,19 +408,19 @@ add_on_event("UIEnter", {
             mark_element = "<prefix>sm",
             narrow_block = { "<prefix>ob", "<C-x>ob" },
             narrow_element = { "<prefix>oe", "<C-x>oe" },
-            goto_parent = "<C-x><C-g>g",
-            next_heading = "<M-n>",
-            prev_heading = "<M-p>",
+            goto_parent = false,
+            next_heading = "<C-n>",
+            prev_heading = "<C-p>",
             next_sibling = "][",
             prev_sibling = "[]",
-            buffer_goto = "<prefix>.",
+            buffer_goto = false,
             imenu = "gO", -- like gO in help and markdown buffers
             -- todo / priority / tags / properties
             todo_next = "cit",
             todo_prev = "ciT",
             shift_right = "<S-Right>",
             shift_left = "<S-Left>",
-            todo_select = { "<prefix>sT", "<C-x>sT" },
+            todo_select = { "<prefix>st", "<C-x>st" },
             shift_up = "<S-Up>",
             shift_down = "<S-Down>",
             increment = "<prefix><C-a>",
@@ -395,8 +457,8 @@ add_on_event("UIEnter", {
             dblock_update_all = "<prefix>eU",
             column_view = "<prefix>vc",
             -- links
-            insert_link = "<prefix>ili",
-            store_link = "<prefix>ils",
+            insert_link = "<prefix>ill",
+            store_link = false,
             toggle_link_display = "<prefix>ilt",
             next_link = false,
             prev_link = false,
@@ -407,7 +469,7 @@ add_on_event("UIEnter", {
             -- refile / archive / attach
             refile = "<prefix>rr",
             refile_copy = "<prefix>rc",
-            archive_subtree = "<prefix>sas",
+            archive_subtree = "<prefix>saa",
             attach = "<prefix>A",
             -- search / export
             sparse_tree = "<prefix>/",
@@ -470,18 +532,18 @@ add_on_event("UIEnter", {
             agenda = false,
             capture = "<C-x>C",
             store_link = "<C-x>L",
-            clock_goto = "<C-x><C-g>c",
+            clock_goto = "<C-x><C-g><C-c>",
           },
           emacs = {
             -- structure
             insert_heading = "<C-x>ihh",
             insert_todo_heading = "<C-x>ith",
-            ctrl_c_ret = "<C-c><CR>",
+            ctrl_c_ret = "<C-x><CR>",
             ctrl_c_star = "<C-c>*",
             table_recalc_buffer = false, -- also C-u C-u C-c * in a table
             ctrl_c_minus = "<C-c>-",
             ctrl_c_caret = "<C-c>^",
-            toggle_comment = "<C-c>;",
+            toggle_comment = "<C-x>sC",
             insert_structure_template = "<C-x>itb",
             insert_drawer = "<C-x>id",
             insert_footnote = "<C-x>if",
@@ -499,8 +561,8 @@ add_on_event("UIEnter", {
             up_element = "<C-c><C-^>",
             down_element = "<C-c><C-_>",
             transpose_element = "<C-M-t>",
-            next_block = "<C-x><C-g>N",
-            previous_block = "<C-x><C-g>P",
+            next_block = "<C-x><C-g><C-j>",
+            previous_block = "<C-x><C-g><C-k>",
             toggle_fixed_width = "<C-c>:",
             list_make_subtree = "<C-c><C-*>",
             toggle_radio_button = "<C-c><C-x><C-r>",
@@ -509,16 +571,16 @@ add_on_event("UIEnter", {
             -- visibility
             show_branches = "<C-c><C-k>",
             show_children = "<C-c><Tab>",
-            reveal = "<C-c><C-r>",
+            reveal = "<C-x>eR",
             force_cycle_archived = "<C-c><C-Tab>",
             copy_visible = "<C-c><C-x>v",
             -- motion
-            next_heading = "<C-c><C-n>",
-            prev_heading = "<C-c><C-p>",
-            next_sibling = "<C-c><C-f>",
-            prev_sibling = "<C-c><C-b>",
-            goto_parent = "<C-c><C-u>",
-            buffer_goto = "<C-c><C-j>",
+            next_heading = false,
+            prev_heading = false,
+            next_sibling = false,
+            prev_sibling = false,
+            goto_parent = "<C-x><C-g><C-g>",
+            buffer_goto = "<C-x><C-g><C-b>", -- navigate headings across buffers
             -- todo / priority / tags / properties
             todo = "<C-c><C-t>",
             todo_next_sequence = "<C-S-Right>",
@@ -576,22 +638,22 @@ add_on_event("UIEnter", {
             feed_update_all = "<C-c><C-x>g",
             feed_goto_inbox = "<C-c><C-x>G",
             -- links
-            insert_link = "<C-x>ili",
-            open_link_or_entry = "<C-c><C-o>",
+            insert_link = "<C-x>ill",
+            open_link_or_entry = false,
             insert_last_stored_link = "<C-x>ilL",
             insert_all_links = "<C-x>ilA",
             mark_ring_goto = "<C-c>&",
-            next_link = "<C-x><C-g>n",
-            prev_link = "<C-x><C-g>p",
+            next_link = "<C-x><C-g><C-n>",
+            prev_link = "<C-x><C-g><C-p>",
             -- refile / archive / attach / agenda files
             refile = "<C-x>rr",
             refile_copy = "<C-x>rc",
             refile_reverse = "<C-x>rR",
-            archive_subtree = "<C-x>sas",
-            archive_subtree_default = "<C-x>saS",
+            archive_subtree = "<C-x>saa",
+            archive_subtree_default = "<C-x>sad",
             toggle_archive_tag = "<C-x>sag",
-            archive_to_sibling = "<C-x>saA",
-            attach = "<C-c><C-a>",
+            archive_to_sibling = "<C-x>sas",
+            attach = "<C-x>A",
             agenda_file_to_front = "<C-c>[",
             agenda_file_remove = "<C-c>]",
             cycle_agenda_files = { "<C-'>", "<C-,>" },
@@ -676,7 +738,7 @@ add_on_event("UIEnter", {
             later = "f",
             earlier = "b",
             today = "~",
-            goto_date = { "<prefix>oj", "<C-x>oj" },
+            goto_date = { "<prefix>od", "<C-x>od" },
             day_view = { "<prefix>vd", "<C-x>vd" },
             week_view = { "<prefix>vw", "<C-x>vw" },
             fortnight_view = { "<prefix>vt", "<C-x>vt" },
@@ -693,7 +755,7 @@ add_on_event("UIEnter", {
             show_mouse = "<RightMouse>", -- Emacs: mouse-3
             recenter = false,
             delete_other_windows = "<Leader>bK",
-            follow_mode = "<prefix>uF",
+            follow_mode = { "<prefix>uf", "<C-x>uf" },
             tree_to_indirect_buffer = "<C-x>eb",
             todo = { "<prefix>st", "<C-x>st" },
             todo_yesterday = false, -- Emacs: unbound
@@ -719,7 +781,7 @@ add_on_event("UIEnter", {
             clock_out = { "<prefix>sco", "<C-x>sco" },
             clock_cancel = { "<prefix>scC", "<C-x>scC" },
             clock_goto = false,
-            attach = "<C-x><C-a>",
+            attach = "<C-x>A",
             set_effort = { "<prefix>see", "<C-x>se" },
             timer = "<prefix>smm",
             timer_stop = "<prefix>smC",
@@ -731,7 +793,7 @@ add_on_event("UIEnter", {
             archive_default_confirm = { "<prefix>saD", "<C-x>saD" },
             archive_sibling = "<C-x>sas",
             toggle_archive_tag = { "<prefix>sag", "<C-x>sag" },
-            kill = "<C-k>",
+            kill = "<C-x>ex",
             open_link = "<C-x>oo",
             add_note = { "<prefix>sn", "<C-x>sn" },
             log_mode = "<prefix>ul",
@@ -771,8 +833,8 @@ add_on_event("UIEnter", {
             bulk_action = "B",
             next_item = "n",
             prev_item = "p",
-            next_date_line = "<C-c><C-n>",
-            prev_date_line = "<C-c><C-p>",
+            next_date_line = "<C-n>",
+            prev_date_line = "<C-p>",
             forward_block = "<C-Down>",
             backward_block = "<C-Up>",
             drag_line_forward = "<M-Down>",
@@ -784,14 +846,14 @@ add_on_event("UIEnter", {
             phases_of_moon = "M",
             sunrise_sunset = "S",
             holidays = "H",
-            save_all = "<C-x><C-s>",
+            save_all = { "<C-x><C-x>", "<C-x>es" },
             undo = { "<C-_>", "<C-/>", "<C-x>u" }, -- org-agenda-undo (Emacs undo keys)
             capture = false,
             export = { "<prefix>eE", "<C-x>eE" },
             help = "g?",
             show_flagging_note = "?",
-            mobile_pull = "<C-x><CR>g",
-            mobile_push = "<C-x><CR>p",
+            mobile_pull = "<C-x>eP",
+            mobile_push = "<C-x>ep",
           },
           capture = {
             finalize = { "<C-x><C-x>", "<prefix>w", "<C-o>" },

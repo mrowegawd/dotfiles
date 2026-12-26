@@ -11,32 +11,31 @@ local update_col_colorscheme = {
     panelbottomlinenr_fg_alter = 3.5,
     panelsidenormal_bg_alter = -0.75,
     pmenu_fg = -0.15,
-    pmenusel_transparency_bg = 0.08,
     winbar_fg_combine_from = "String",
     winseparator_transparency_fg = -1.25,
-    normalnote_fg_alter = 6,
+
     codeblock_bg_alter = 0.4,
     linenrnote_transparency_fg = 0.6,
   },
   catppuccin = {
-    codeblock_bg_alter = 0.6,
+    codeblock_bg_alter = 0.8,
     floatborder_fg_alter = 1.8,
-    floatborder_transparency_fg = 1,
+    floatborder_transparency_fg = 0.2,
     folded_fg_alter = 0.85,
     folded_fg_combine_intesity = 0.1,
     folded_transparency_bg = 0.05,
     linenr_transparency_fg = 0.15,
     nonetext_transparency_fg = 0.15,
     normalfloat_bg_alter = 1.8,
-    panelbottomlinenr_fg_alter = 2,
-    panelsidenormal_bg_alter = -0.5,
+    panelsidenormal_bg_alter = -0.3,
     pmenu_fg = 0.4,
     pmenu_transparency_bg = 0.25,
-    pmenusel_transparency_bg = 0.08,
-    statuslinetheme_fg_alter = 1.5,
     statuslinetheme_bg_alter = -0.3,
+    statuslinetheme_bg_opacity = 0.12,
+    statuslinetheme_fg_alter = 1.5,
     statuslinetheme_transparency_fg = 0.85,
-    troubleindent_transparency_fg = 0.2,
+    troubleindent_fg_alter = 1.5,
+    troubleindent_transparency_fg = 0.5,
     winbar_fg_alter = 1,
     winbar_fg_combine_from = "PreProc",
     winseparator_alter_fg = -0.5,
@@ -44,8 +43,12 @@ local update_col_colorscheme = {
     zshlines_bg_alter = 3,
     zshlines_fg_alter = 2,
 
+    commentnote_transparency_fg = 0.3,
     linenrnote_transparency_fg = 0.3,
-    normalnote_bg_alter = 0.35,
+    normalnote_bg_alter = -0.3,
+    heading_fg_combine_intensity = 0.4,
+    normalnote_fg_contrast = 0.5,
+
     winseparatornote_transparency_fg = 0.15,
 
     floatborderaiprompt_fg_alter = 2.5,
@@ -53,7 +56,7 @@ local update_col_colorscheme = {
   cendre = {
     codeblock_bg_alter = 0.8,
     floatborder_fg_alter = 0.5,
-    floatborder_transparency_fg = 0.4,
+    floatborder_transparency_fg = 0.7,
     folded_fg_alter = 0.7,
     folded_transparency_bg = 0.1,
     foldsign_fg_alter = 0.1,
@@ -61,26 +64,28 @@ local update_col_colorscheme = {
     nonetext_transparency_fg = 0.15,
     normalfloat_bg_alter = 2.5,
     panelbottomlinenr_fg_alter = 2.5,
-    panelsidenormal_bg_alter = -0.75,
+    panelsidenormal_bg_alter = -0.4,
     pmenu_fg = -0.1,
     pmenu_transparency_bg = 0.25,
-    pmenusel_transparency_bg = 0.1,
     statuslinetheme_bg_alter = -0.35,
+    statuslinetheme_bg_opacity = 0.2,
     statuslinetheme_fg_alter = 2,
+    statuslinetheme_transparency_fg = 0.5,
     winbar_fg_alter = 3,
     winseparator_transparency_fg = 0.45,
 
-    normalnote_bg_alter = 0.7,
     linenrnote_transparency_fg = 0.4,
+    normalnote_fg_contrast = 0.5,
     winseparatornote_transparency_fg = 0.14,
+    commentnote_transparency_fg = 0.5,
 
     floatborderaiprompt_fg_alter = 4,
   },
   everforest = {
     codeblock_bg_alter = 0.65,
     comment_transparency_fg = 0.45,
-    cursorlinebright_bg_alter = 0.7,
-    floatborder_fg_alter = 0.2,
+    cursorlinenotebright_bg_alter = 0.7,
+    floatborder_fg_alter = 0.5,
     folded_fg_alter = 0.85,
     folded_fg_combine_intesity = 0.12,
     folded_transparency_bg = 0.07,
@@ -91,46 +96,51 @@ local update_col_colorscheme = {
     normalfloat_transparency_fg = 0.65,
     orgdirective_fg_alter = 0.3,
     panelbottomcomment_fg_alter = -0.5,
-    panelbottomlinenr_fg_alter = 2,
     panelsidenormal_bg_alter = -0.3,
     pmenu_fg = 0.3,
     pmenu_transparency_bg = 0.25,
-    pmenusel_transparency_bg = 0.08,
     statuslinetheme_bg_alter = -0.35,
+    statuslinetheme_bg_opacity = 0.18,
     statuslinetheme_fg_alter = 2,
-    troubleindent_transparency_fg = 0.17,
+    statuslinetheme_transparency_fg = 0.6,
+    troubleindent_transparency_fg = 0.5,
     winbar_fg_alter = 2,
     winseparator_transparency_fg = 0.35,
     zshlines_transparency_bg = 0.4,
+    heading_fg_combine_intensity = 0.3,
+    normalnote_fg_contrast = 0.5,
 
-    commentnote_fg_alter = 0.25,
+    commentnote_transparency_fg = 0.2,
     linenrnote_fg_alter = 0.8,
     linenrnote_transparency_fg = 0.4,
-    normalnote_bg_alter = 0.4,
+    --
     winseparatornote_transparency_fg = 0.15,
 
     floatborderaiprompt_fg_alter = 2.5,
   },
   gruvbox = {
-    codeblock_bg_alter = 0.5,
-    cursorlinebright_bg_alter = 1,
-    floatborder_fg_alter = 0.45,
+    codeblock_bg_alter = 0.7,
+    cursorlinenotebright_bg_alter = 1,
+    floatborder_fg_alter = 0.5,
+    floatborder_transparency_fg = 0.65,
     folded_fg_alter = 1,
     linenr_transparency_fg = 0.05,
     normalfloat_transparency_bg = 0.7,
     orgdirective_fg_alter = 0.4,
-    panelsidenormal_bg_alter = -0.65,
+    panelsidenormal_bg_alter = -0.35,
     pmenu_fg = 0.12,
     pmenu_transparency_bg = 0.25,
-    pmenusel_transparency_bg = 0.1,
     statuslinetheme_bg_alter = -0.3,
+    statuslinetheme_bg_opacity = 0.13,
     statuslinetheme_fg_alter = 1.5,
-    troubleindent_transparency_fg = 0.25,
+    troubleindent_transparency_fg = 0.55,
     winseparator_transparency_fg = 0.4,
 
+    commentnote_transparency_fg = 0.4,
+    heading_fg_combine_intensity = 0.3,
     linenrnote_transparency_fg = 0.4,
     nontextnote_fg_alter = 0.5,
-    normalnote_fg_alter = 5,
+    normalnote_fg_contrast = 0.4,
     winseparatornote_transparency_fg = 0.12,
 
     floatborderaiprompt_fg_alter = 2.5,
@@ -147,13 +157,10 @@ local update_col_colorscheme = {
     panelbottomlinenr_fg_alter = 3,
     panelsidenormal_bg_alter = -0.65,
     pmenu_fg = -0.1,
-    pmenusel_transparency_bg = 0.1,
     troubleindent_transparency_fg = 0.3,
     winbar_fg_combine_from = "Function",
     zshlines_transparency_bg = 0.6,
 
-    normalnote_fg_alter = 13,
-    normalnote_transparency_fg = 0.8,
     linenrnote_transparency_fg = 0.4,
     nontextnote_fg_alter = 0.1,
     winseparator_transparency_fg = 0.18,
@@ -163,7 +170,6 @@ local update_col_colorscheme = {
   ["ef-dream"] = {
     orgdirective_fg_alter = 0.4,
     pmenu_transparency_bg = 0.3,
-    pmenusel_transparency_bg = 0.1,
     winbar_fg_combine_from = "Function",
     statuslinetheme_fg_alter = 0.2,
     codeblock_bg_alter = 0.4,
@@ -177,43 +183,43 @@ local update_col_colorscheme = {
     folded_transparency_bg = 0.05,
     folded_fg_combine_intesity = 0.1,
 
-    normalnote_fg_alter = 0.8,
-    normalnote_bg_alter = 0.35,
     nontextnote_fg_alter = 0.1,
-    normalnote_transparency_fg = 0.75,
     linenrnote_transparency_fg = 0.3,
   },
   ["ef-cherie"] = {
-    codeblock_bg_alter = 0.85,
+    codeblock_bg_alter = 0.9,
     comment_transparency_fg = 0.38,
-    cursorlinebright_bg_alter = 1.2,
-    floatborder_transparency_fg = 0.28,
+    cursorlinenotebright_bg_alter = 1.2,
+    floatborder_transparency_fg = 0.3,
     folded_fg_alter = 0.5,
     linenr_transparency_fg = 0.05,
     nonetext_transparency_fg = 0.15,
     panelbottomlinenr_fg_alter = 3.5,
-    panelsidenormal_bg_alter = -0.8,
+    panelsidenormal_bg_alter = -0.3,
     statuslinetheme_bg_alter = -0.35,
-    statuslinetheme_transparency_fg = 0.65,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_transparency_fg = 0.4,
     troubleindent_transparency_fg = 0.55,
     winbar_fg_alter = 3.8,
-    winseparator_transparency_fg = 0.2,
+    winseparator_transparency_fg = 0.25,
     zshlines_transparency_bg = 0.75,
 
+    commentnote_transparency_fg = 0.35,
     linenrnote_fg_alter = 1.2,
     linenrnote_transparency_fg = 0.3,
-    normalnote_transparency_fg = 0.9,
-    winseparatornote_transparency_fg = 0.1,
-    normalnote_fg_alter = 14,
     nontextnote_fg_alter = 0.1,
+    heading_fg_combine_intensity = 0.3,
+    normalnote_fg_contrast = 0.4,
+
     orgdirective_fg_alter = 0.4,
+    winseparatornote_transparency_fg = 0.1,
 
     floatborderaiprompt_fg_alter = 2.5,
   },
   intent = {
     codeblock_bg_alter = 0.8,
     floatborder_fg_alter = 1,
-    floatborder_transparency_fg = 0.2,
+    floatborder_transparency_fg = 0.4,
     folded_fg_alter = 1.4,
     folded_fg_combine_intesity = 0.1,
     folded_transparency_bg = 0.04,
@@ -223,6 +229,7 @@ local update_col_colorscheme = {
     panelbottomlinenr_fg_alter = 5,
     panelsidenormal_bg_alter = -0.9,
     pmenu_fg = -0.1,
+    statuslinetheme_bg_opacity = 0.2,
     statuslinetheme_transparency_fg = 0.5,
     troubleindent_transparency_fg = 0.55,
     winbar_fg_alter = 4,
@@ -230,15 +237,15 @@ local update_col_colorscheme = {
     winseparator_transparency_fg = 0.45,
     zshlines_transparency_bg = 0.75,
 
-    normalnote_fg_alter = 11,
-    normalnote_bg_alter = 0.8,
+    commentnote_transparency_fg = 0.4,
+    heading_fg_drop_alter = 2,
     linenrnote_transparency_fg = 0.55,
     winseparatornote_transparency_fg = 0.1,
   },
   jellybeans = {
     codeblock_bg_alter = 1,
     comment_transparency_fg = 0.35,
-    floatborder_transparency_fg = 0.3,
+    floatborder_transparency_fg = 0.25,
     folded_fg_alter = 0.8,
     folded_transparency_bg = 0.07,
     foldsign_fg_alter = -0.1,
@@ -247,36 +254,40 @@ local update_col_colorscheme = {
     normalfloat_bg_alter = 1.2,
     normalfloat_transparency_bg = 0.1,
     panelbottomlinenr_fg_alter = 1.5,
+    panelsidenormal_bg_alter = -0.3,
     pmenu_fg = 0.5,
-    pmenusel_transparency_bg = 0.08,
-    statuslinetheme_transparency_fg = 0.2,
     statuslinetheme_bg_alter = -0.35,
-    troubleindent_transparency_fg = 0.23,
+    statuslinetheme_bg_opacity = 0.2,
+    statuslinetheme_transparency_fg = 0.3,
+    troubleindent_transparency_fg = 0.35,
     winbar_fg_alter = 3,
     winbar_fg_combine_from = "Type",
     winseparator_alter_fg = 0.8,
     winseparator_transparency_fg = 0.7,
     zshlines_transparency_bg = 0.6,
 
+    heading_fg_combine_intensity = 0.3,
+    normalnote_fg_contrast = 0.5,
+    commentnote_transparency_fg = 0.25,
     linenrnote_transparency_fg = 0.4,
-    normalnote_bg_alter = 0.45,
-    normalnote_fg_alter = 4.5,
-    winseparatornote_transparency_fg = 0.12,
+
+    winseparatornote_transparency_fg = 0.13,
   },
   kanagawa = {
     codeblock_bg_alter = 1,
     comment_transparency_fg = 0.5,
     cursorline_bg_alter = 0.3,
-    floatborder_transparency_fg = 0.2,
+    floatborder_transparency_fg = 0.5,
     folded_fg_alter = 0.35,
     folded_transparency_bg = 0.05,
     linenr_transparency_fg = 0.07,
-    normalfloat_bg_alter = 0.4,
+    normalfloat_bg_alter = 0.65,
+    normalfloat_transparency_bg = 0.1,
     orgdirective_fg_alter = 0.7,
+    statuslinetheme_bg_opacity = 0.15,
     panelbottomlinenr_fg_alter = 3,
-    panelsidenormal_bg_alter = -0.8,
+    panelsidenormal_bg_alter = -0.35,
     pmenu_fg = -0.1,
-    pmenusel_transparency_bg = 0.08,
     statuslinetheme_transparency_fg = 0.5,
     troubleindent_transparency_fg = 0.3,
     winbar_fg_alter = 2.85,
@@ -286,19 +297,22 @@ local update_col_colorscheme = {
     zshlines_fg_alter = 1,
     zshlines_transparency_bg = 0.85,
 
+    commentnote_transparency_fg = 0.5,
+    heading_fg_combine_intensity = 0.3,
+    normalnote_fg_contrast = 0.4,
     linenrnote_fg_alter = 1.4,
     linenrnote_transparency_fg = 0.4,
-    normalnote_bg_alter = 0.6,
-    normalnote_transparency_fg = 0.68,
+    normalnote_bg_alter = -0.4,
+
     winseparatornote_transparency_fg = 0.09,
 
     floatborderaiprompt_fg_alter = 6,
   },
   lackluster = {
-    codeblock_bg_alter = 0.9,
+    codeblock_bg_alter = 1.5,
     comment_transparency_fg = 0.4,
     cursorline_bg_alter = 0.4,
-    cursorlinebright_bg_alter = 2.5,
+    cursorlinenotebright_bg_alter = 2.5,
     floatborder_transparency_fg = 0.3,
     folded_fg_alter = -0.5,
     folded_fg_combine_intesity = 0.2,
@@ -306,34 +320,34 @@ local update_col_colorscheme = {
     nonetext_transparency_fg = 0.2,
     normalfloat_bg_alter = 0.35,
     panelbottomlinenr_fg_alter = 8,
-    panelsidenormal_bg_alter = -0.9,
+    panelsidenormal_bg_alter = -0.35,
     pmenu_fg = -0.1,
     pmenu_transparency_bg = 0.55,
-    pmenusel_transparency_bg = 0.06,
     statuslinetheme_bg_alter = -0.8,
-    statuslinetheme_transparency_fg = 0.7,
+    statuslinetheme_bg_opacity = 0.35,
+    statuslinetheme_transparency_fg = 0.5,
     troubleindent_transparency_fg = 0.85,
     winbar_fg_alter = 4.5,
     winbar_fg_combine_from = "Boolean",
-    winseparator_transparency_fg = 0.22,
+    winseparator_transparency_fg = 0.2,
     zshlines_bg_alter = 20,
     zshlines_transparency_bg = 0.3,
     zshprompt_bg_alter = -0.7,
 
     linenrnote_fg_alter = 1.5,
     linenrnote_transparency_fg = 0.35,
-    normalnote_bg_alter = 2.5,
-    normalnote_transparency_fg = 0.67,
+    heading_fg_combine_intensity = 0.3,
+    normalnote_bg_alter = -0.4,
+
     winseparatornote_transparency_fg = 0.12,
 
     floatborderaiprompt_fg_alter = 18,
   },
   luna = {
     Directory = { fg = "#75a1c7", bg = "NONE" },
-    codeblock_bg_alter = 1,
+    codeblock_bg_alter = 1.5,
     comment_transparency_fg = 0.25,
     cursorline_bg_alter = 0.5,
-    floatborder_fg_alter = 0.1,
     folded_fg_alter = -0.4,
     folded_fg_combine_intesity = 0.18,
     folded_transparency_bg = 0.04,
@@ -344,17 +358,16 @@ local update_col_colorscheme = {
     panelsidenormal_bg_alter = -0.5,
     pmenu_fg = -0.1,
     pmenu_transparency_bg = 0.65,
-    pmenusel_transparency_bg = 0.07,
+    statuslinetheme_bg_opacity = 0.15,
     statuslinetheme_transparency_fg = 0.55,
-    troubleindent_transparency_fg = 0.45,
+    troubleindent_transparency_fg = 0.8,
     winbar_fg_alter = 5.5,
     winseparator_transparency_fg = 0.65,
     zshlines_bg_alter = 20,
     zshlines_transparency_bg = 0.3,
 
-    normalnote_bg_alter = 1.5,
-    normalnote_transparency_fg = 0.7,
     orgdirective_fg_alter = 0.3,
+    heading_fg_alter = -1,
     visualnote_bg_alter = 1.5,
     linenrnote_fg_alter = 2.5,
     linenrnote_transparency_fg = 0.25,
@@ -380,8 +393,6 @@ local update_col_colorscheme = {
 
     linenrnote_fg_alter = 1.8,
     linenrnote_transparency_fg = 0.18,
-    normalnote_contrast = 0.05,
-    normalnote_transparency_fg = 0.75,
   },
   techbase = {
     nonetext_transparency_fg = 0.4,
@@ -392,7 +403,6 @@ local update_col_colorscheme = {
     pmenu_transparency_bg = 0.15,
     winbar_fg_alter = 3,
     winbar_fg_combine_from = "Number",
-    pmenusel_transparency_bg = 0.1,
     winseparator_transparency_fg = 0.2,
     comment_transparency_fg = 0.8,
     pmenu_fg = -0.1,
@@ -401,27 +411,26 @@ local update_col_colorscheme = {
     folded_transparency_bg = 0.05,
     folded_fg_combine_intesity = 0.3,
 
-    normalnote_fg_alter = 9,
     linenrnote_transparency_fg = 0.35,
 
     floatborderaiprompt_fg_alter = 2.5,
   },
   ["tokyonight-night"] = {
-    codeblock_bg_alter = 1,
+    nonetext_transparency_fg = 0.3,
+    codeblock_bg_alter = 1.2,
     comment_transparency_fg = 0.45,
-    cursorlinebright_bg_alter = 1.3,
+    cursorlinenotebright_bg_alter = 1.3,
     floatborder_transparency_fg = 0.2,
     folded_fg_alter = 0.8,
     folded_transparency_bg = 0.05,
     foldsign_fg_alter = -0.3,
     linenr_transparency_fg = 0.07,
     panelbottomlinenr_fg_alter = 2.5,
-    panelsidenormal_bg_alter = -0.7,
     pmenu_fg = -0.1,
-    pmenusel_transparency_bg = 0.08,
     statuslinetheme_fg_alter = 4,
-    statuslinetheme_transparency_fg = 0.5,
-    troubleindent_transparency_fg = 0.3,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_bg_alter = -0.6,
+    statuslinetheme_transparency_fg = 0.35,
     winbar_fg_alter = 4,
     winbar_fg_combine_from = "Number",
     winseparator_alter_fg = 0.8,
@@ -432,38 +441,38 @@ local update_col_colorscheme = {
 
     linenrnote_fg_alter = 1,
     linenrnote_transparency_fg = 0.5,
-    normalnote_bg_alter = 0.8,
-    normalnote_fg_alter = 10,
-    normalnote_transparency_fg = 0.7,
+    normalnote_fg_contrast = 0.46,
     winseparatornote_transparency_fg = 0.08,
+    heading_fg_combine_intensity = 0.3,
 
     floatborderaiprompt_fg_alter = 6,
   },
   vscode = {
     codeblock_bg_alter = 0.6,
-    cursorlinebright_bg_alter = 0.8,
-    floatborder_transparency_fg = 0.15,
+    cursorlinenotebright_bg_alter = 0.8,
+    floatborder_transparency_fg = 0.3,
     folded_fg_alter = 1,
     folded_fg_combine_intesity = 0.1,
     folded_transparency_bg = 0.06,
     foldsign_fg_alter = -0.1,
-    linenr_transparency_fg = 0.05,
+    linenr_transparency_fg = 0.04,
     nonetext_transparency_fg = 0.15,
     normalfloat_bg_alter = 0.4,
-    panelsidenormal_bg_alter = -0.6,
+    panelsidenormal_bg_alter = -0.3,
     pmenu_fg = -0.1,
     pmenu_transparency_bg = 0.25,
-    statuslinetheme_fg_alter = 1.5,
     statuslinetheme_bg_alter = -0.3,
+    statuslinetheme_bg_opacity = 0.25,
+    statuslinetheme_fg_alter = 1.5,
     troubleindent_transparency_fg = 0.25,
     winbar_fg_alter = 2.8,
     winbar_fg_combine_from = "String",
-    winseparator_transparency_fg = 0.55,
+    winseparator_transparency_fg = 0.5,
 
-    normalnote_fg_alter = 10,
-    normalnote_bg_alter = 0.45,
-    nontextnote_fg_alter = 1.5,
+    commentnote_transparency_fg = 0.3,
     linenrnote_transparency_fg = 0.3,
+    nontextnote_fg_alter = 1.5,
+    normalnote_fg_contrast = 0.4,
     winseparatornote_transparency_fg = 0.13,
 
     floatborderaiprompt_fg_alter = 3.5,
@@ -471,20 +480,18 @@ local update_col_colorscheme = {
   zenburn = {
     Directory = { fg = "#f2d9a0", bg = "NONE" },
     cursorline_bg_alter = 0.1,
-    cursorlinebright_bg_alter = 0.5,
+    cursorlinenotebright_bg_alter = 0.5,
     floatborder_transparency_fg = 0.3,
     floattitle_bg_from = "Number",
     folded_fg_alter = 0.5,
     folded_transparency_bg = 0.08,
     foldsign_fg_alter = 0.02,
-    fzfluaheadertext_transparency_bg = 0.25,
     linenr_transparency_fg = 0.07,
     normalfloat_bg_alter = 0.2,
     panelbottomlinenr_fg_alter = 1.5,
     panelsidenormal_bg_alter = -0.6,
     pmenu_fg = -0.1,
     pmenu_transparency_bg = 0.1,
-    pmenusel_transparency_bg = 0.2,
     troubleindent_transparency_fg = 0.08,
     winbar_fg_alter = 0.55,
     winbar_fg_combine_from = "String",
@@ -492,9 +499,6 @@ local update_col_colorscheme = {
     zshlines_transparency_bg = 0.31,
     zshprompt_bg_alter = -0.7,
 
-    normalnote_bg_alter = 0.2,
-    normalnote_fg_alter = 30,
-    normalnote_transparency_fg = 0.8,
     nonetext_transparency_fg = 0.3,
     linenrnote_fg_alter = 2,
     linenrnote_transparency_fg = 0.12,
@@ -516,15 +520,14 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     winbar_fg_combine_from = "String",
     winseparator_transparency_fg = 0.04,
 
-    normalnote_bg_alter = 0.5,
-    normalnote_transparency_fg = 0.75,
     linenrnote_fg_alter = 0.7,
     linenrnote_transparency_fg = 0.4,
   }
   update_col_colorscheme["catppuccin"] = {
+    codeblock_bg_alter = 0.55,
     comment_transparency_fg = 0.5,
     floatborder_fg_alter = 3,
-    floatborder_transparency_fg = 0.7,
+    floatborder_transparency_fg = 0.15,
     folded_fg_alter = 0.8,
     foldsign_fg_alter = 0.05,
     linenr_transparency_fg = 0.2,
@@ -533,7 +536,8 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     panelbottomlinenr_fg_alter = 1.4,
     panelsidenormal_bg_alter = -0.5,
     statuslinetheme_bg_alter = -0.3,
-    statuslinetheme_fg_alter = 4,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_fg_alter = 3,
     statuslinetheme_transparency_fg = 0.4,
     troubleindent_fg_alter = 3,
     troubleindent_transparency_fg = 0.6,
@@ -544,56 +548,50 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     zshlines_transparency_bg = 0.4,
     zshlines_transparency_fg = 1,
 
-    normalnote_fg_alter = 11,
-    normalnote_bg_alter = 0.35,
-    normalnote_transparency_fg = 0.9,
     linenrnote_transparency_fg = 0.32,
     winseparatornote_transparency_fg = 0.18,
   }
   update_col_colorscheme["cendre"] = {
-    codeblock_bg_alter = 0.4,
-    cursorlinebright_bg_alter = 0.7,
-    floatborder_transparency_fg = 0.2,
+    codeblock_bg_alter = 0.6,
+    cursorlinenotebright_bg_alter = 0.7,
+    floatborder_transparency_fg = 0.5,
     folded_fg_alter = 1,
-    fzfluasel_alter_bg = 0.5,
     linenr_transparency_fg = 0.04,
     normalfloat_bg_alter = 2,
     normalfloat_transparency_bg = 0.9,
-    panelsidenormal_bg_alter = -0.5,
     statuslinetheme_bg_alter = -0.28,
-    statuslinetheme_fg_alter = 2,
+    statuslinetheme_bg_opacity = 0.18,
+    statuslinetheme_fg_alter = 1.5,
     winbar_fg_alter = 2.5,
     winseparator_transparency_fg = 0.8,
     zshlines_transparency_bg = 0.53,
 
-    normalnote_fg_alter = 10,
     linenrnote_fg_alter = 0.9,
     linenrnote_transparency_fg = 0.4,
     winseparatornote_transparency_fg = 0.18,
   }
   update_col_colorscheme["ef-cherie"] = {
-    codeblock_bg_alter = 0.5,
+    codeblock_bg_alter = 0.8,
     comment_transparency_fg = 0.4,
-    cursorlinebright_bg_alter = 0.9,
-    floatborder_transparency_fg = 0.2,
+    cursorlinenotebright_bg_alter = 0.9,
+    floatborder_transparency_fg = 0.5,
     folded_fg_alter = 1.5,
-    normalfloat_bg_alter = 1,
     folded_transparency_bg = 0.06,
     linenr_transparency_fg = 0.03,
     nonetext_transparency_fg = 0.15,
+    normalfloat_bg_alter = 1,
     normalfloat_transparency_bg = 0.27,
-    statuslinetheme_bg_alter = -0.3,
     panelbottomlinenr_fg_alter = 1,
     panelsidenormal_bg_alter = -0.65,
-    statuslinetheme_fg_alter = 3.5,
+    statuslinetheme_bg_alter = -0.3,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_fg_alter = 2.5,
     winseparator_transparency_fg = 0.35,
     zshlines_bg_alter = 5.5,
 
-    normalnote_fg_alter = 15,
-    normalnote_transparency_fg = 0.85,
-    normalnote_bg_alter = 0.5,
     linenrnote_transparency_fg = 0.55,
-    winseparatornote_transparency_fg = 0.2,
+
+    winseparatornote_transparency_fg = 0.17,
   }
   update_col_colorscheme["ef-dream"] = {
     floatborder_transparency_fg = 0.5,
@@ -606,29 +604,25 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     winbar_fg_combine_from = "Function",
     winseparator_transparency_fg = -0.2,
 
-    normalnote_fg_alter = 8,
-    normalnote_bg_alter = 0.4,
-    normalnote_transparency_fg = 0.9,
     linenrnote_transparency_fg = 0.34,
   }
   update_col_colorscheme["everforest"] = {
-    codeblock_bg_alter = 0.4,
+    codeblock_bg_alter = 0.6,
     comment_transparency_fg = 0.4,
-    floatborder_transparency_fg = 0.15,
+    floatborder_transparency_fg = 0.5,
     folded_fg_alter = 0.8,
     linenr_transparency_fg = 0.05,
     nonetext_transparency_fg = 0.3,
     normalfloat_transparency_bg = 0.5,
-    panelsidenormal_bg_alter = -0.45,
-    statuslinetheme_bg_alter = -0.22,
-    statuslinetheme_fg_alter = 2.25,
+    panelsidenormal_transparency_fg = 0.9,
+    statuslinetheme_bg_alter = -0.25,
+    statuslinetheme_bg_opacity = 0.1,
+    statuslinetheme_fg_alter = 2.8,
     statuslinetheme_transparency_fg = 0.45,
     winseparator_alter_fg = 0.3,
     zshlines_bg_alter = 3,
 
     linenrnote_transparency_fg = 0.25,
-    normalnote_transparency_fg = 0.9,
-    normalnote_bg_alter = 0.4,
   }
   update_col_colorscheme["matrix"] = {
     codeblock_bg_alter = 0.8,
@@ -649,31 +643,27 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
 
     linenrnote_fg_alter = 1.8,
     linenrnote_transparency_fg = 0.18,
-    normalnote_contrast = 0.05,
-    normalnote_transparency_fg = 0.75,
     winseparatornote_transparency_fg = 0.14,
   }
   update_col_colorscheme["gruvbox"] = {
-    codeblock_bg_alter = 0.4,
-    floatborder_transparency_fg = 0.15,
+    codeblock_bg_alter = 0.6,
+    floatborder_transparency_fg = 0.45,
     folded_fg_alter = 0.9,
     linenr_transparency_fg = 0.03,
     normalfloat_transparency_bg = 0.66,
-    statuslinetheme_bg_alter = -0.3,
     orgdirective_fg_alter = 0.4,
-    panelsidenormal_bg_alter = -0.6,
+    statuslinetheme_bg_alter = -0.3,
+    statuslinetheme_bg_opacity = 0.15,
     statuslinetheme_fg_alter = 1.5,
     winseparator_alter_fg = 0.3,
     zshlines_bg_alter = 4.5,
 
     linenrnote_fg_alter = 1.8,
     linenrnote_transparency_fg = 0.18,
-    normalnote_bg_alter = 0.4,
-    normalnote_transparency_fg = 0.75,
   }
   update_col_colorscheme["imli"] = {
     codeblock_bg_alter = 0.4,
-    cursorlinebright_bg_alter = 1,
+    cursorlinenotebright_bg_alter = 1,
     floatborder_transparency_fg = 0.4,
     folded_fg_alter = 1,
     panelsidenormal_bg_alter = -0.7,
@@ -682,16 +672,15 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     zshlines_bg_alter = 4.5,
 
     linenrnote_transparency_fg = 0.3,
-    normalnote_fg_alter = 15,
   }
   update_col_colorscheme["jellybeans"] = {
-    comment_transparency_fg = 0.45,
-    cursorlinebright_bg_alter = 0.7,
-    floatborder_transparency_fg = 0.18,
-    folded_fg_alter = 0.9,
     codeblock_bg_alter = 0.6,
+    comment_transparency_fg = 0.45,
+    cursorlinenotebright_bg_alter = 0.7,
+    floatborder_transparency_fg = 0.5,
+    folded_fg_alter = 0.9,
     normalfloat_transparency_bg = 0.2,
-    panelsidenormal_bg_alter = -0.6,
+    panelsidenormal_bg_alter = -0.3,
     statuslinetheme_bg_alter = -0.25,
     statuslinetheme_fg_alter = 1.8,
     troubleindent_transparency_fg = 0.4,
@@ -703,24 +692,25 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     zshlines_fg_alter = 0.4,
 
     linenrnote_fg_alter = 1.2,
-    normalnote_fg_alter = 10,
     linenrnote_transparency_fg = 0.3,
-    normalnote_transparency_fg = 0.7,
+
     winseparatornote_transparency_fg = 0.15,
   }
   update_col_colorscheme["kanagawa"] = {
-    codeblock_bg_alter = 0.6,
+    codeblock_bg_alter = 0.8,
     comment_transparency_fg = 0.5,
     cursorline_bg_alter = 0.35,
-    cursorlinebright_bg_alter = 2,
-    floatborder_transparency_fg = 0.25,
+    cursorlinenotebright_bg_alter = 2,
+    floatborder_transparency_fg = 0.6,
     folded_fg_alter = 0.8,
     linenr_transparency_fg = 0.03,
-    statuslinetheme_bg_alter = -0.45,
     nonetext_transparency_fg = 0.3,
     orgdirective_fg_alter = 0.25,
     panelbottomlinenr_fg_alter = 3,
-    panelsidenormal_bg_alter = -0.65,
+    panelsidenormal_bg_alter = -0.3,
+    statuslinetheme_bg_alter = -0.45,
+    statuslinetheme_bg_opacity = 0.18,
+    statuslinetheme_fg_alter = 2,
     winbar_fg_alter = 5,
     winbar_fg_combine_from = "Function",
     winseparator_alter_fg = 1.8,
@@ -729,86 +719,82 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
 
     commentnote_transparency_fg = 0.3,
     linenrnote_transparency_fg = 0.4,
-    normalnote_bg_alter = 1,
-    normalnote_transparency_fg = 0.8,
     winseparatornote_transparency_fg = 0.17,
   }
   update_col_colorscheme["intent"] = {
     Directory = { fg = "#89b4fa", bg = "NONE" },
-    codeblock_bg_alter = 0.55,
-    cursorlinebright_bg_alter = 1.4,
-    floatborder_transparency_fg = 0.25,
+    codeblock_bg_alter = 0.7,
+    cursorlinenotebright_bg_alter = 1.4,
+    floatborder_transparency_fg = 0.55,
     folded_fg_alter = 0.8,
     linenr_transparency_fg = 0.04,
     normalfloat_transparency_bg = 0.7,
     normalfloat_transparency_fg = 0.9,
-    panelsidenormal_bg_alter = -0.6,
+    panelsidenormal_bg_alter = -0.3,
+    panelsidenormal_transparency_fg = 0.7,
     statuslinetheme_bg_alter = -0.3,
-    statuslinetheme_transparency_fg = 0.4,
-    troubleindent_transparency_fg = 0.45,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_transparency_fg = 0.45,
+    troubleindent_transparency_fg = 0.85,
     winbar_fg_combine_from = "Boolean",
     winbar_fg_combine_intensity = 1,
     winseparator_transparency_fg = 0.67,
     zshlines_bg_alter = 6,
     zshlines_fg_alter = 1,
 
-    normalnote_fg_alter = 18,
-    normalnote_bg_alter = 0.5,
-    linenrnote_transparency_fg = 0.3,
     commentnote_transparency_fg = 0.3,
+    linenrnote_transparency_fg = 0.3,
+
     winseparatornote_transparency_fg = 0.12,
   }
   update_col_colorscheme["lackluster"] = {
-    codeblock_bg_alter = 0.7,
+    codeblock_bg_alter = 0.8,
     comment_transparency_fg = 0.3,
     cursorline_bg_alter = 0.35,
-    cursorlinebright_bg_alter = 1.8,
-    floatborder_transparency_fg = 0.25,
+    cursorlinenotebright_bg_alter = 1.8,
+    floatborder_transparency_fg = 0.8,
     folded_fg_alter = -0.2,
     folded_transparency_bg = 0.08,
-    fzfluasel_alter_bg = 0.5,
+    linenr_transparency_fg = 0.04,
     nonetext_transparency_fg = 0.2,
     normalfloat_bg_alter = 0.4,
     normalfloat_fg_alter = 20,
     panelbottomlinenr_fg_alter = 2.5,
-    panelsidenormal_bg_alter = 1,
-    statuslinetheme_fg_alter = 3.5,
+    panelsidenormal_bg_alter = -0.2,
+    statuslinetheme_bg_opacity = 0.18,
+    statuslinetheme_fg_alter = 2,
     troubleindent_transparency_fg = 0.6,
     winbar_fg_combine_alter = 30,
     winbar_fg_combine_from = "Boolean",
     winbar_fg_combine_intensity = 0.8,
-    winseparator_transparency_fg = 0.35,
+    winseparator_transparency_fg = 0.4,
     zshlines_bg_alter = 15,
 
     linenrnote_transparency_fg = 0.3,
-    normalnote_bg_alter = 3,
-    normalnote_transparency_fg = 0.8,
     orgdirective_fg_alter = 0.6,
     visualnote_bg_alter = 1.2,
     winseparatornote_transparency_fg = 0.14,
   }
   update_col_colorscheme["luna"] = {
     Directory = { fg = "#75a1c7", bg = "NONE" },
-    codeblock_bg_alter = 0.6,
+    codeblock_bg_alter = 0.7,
     comment_transparency_fg = 0.3,
     cursorline_bg_alter = 0.45,
-    cursorlinebright_bg_alter = 1.45,
-    floatborder_transparency_fg = 0.35,
-    fzfluaheadertext_transparency_bg = 1,
+    cursorlinenotebright_bg_alter = 1.45,
+    floatborder_transparency_fg = 0.8,
     nonetext_transparency_fg = 0.35,
     normalfloat_bg_alter = 2,
     normalfloat_transparency_bg = 0.8,
     panelbottomlinenr_fg_alter = 1.8,
-    panelsidenormal_bg_alter = -0.8,
-    statuslinetheme_fg_alter = 4.5,
-    troubleindent_transparency_fg = 0.85,
+    statuslinetheme_bg_opacity = 0.15,
+    statuslinetheme_fg_alter = 4,
+    troubleindent_transparency_fg = 0.9,
+    winseparator_alter_fg = 0.2,
     winseparator_transparency_fg = 0.9,
     zshlines_bg_alter = 10,
     zshlines_fg_alter = 1,
     zshlines_transparency_fg = 0.95,
 
-    normalnote_bg_alter = 1.5,
-    normalnote_transparency_fg = 0.8,
     linenrnote_transparency_fg = 0.5,
     winseparatornote_transparency_fg = 0.14,
   }
@@ -827,18 +813,14 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
 
     linenrnote_fg_alter = 0.8,
     linenrnote_transparency_fg = 0.35,
-    normalnote_bg_alter = 0.45,
-    normalnote_transparency_fg = 0.7,
   }
   update_col_colorscheme["neogotham"] = {
     zshlines_bg_alter = 0.65,
 
     orgdirective_fg_alter = 0.3,
-    normalnote_bg_alter = 1.5,
     linenrnote_fg_alter = 1,
   }
   update_col_colorscheme["oxocarbon"] = {
-    normalnote_bg_alter = 0.8,
     panelsidenormal_bg_alter = 0.1,
 
     orgdirective_fg_alter = 0.3,
@@ -846,7 +828,6 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
   }
   update_col_colorscheme["nightfox"] = { linenr_fg_alter = 1.2 }
   update_col_colorscheme["rose-pine"] = {
-    normalnote_bg_alter = 1.1,
     orgdirective_fg_alter = 0.3,
 
     panelsidenormal_bg_alter = 0.1,
@@ -856,17 +837,15 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
     nonetext_transparency_fg = 0.4,
     panelsidenormal_bg_alter = 0.1,
     linenrnote_fg_alter = 0.5,
-
-    normalnote_bg_alter = 0.6,
   }
   update_col_colorscheme["tokyonight-night"] = {
-    nonetext_transparency_fg = 0.15,
-    codeblock_bg_alter = 0.5,
+    codeblock_bg_alter = 0.8,
     comment_transparency_fg = 0.5,
-    floatborder_transparency_fg = 0.35,
-    panelbottomlinenr_fg_alter = 0.7,
-    panelsidenormal_bg_alter = -0.6,
-    statuslinetheme_fg_alter = 3.5,
+    floatborder_transparency_fg = 0.6,
+    nonetext_transparency_fg = 0.15,
+    panelbottomlinenr_fg_alter = 3.5,
+    statuslinetheme_bg_opacity = 0.08,
+    statuslinetheme_fg_alter = 2.5,
     winbar_fg_combine_from = "Number",
     winseparator_alter_fg = 1.2,
     winseparator_transparency_fg = 0.57,
@@ -876,62 +855,56 @@ if vim.tbl_contains({ "ghostty-cairo", "ghostty" }, os.getenv "TERMINAL") then
 
     linenrnote_transparency_fg = 0.5,
     orgdirective_fg_alter = 0.5,
-    normalnote_fg_alter = 10,
-    normalnote_transparency_fg = 0.8,
-    normalnote_bg_alter = 1.3,
+
     winseparatornote_transparency_fg = 0.15,
   }
   update_col_colorscheme["tokyonight-storm"] = {
-    normalnote_bg_alter = 0.4,
     linenrnote_fg_alter = 0.55,
   }
   update_col_colorscheme["vscode"] = {
-    codeblock_bg_alter = 0.55,
-    comment_transparency_fg = 0.45,
+    codeblock_bg_alter = 0.65,
+    comment_transparency_fg = 0.55,
     cursorline_bg_alter = 0.15,
-    floatborder_transparency_fg = 0.15,
+    floatborder_transparency_fg = 0.45,
     folded_fg_alter = 0.8,
     foldsign_transparency_bg = 0.8,
     linenr_transparency_fg = 0.04,
     normalfloat_bg_alter = 0.7,
-    panelsidenormal_bg_alter = -0.6,
+    panelsidenormal_bg_alter = -0.3,
+    panelsidenormal_transparency_fg = 0.85,
     statuslinetheme_bg_alter = -0.25,
+    statuslinetheme_bg_opacity = 0.25,
     statuslinetheme_fg_alter = 1.5,
     winbar_fg_alter = 2,
     winbar_fg_combine_from = "String",
     winseparator_alter_fg = 0.26,
 
-    normalnote_bg_alter = 0.3,
-    normalnote_transparency_fg = 0.87,
     linenrnote_fg_alter = 0.95,
+    commentnote_fg_alter = 0.4,
     linenrnote_transparency_fg = 0.32,
     winseparatornote_transparency_fg = 0.2,
   }
   update_col_colorscheme["zenburn"] = {
     Directory = { fg = "#f2d9a0", bg = "NONE" },
-    winbar_fg_alter = 0.2,
-    winbar_fg_combine_from = "String",
-    nonetext_transparency_fg = 0.2,
-    pmenu_transparency_bg = 0.1,
-    cursorline_bg_alter = 0.08,
-    panelbottomlinenr_fg_alter = 0.6,
-    statuslinetheme_fg_alter = 0.32,
     codeblock_bg_alter = 0.2,
-    linenr_transparency_fg = 0.06,
-    pmenusel_transparency_bg = 0.4,
-    winseparator_transparency_fg = -0.25,
-    troubleindent_transparency_fg = 0.08,
-    orgdirective_fg_alter = 0.2,
-    zshlines_transparency_bg = 0.25,
-    normalfloat_bg_alter = 0.15,
+    cursorline_bg_alter = 0.08,
     floattitle_bg_from = "Number",
     folded_fg_alter = 0.6,
+    linenr_transparency_fg = 0.06,
+    nonetext_transparency_fg = 0.2,
+    normalfloat_bg_alter = 0.15,
+    orgdirective_fg_alter = 0.2,
+    panelbottomlinenr_fg_alter = 0.6,
+    pmenu_transparency_bg = 0.1,
+    statuslinetheme_fg_alter = 0.32,
+    troubleindent_transparency_fg = 0.08,
+    winbar_fg_alter = 0.2,
+    winbar_fg_combine_from = "String",
+    winseparator_transparency_fg = -0.25,
+    zshlines_transparency_bg = 0.25,
 
-    normalnote_bg_alter = 0.2,
-    normalnote_fg_alter = 25,
-    normalnote_transparency_fg = 0.9,
-    linenrnote_fg_alter = 0.5,
     commentnote_fg_alter = 0.12,
+    linenrnote_fg_alter = 0.5,
     linenrnote_transparency_fg = 0.5,
   }
 end
@@ -1073,75 +1046,17 @@ local general_overrides = function()
     },
     { StatusLineNC = { inherit = "StatusLine" } },
 
-    -- ────────────────────────────────────────────────────────────────────────────────
-    -- ┏╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┓
-    -- ╏      Ini color untuk statusline yang bekerja untuk component heirline       ╏
-    -- ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
-
     {
-      StatusLineTheme = {
+      FloatTitle = {
+        fg = { from = "Normal", attr = "bg" },
         bg = {
-          from = "Normal",
-          attr = "bg",
-          alter = colors.statuslinetheme_bg_alter or -0.5,
-        },
-        reverse = false,
-      },
-    },
-    {
-      StatusLineTheme = {
-        fg = {
-          from = "StatusLineTheme",
-          attr = "bg",
-          alter = colors.statuslinetheme_fg_alter or 3,
-          contrast = colors.statuslinetheme_contras_fg or 0.15,
-          transparency = colors.statuslinetheme_transparency_fg or 0.8,
-          color = { from = "StatusLineTheme", attr = "bg" },
-        },
-      },
-    },
-    { StatusLineNCTheme = { inherit = "StatusLineTheme" } },
-    -- ────────────────────────────────────────────────────────────────────────────────
-
-    {
-      Pmenu = {
-        fg = {
-          from = "Pmenu",
+          from = colors.floattitle_bg_from or "Boolean",
           attr = "fg",
-          alter = colors.pmenu_fg or 1,
+          combine = { from = "Normal", attr = "fg", alter = -0.5 },
+          combine_mode = "subtract",
+          combine_intensity = 0.5,
         },
-        bg = {
-          from = "Normal",
-          attr = "bg",
-          alter = 2,
-          transparency = colors.pmenu_transparency_bg or 0.2,
-          color = { from = "Normal", attr = "bg" },
-        },
-        reverse = false,
-      },
-    },
-    {
-      PmenuSel = {
-        fg = "NONE",
-        bg = {
-          from = "Statement",
-          attr = "fg",
-          alter = 2,
-          combine = { from = "Boolean", attr = "fg" },
-          combine_mode = "screen",
-          combine_intensity = 0.05,
-          transparency = colors.pmenusel_transparency_bg or 0.05,
-          color = { from = "Pmenu", attr = "bg" },
-        },
-        underline = false,
-        reverse = false,
-      },
-    },
-
-    {
-      PmenuFloatBorder = {
-        bg = { from = "Pmenu", attr = "bg" },
-        fg = { from = "Pmenu", attr = "bg" },
+        bold = true,
       },
     },
 
@@ -1169,28 +1084,14 @@ local general_overrides = function()
     {
       FloatBorder = {
         fg = {
-          from = "WinSeparator",
-          attr = "fg",
-          alter = colors.floatborder_fg_alter or 1,
+          from = "NormalFloat",
+          attr = "bg",
+          alter = colors.floatborder_fg_alter or 1.5,
           transparency = colors.floatborder_transparency_fg or 0.5,
           color = { from = "NormalFloat", attr = "bg" },
         },
         bg = { from = "NormalFloat", attr = "bg" },
         reverse = false,
-      },
-    },
-
-    {
-      FloatTitle = {
-        fg = { from = "Normal", attr = "bg" },
-        bg = {
-          from = colors.floattitle_bg_from or "Boolean",
-          attr = "fg",
-          combine = { from = "Normal", attr = "fg", alter = -0.5 },
-          combine_mode = "subtract",
-          combine_intensity = 0.5,
-        },
-        bold = true,
       },
     },
 
@@ -1209,6 +1110,46 @@ local general_overrides = function()
       },
     },
 
+    {
+      Pmenu = {
+        fg = {
+          from = "Pmenu",
+          attr = "fg",
+          alter = colors.pmenu_fg or 1,
+        },
+        bg = {
+          from = "Normal",
+          attr = "bg",
+          alter = 2,
+          transparency = colors.pmenu_transparency_bg or 0.2,
+          color = { from = "Normal", attr = "bg" },
+        },
+        reverse = false,
+      },
+    },
+    {
+      PmenuSel = {
+        fg = {
+          from = "Normal",
+          attr = "bg",
+        },
+        bg = {
+          from = "FloatTitle",
+          attr = "bg",
+          alter = 0.2,
+        },
+        underline = false,
+        reverse = false,
+        bold = true,
+      },
+    },
+
+    {
+      PmenuFloatBorder = {
+        bg = { from = "Pmenu", attr = "bg" },
+        fg = { from = "Pmenu", attr = "bg" },
+      },
+    },
     {
       Folded = {
         fg = {
@@ -1294,6 +1235,37 @@ local general_overrides = function()
         },
       },
     },
+
+    -- ────────────────────────────────────────────────────────────────────────────────
+    -- ┏╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┓
+    -- ╏      Ini color untuk statusline yang bekerja untuk component heirline       ╏
+    -- ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
+
+    {
+      StatusLineTheme = {
+        bg = {
+          from = "FloatTitle",
+          attr = "bg",
+          opacity = colors.statuslinetheme_bg_opacity or 0.3,
+          alter = colors.statuslinetheme_bg_alter or -0.5,
+        },
+        reverse = false,
+      },
+    },
+    {
+      StatusLineTheme = {
+        fg = {
+          from = "StatusLineTheme",
+          attr = "bg",
+          alter = colors.statuslinetheme_fg_alter or 3,
+          contrast = colors.statuslinetheme_contras_fg or 0.15,
+          transparency = colors.statuslinetheme_transparency_fg or 0.8,
+          color = { from = "StatusLineTheme", attr = "bg" },
+        },
+      },
+    },
+    { StatusLineNCTheme = { inherit = "StatusLineTheme" } },
+    -- ────────────────────────────────────────────────────────────────────────────────
 
     -- ╓─────────────────────────────────────────────────────────────────────────────╖
     -- ║                                    SPELL                                    ║
@@ -1606,21 +1578,37 @@ local general_overrides = function()
     {
       NormalNote = {
         bg = {
-          from = "Normal",
+          from = "StatusLineTheme",
           attr = "bg",
-          alter = colors.normalnote_bg_alter or 0.6,
-          contrast = colors.normalnote_contrast or 0,
+          alter = colors.normalnote_bg_alter or -0.5,
         },
       },
     },
     {
       NormalNote = {
         fg = {
-          from = "Normal",
+          from = "NormalNote",
+          attr = "bg",
+          alter = 13,
+          combine = {
+            from = "Boolean",
+            attr = "fg",
+            alter = 0.5,
+          },
+          combine_mode = "multiply",
+          combine_intensity = 0.8,
+        },
+      },
+    },
+    {
+      NormalNote = {
+        fg = {
+          from = "NormalNote",
           attr = "fg",
-          alter = colors.normalnote_fg_alter or 6,
-          transparency = colors.normalnote_transparency_fg or 0.9,
-          color = { from = "NormalNote", attr = "bg" },
+          combine = { from = "FloatTitle", attr = "bg" },
+          combine_mode = "screen",
+          combine_intensity = 0.5,
+          contrast = colors.normalnote_fg_contrast or 0.2,
         },
       },
     },
@@ -1642,7 +1630,7 @@ local general_overrides = function()
           from = "NormalNote",
           attr = "bg",
           alter = colors.commentnote_fg_alter or 10,
-          transparency = colors.commentnote_transparency_fg or 0.35,
+          transparency = colors.commentnote_transparency_fg or 0.7,
           color = { from = "NormalNote", attr = "bg" },
         },
         italic = true,
@@ -1663,7 +1651,7 @@ local general_overrides = function()
     { CursorLineNote = { bg = { from = "NormalNote", attr = "bg" } } },
     {
       CursorLineNoteBright = {
-        bg = { from = "NormalNote", attr = "bg", alter = colors.cursorlinebright_bg_alter or 0.2 },
+        bg = { from = "NormalNote", attr = "bg", alter = colors.cursorlinenotebright_bg_alter or 0.2 },
       },
     },
     {
@@ -1691,7 +1679,7 @@ local general_overrides = function()
         bold = true,
       },
     },
-    { FoldedNote = { fg = { from = "Error", attr = "fg", alter = 0.2 } } },
+    { FoldedNote = { fg = { from = "NormalNote", attr = "bg", alter = 0.1 } } },
     { FoldedNoteSign = { fg = { from = "LineNrNote", attr = "fg", alter = 0.5 } } },
     {
       FloatBorderNote = {
@@ -1731,17 +1719,7 @@ local general_overrides = function()
       },
     },
     { PmenuNote = { bg = { from = "NormalNote", attr = "bg" } } },
-    {
-      PmenuSelNote = {
-        bg = {
-          from = "NormalNote",
-          attr = "bg",
-          alter = 1,
-          transparency = 0.5,
-          color = { from = "NormalNote", attr = "bg" },
-        },
-      },
-    },
+    { PmenuSelNote = { inherit = "PmenuSel" } },
     {
       WinSeparatorNote = {
         fg = {
@@ -2124,12 +2102,12 @@ local plugins_overrides = function()
     {
       BlinkCmpLabelMatch = {
         fg = {
-          from = "Constant",
-          attr = "fg",
-          combine = { from = "Boolean", attr = "fg", alter = 0.8 },
-          combine_mode = "multiply",
-          combine_intensity = 0.4,
-          contrast = 0.08,
+          from = "PmenuSel",
+          attr = "bg",
+          alter = 0.1,
+          combine = { from = "Constant", attr = "fg", alter = 0.5 },
+          combine_mode = "mix",
+          combine_intensity = 0.9,
         },
         bold = true,
       },
@@ -2246,13 +2224,13 @@ local plugins_overrides = function()
           alter = 1,
           transparency = 0.8,
           color = { from = "FzfLuaFilePart", attr = "bg" },
+          contrast = 0.4,
         },
         bg = {
           from = "FzfLuaNormal",
           attr = "bg",
           alter = 1,
-          transparency = colors.fzfluaheadertext_transparency_bg or 0.6,
-          color = { from = "FzfLuaNormal", attr = "bg" },
+          opacity = 0.1,
         },
       },
     },
@@ -2261,24 +2239,27 @@ local plugins_overrides = function()
         fg = {
           from = "Type",
           attr = "fg",
-          transparency = 0.6,
-          color = { from = "FzfLuaNormal", attr = "bg" },
+          alter = 0.2,
         },
       },
     },
-    { FzfLuaFzfMatchFuzzy = { fg = { from = "BlinkCmpLabelMatch", attr = "fg", alter = 0.1 }, bg = "NONE" } },
+    {
+      FzfLuaFzfMatchFuzzy = {
+        fg = { from = "BlinkCmpLabelMatch", attr = "fg", alter = 0.1 },
+        bg = "NONE",
+        bold = true,
+      },
+    },
     {
       FzfLuaFzfMatch = {
-        fg = { from = "BlinkCmpLabelMatch" },
-        bg = "NONE",
+        fg = { from = "Normal", attr = "bg" },
         bold = true,
       },
     },
 
     {
       FzfLuaSel = {
-        fg = { from = "FzfLuaFilePart", attr = "fg", alter = 0.2 },
-        bg = { from = "PmenuSel", attr = "bg", alter = colors.fzfluasel_alter_bg or 0 },
+        inherit = "PmenuSel",
         bold = true,
       },
     },
@@ -2479,133 +2460,164 @@ local plugins_overrides = function()
     -- ╙─────────────────────────────────────────────────────────────────────────────╜
 
     {
-      ["@markup.heading.1.markdown"] = {
-        fg = { from = "heading1", attr = "fg", alter = 0.6 },
-        bg = "NONE",
-        bold = true,
-      },
-    },
-    {
-      ["@markup.heading.1.markdown_ai"] = {
-        fg = { from = "@markup.heading.1.markdown", attr = "fg" },
-        bg = {
-          from = "heading1",
-          attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
-        },
-        bold = true,
-      },
-    },
-
-    {
-      ["@markup.heading.2.markdown"] = {
-        fg = { from = "heading2", attr = "fg", alter = 0.6 },
-        bg = "NONE",
-        bold = true,
-      },
-    },
-    {
-      ["@markup.heading.2.markdown_ai"] = {
-        fg = { from = "@markup.heading.2.markdown", attr = "fg" },
-        bg = {
-          from = "heading2",
-          attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
-        },
-        bold = true,
-      },
-    },
-    -- Color untuk person `## Me` di codecompanion
-    {
-      ["@markup.heading.2.markdown_ai_person"] = {
-        fg = { from = "NormalAiPrompt", attr = "fg" },
-        bg = {
-          from = "NormalAiPrompt",
+      ["@markup.heading.3.markdown"] = {
+        fg = {
+          from = "Normal",
           attr = "bg",
-          alter = 0.8,
-          transparency = 0.5,
-          color = { from = "NormalAiPrompt", attr = "bg" },
+          alter = colors.heading_fg_alter or 0,
+          combine = { from = "FloatTitle", attr = "bg" },
+          combine_mode = "screen",
+          combine_intensity = colors.heading_fg_combine_intensity or 0.5,
         },
+        bg = "NONE",
         bold = true,
       },
     },
 
     {
       ["@markup.heading.3.markdown"] = {
-        fg = { from = "heading3", attr = "fg", alter = 0.6 },
-        bg = "NONE",
-        bold = true,
-      },
-    },
-    {
-      ["@markup.heading.3.markdown_ai"] = {
-        fg = { from = "@markup.heading.3.markdown", attr = "fg" },
-        bg = {
-          from = "heading3",
+        fg = {
+          from = "@markup.heading.3.markdown",
           attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
+          alter = 2,
         },
-        bold = true,
       },
     },
     {
-      ["@markup.heading.4.markdown"] = {
-        fg = { from = "heading4", attr = "fg", alter = 0.6 },
+      ["@markup.heading.2.markdown"] = {
+        fg = {
+          from = "@markup.heading.3.markdown",
+          attr = "fg",
+          alter = 0.2,
+        },
         bg = "NONE",
         bold = true,
       },
     },
     {
-      ["@markup.heading.4.markdown_ai"] = {
-        fg = { from = "@markup.heading.4.markdown", attr = "fg" },
-        bg = {
-          from = "heading4",
+      ["@markup.heading.1.markdown"] = {
+        fg = {
+          from = "@markup.heading.2.markdown",
           attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
+          alter = 0.2,
+        },
+        bg = "NONE",
+        bold = true,
+      },
+    },
+    {
+      ["@markup.heading.6.markdown"] = {
+        fg = {
+          from = "Normal",
+          attr = "bg",
+          alter = colors.heading_fg_drop_alter or 0,
+          combine = { from = "Error", attr = "fg" },
+          combine_mode = "screen",
+          combine_intensity = 0.5,
+        },
+
+        bg = {
+          from = "NormalNote",
+          attr = "bg",
+          alter = 1,
+          combine = { from = "Boolean", attr = "fg" },
+          combine_mode = "multiply",
+          combine_intensity = 0.5,
         },
         bold = true,
       },
     },
     {
       ["@markup.heading.5.markdown"] = {
-        fg = { from = "heading5", attr = "fg", alter = 0.6 },
+        fg = {
+          from = "@markup.heading.6.markdown",
+          attr = "fg",
+          alter = 0.5,
+        },
+        bg = {
+          from = "@markup.heading.6.markdown",
+          attr = "fg",
+          combine = { from = "NormalNote", attr = "bg" },
+          combine_mode = "multiply",
+          combine_intensity = 0.8,
+        },
+        bold = true,
+      },
+    },
+    {
+      ["@markup.heading.4.markdown"] = {
+        fg = {
+          from = "@markup.heading.5.markdown",
+          attr = "fg",
+          alter = 0.4,
+        },
+        bg = {
+          from = "@markup.heading.5.markdown",
+          attr = "fg",
+          combine = { from = "NormalNote", attr = "bg" },
+          combine_mode = "multiply",
+          combine_intensity = 0.8,
+        },
+        bold = true,
+      },
+    },
+
+    {
+      ["@markup.heading.6.markdown"] = {
+        fg = {
+          from = "@markup.heading.6.markdown",
+          attr = "fg",
+          alter = 1,
+        },
+        bg = {
+          from = "@markup.heading.6.markdown",
+          attr = "bg",
+          alter = -0.2,
+        },
+      },
+    },
+
+    -- Color untuk person `## Me` di codecompanion
+    {
+      ["@markup.heading.2.markdown_ai_person"] = {
+        fg = {
+          from = "@markup.heading.2.markdown",
+          attr = "fg",
+          alter = 0.5,
+        },
         bg = "NONE",
         bold = true,
+      },
+    },
+
+    {
+      ["@markup.heading.1.markdown_ai"] = {
+        inherit = "@markup.heading.1.markdown",
+      },
+    },
+    {
+      ["@markup.heading.2.markdown_ai"] = {
+        inherit = "@markup.heading.2.markdown",
+      },
+    },
+    {
+      ["@markup.heading.3.markdown_ai"] = {
+        inherit = "@markup.heading.3.markdown",
+      },
+    },
+    {
+      ["@markup.heading.4.markdown_ai"] = {
+        inherit = "@markup.heading.4.markdown",
       },
     },
     {
       ["@markup.heading.5.markdown_ai"] = {
-        fg = { from = "@markup.heading.5.markdown", attr = "fg" },
-        bg = {
-          from = "heading5",
-          attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
-        },
-        bold = true,
-      },
-    },
-    {
-      ["@markup.heading.6.markdown"] = {
-        fg = { from = "heading6", attr = "fg", alter = 0.6 },
-        bg = "NONE",
-        bold = true,
+        inherit = "@markup.heading.5.markdown",
       },
     },
     {
       ["@markup.heading.6.markdown_ai"] = {
-        fg = { from = "@markup.heading.6.markdown", attr = "fg" },
-        bg = {
-          from = "heading6",
-          attr = "fg",
-          transparency = 0.05,
-          color = { from = "NormalAiPrompt", attr = "bg" },
-        },
-        bold = true,
+        inherit = "@markup.heading.6.markdown",
       },
     },
 
@@ -2733,7 +2745,10 @@ local plugins_overrides = function()
         fg = {
           from = "Git_yellow",
           attr = "fg",
-          alter = 0.5,
+          alter = 0.8,
+          combine = { from = "FloatTitle", attr = "bg" },
+          combine_mode = "subtract",
+          combine_intensity = 0.4,
         },
         bg = "NONE",
       },
@@ -3067,9 +3082,7 @@ local function set_panel_highlight()
         bg = {
           from = "StatusLineTheme",
           attr = "bg",
-          alter = colors.panelsidenormal_bg_alter or -0.5,
-          transparency = 0.4,
-          color = { from = "Normal", attr = "bg" },
+          alter = colors.panelsidenormal_bg_alter or -0.1,
         },
       },
     },
@@ -3078,7 +3091,7 @@ local function set_panel_highlight()
         fg = {
           from = "Normal",
           attr = "fg",
-          transparency = 0.7,
+          transparency = colors.panelsidenormal_transparency_fg or 0.8,
           color = { from = "PanelSideNormal", attr = "bg" },
         },
       },
@@ -3122,9 +3135,9 @@ local function set_panel_highlight()
     {
       PanelBottomLineNr = {
         fg = {
-          from = "LineNr",
-          attr = "fg",
-          alter = colors.panelbottomlinenr_fg_alter or 0.5,
+          from = "PanelBottomBackground",
+          attr = "bg",
+          alter = colors.panelbottomlinenr_fg_alter or 2,
         },
       },
     },
@@ -3161,7 +3174,7 @@ local function set_panel_highlight()
         bg = {
           from = "PanelBottomNormal",
           attr = "bg",
-          contrast = colors.panelbottomcursorline_contrast or 0.02,
+          contrast = colors.panelbottomcursorline_contrast or 0.05,
         },
         bold = true,
       },
@@ -3387,10 +3400,10 @@ local function set_panel_highlight()
     {
       TroubleIndent = {
         fg = {
-          from = "WinSeparator",
-          attr = "fg",
-          alter = colors.troubleindent_fg_alter or 1,
-          transparency = colors.troubleindent_transparency_fg or 0.35,
+          from = "PanelSideNormal",
+          attr = "bg",
+          alter = colors.troubleindent_fg_alter or 2,
+          transparency = colors.troubleindent_transparency_fg or 0.7,
           color = { from = "PanelSideNormal", attr = "bg" },
         },
         bg = "NONE",
@@ -3491,11 +3504,12 @@ local function set_panel_highlight()
 
     {
       OutlineCurrentParent = {
-        fg = { from = "String", attr = "fg" },
+        fg = { from = "String", attr = "fg", alter = 0.8 },
         bg = {
-          from = "String",
+          from = "TroubleIndent",
           attr = "fg",
-          transparency = 0.1,
+          alter = 0.5,
+          transparency = 0.3,
           color = { from = "PanelBottomNormal", attr = "bg" },
         },
       },

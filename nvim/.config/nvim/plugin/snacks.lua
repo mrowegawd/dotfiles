@@ -391,10 +391,6 @@ add {
           win = {
             input = {
               keys = {
-
-                ["<a-n>"] = { "list_down", mode = { "i", "n" } },
-                ["<a-p>"] = { "list_up", mode = { "i", "n" } },
-
                 ["<a-c>"] = { "toggle_cwd", mode = { "n", "i" } },
                 ["<c-o>"] = { "toggle_hidden", mode = { "i", "n" } },
                 ["<F5>"] = { "toggle_preview", mode = { "i", "n" } },
@@ -408,9 +404,6 @@ add {
             },
             list = {
               keys = {
-                ["<a-n>"] = "list_down",
-                ["<a-p>"] = "list_up",
-
                 ["<F4>"] = "cycle_win",
                 ["<F3>"] = "toggle_maximize",
 
@@ -466,11 +459,11 @@ add {
   },
 }
 
-UtilKey.nnoremap("<c-n>", function()
+UtilKey.nnoremap("<a-n>", function()
   __jump_lsp_mark_githunk()
 end, { desc = "LSP: next -> snack scope, mark, githunk, highlighter" })
 
-UtilKey.nnoremap("<c-p>", function()
+UtilKey.nnoremap("<a-p>", function()
   __jump_lsp_mark_githunk(true)
 end, { desc = "LSP:prev -> snack scope, mark, githunk, highlighter" })
 
@@ -482,18 +475,18 @@ UtilKey.nnoremap("<Leader>ii", function()
   Snacks.picker.icons()
 end)
 
-UtilKey.nnoremap("<C-j>", function()
+UtilKey.nnoremap("<a-j>", function()
   __jump_lsp_mark_githunk(false, true)
 end)
 
-UtilKey.nnoremap("<C-k>", function()
+UtilKey.nnoremap("<a-k>", function()
   __jump_lsp_mark_githunk(true, true)
 end)
 
-UtilKey.nnoremap("<C-x><C-g>k", function()
+UtilKey.nnoremap("<C-x><C-g><C-k>", function()
   jump_scope(true) -- go up
 end, { desc = "Jump: go up scope [snacks.nvim])" })
-UtilKey.nnoremap("<C-x><C-g>j", function()
+UtilKey.nnoremap("<C-x><C-g><C-j>", function()
   jump_scope(false) -- go down
 end, { desc = "Jump: go down scope [snacks.nvim])" })
 

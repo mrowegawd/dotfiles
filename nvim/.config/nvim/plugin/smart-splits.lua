@@ -138,13 +138,14 @@ add_on_event("UIEnter", {
       local smart_split = lazy "smart-splits"
 
       local cmds = {
-        { "<a-h>", smart_split.move_cursor_left, "left" },
+        { "<C-h>", smart_split.move_cursor_left, "left" },
+        { "<C-j>", smart_split.move_cursor_down, "down" },
+        { "<C-k>", smart_split.move_cursor_up, "up" },
+        { "<C-l>", smart_split.move_cursor_right, "right" },
+
         { "<C-x><C-h>", smart_split.move_cursor_left, "left" },
-        { "<a-j>", smart_split.move_cursor_down, "down" },
         { "<C-x><C-j>", smart_split.move_cursor_down, "down" },
-        { "<a-k>", smart_split.move_cursor_up, "up" },
         { "<C-x><C-k>", smart_split.move_cursor_up, "up" },
-        { "<a-l>", smart_split.move_cursor_right, "right" },
         { "<C-x><C-l>", smart_split.move_cursor_right, "right" },
 
         {
@@ -196,7 +197,7 @@ add_on_event("UIEnter", {
       for _, cmd in ipairs(cmds) do
         UtilKey.nnoremap(cmd[1], function()
           cmd[2]()
-        end, { desc = ("Window: %s [smart-split]"):format(cmd[3]) })
+        end, { desc = ("Window: %s [smart-split]"):format(cmd[3]), force = true })
       end
     end,
   },

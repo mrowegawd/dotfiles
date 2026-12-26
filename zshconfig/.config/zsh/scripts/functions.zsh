@@ -455,7 +455,7 @@ run-mark() {
 
   local choice
   choice=$(
-    fzf --height=60% --prompt "Jump to> " \
+    sk --height=60% --prompt "Jump to> " \
       --preview 'eza --long --all --git --color=always --group-directories-first --icons {1}' \
       --preview-window right:50%:nohidden < "$marks"
   )
@@ -473,7 +473,8 @@ run-mark() {
   _zle_fresh_prompt
 }
 zle -N run-mark
-bindkey '^[o' run-mark
+# bindkey '^[o' run-mark # use Alt-o
+bindkey '^o' run-mark # use ctrl-o
 
 # ├─────┤ <Ctrl-z>  empty buffer -> fg, non-empty buffer -> save it first ├───┤
 fg-bg() {

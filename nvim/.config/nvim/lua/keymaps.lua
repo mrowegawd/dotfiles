@@ -10,8 +10,9 @@ local nosilent = { silent = false }
 local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
 
 -- Disable default native multicursor mappings
--- vim.keymap.set({ "n", "x" }, "ZQ", "<Nop>")
+-- vim.keymap.set({ "n" }, "<C-l>", "<Nop>")
 -- vim.keymap.set({ "n", "i", "x" }, "<C-LeftMouse>", "<Nop>")
+-- vim.keymap.set({ "n", "i", "x" }, "<C-l>", "<Nop>")
 
 -- Disable default native scroll window
 -- vim.keymap.set({ "n", "i", "x" }, "<S-CR>", "<Nop>")
@@ -63,16 +64,24 @@ vim.keymap.set("n", keys.next_word, function()
   if word == "" then
     return
   end
-  vim.bo.follow = false -- off during the jump, so only the primary moves
+
   local pos = vim.fn.searchpos([[\<]], "bcn", vim.fn.line ".")
+  if pos[1] == 0 or pos[2] == 0 then
+    return
+  end
+
+  vim.bo.follow = false -- off during the jump, so only the primary moves
   vim.api.nvim_buf_set_extmark(0, mc_ns, pos[1] - 1, pos[2] - 1, {})
+
   -- like `*`, but exact case regardless of 'ignorecase'
   vim.fn.setreg("/", [[\V\C\<]] .. vim.fn.escape(word, [[\]]) .. [[\>]])
   vim.v.searchforward = 1
   vim.cmd "normal! n"
+
   -- wrapped around onto an existing cursor: the primary takes its place
   local r, c = unpack(vim.api.nvim_win_get_cursor(0))
   take_primary(r, c)
+
   vim.bo.follow = true
 end, { desc = "Multicursor: add cursor and go to next match" })
 
@@ -153,7 +162,7 @@ UtilKey.snoremap("hh", function() vim.schedule(function() vim.cmd "nohlsearch" U
 -- ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
 
 --stylua: ignore
-UtilKey.nnoremap("<S-Tab>", function() lazy "utils.fold".cycle_fold_level() end, { desc = "Fold: cycle level (state-aware)" })
+UtilKey.nnoremap("zr", function() lazy "utils.fold".cycle_fold_level() end, { desc = "Fold: cycle level (state-aware)" })
 --stylua: ignore
 UtilKey.nnoremap("zf", function() lazy "utils.fold".focus_current() end, { desc = "Fold: focus current (respect cycle level)" })
 --stylua: ignore
@@ -232,7 +241,7 @@ UtilKey.nnoremap("th", "<CMD>tabprevious<CR>", { desc = "Tab: prev" })
 -- ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
 
 UtilKey.nnoremap("<Leader>bl", "<C-^>", { desc = "Buffer: last buf (alternate)", silent = true })
-UtilKey.nnoremap("<Leader>bw", "<CMD>wincmd =<CR>", { desc = "Buffer: equalize window size", silent = true })
+UtilKey.nnoremap("<Leader>E", "<CMD>wincmd =<CR>", { desc = "Buffer: equalize window size", silent = true })
 
 --stylua: ignore
 UtilKey.nnoremap("<Leader>bK", function() UtilWindow._only() Log.info(IconMisc.checklist .. " Purge buffers") end, { desc = "Buffer: kill/purge other buffers" })
@@ -378,9 +387,9 @@ UtilKey.cabbrev("w;", "update!")
 -- ┗╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍┛
 
 --stylua: ignore
-UtilKey.nnoremap("<a-n>", function() UtilKey.magic_jump() end, { desc = "Scroll: magic jump" })
+UtilKey.nnoremap("<c-n>", function() UtilKey.magic_jump() end, { desc = "Scroll: magic jump" })
 --stylua: ignore
-UtilKey.nnoremap("<a-p>", function() UtilKey.magic_jump(true) end, { desc = "Scroll: magic jump" })
+UtilKey.nnoremap("<c-p>", function() UtilKey.magic_jump(true) end, { desc = "Scroll: magic jump" })
 
 UtilKey.nnoremap(
   "zz",
@@ -567,8 +576,11 @@ UtilKey.nmap("q", "<Nop>")
 
 UtilKey.nnoremap("<Leader>n", function()
   -- convert into lua: "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>",
-  vim.cmd "nohlsearch"
-  vim.cmd "diffupdate"
+
+  vim.cmd "noh"
+  UtilKey.actions.snippet_stop()
+  -- Clear multicursor cursors
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 
   -- clean up vim-highlighter
   if vim.fn.exists "*HiList" == 1 then
@@ -577,13 +589,6 @@ UtilKey.nnoremap("<Leader>n", function()
       vim.cmd "Hi clear"
     end
   end
-
-  UtilKey.actions.snippet_stop()
-
-  -- Clear multicursor cursors
-  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-
-  vim.cmd.redraw { bang = true }
 end, { desc = "Misc: redraw / clear hlsearch / diff update" })
 
 UtilKey.nnoremap("<F1>", function()

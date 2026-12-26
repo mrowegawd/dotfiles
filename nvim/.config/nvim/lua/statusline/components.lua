@@ -136,6 +136,7 @@ local set_conditions = {
 -- ├───────────────────────────────┤ LSP HELPER ├───────────────────────────────┤
 
 local lsp_cache = {}
+local redraw_pending = false
 
 local function update_lsp_cache(buf)
   if not vim.api.nvim_buf_is_valid(buf) then
@@ -189,11 +190,21 @@ local function update_lsp_cache(buf)
   }
 end
 
+local function schedule_redraw()
+  if redraw_pending then
+    return
+  end
+  redraw_pending = true
+
+  vim.schedule(function()
+    redraw_pending = false
+    vim.cmd "redrawstatus"
+  end)
+end
+
 local function refresh_lsp(buf)
   local old = lsp_cache[buf]
-
   update_lsp_cache(buf)
-
   local new = lsp_cache[buf]
 
   if not new then
@@ -201,7 +212,7 @@ local function refresh_lsp(buf)
   end
 
   if not old or old.has_lsp ~= new.has_lsp or table.concat(old.names, "\0") ~= table.concat(new.names, "\0") then
-    vim.cmd.redrawstatus()
+    schedule_redraw()
   end
 end
 
@@ -209,8 +220,8 @@ local lsp_augroup = vim.api.nvim_create_augroup("statusline_lsp_cache", { clear 
 vim.api.nvim_create_autocmd({
   "LspAttach",
   "LspDetach",
-  "BufEnter",
   "FileType",
+  -- "BufEnter",
 }, {
   group = lsp_augroup,
 

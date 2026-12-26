@@ -27,11 +27,11 @@ add {
         gotoLocation = { n = "<enter>" },
         pickHistoryEntry = { n = "<enter>" },
 
-        nextInput = { n = "<C-n>" },
-        prevInput = { n = "<C-p>" },
+        nextInput = { n = "<A-n>" },
+        prevInput = { n = "<A-p>" },
 
-        openNextLocation = { n = "<a-n>" },
-        openPrevLocation = { n = "<a-p>" },
+        openNextLocation = { n = "<C-n>" },
+        openPrevLocation = { n = "<C-p>" },
 
         toggleShowCommand = { n = "<C-x>ui" },
         help = { n = "g?", "<C-x>?" },

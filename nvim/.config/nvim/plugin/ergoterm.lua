@@ -7,7 +7,9 @@ local UtilKey = lazy "utils.map"
 -- Navigation with jump motions.
 add {
   {
-    src = "waiting-for-dev/ergoterm.nvim",
+    -- src = "waiting-for-dev/ergoterm.nvim",
+    src = "MadKuntilanak/ergoterm.nvim",
+    version = "fix/vimifnil-depcreated",
     lazy = true,
     opts = function()
       return {
@@ -22,10 +24,6 @@ local load_egoterm = function()
   lazy("vim-pack").load_now "ergoterm.nvim"
 end
 
--- UtilKey.noremap({ "n", "x", "t" }, "<C-x><C-t>", function()
---   load_egoterm()
---   vim.cmd "TermSelect"
--- end, { desc = "Terminal: term select [ergoterm.nvim]" })
 UtilKey.noremap({ "n", "x", "t" }, "<C-x><C-t>", function()
   load_egoterm()
   vim.cmd "TermNew layout=right"

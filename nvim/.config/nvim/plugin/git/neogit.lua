@@ -72,8 +72,8 @@ add {
           ["<C-a>y"] = "YankSelected",
           ["<C-a>ob"] = "OpenTree",
 
-          ["<C-n>"] = "GoToNextHunkHeader",
-          ["<C-p>"] = "GoToPreviousHunkHeader",
+          ["<a-n>"] = "GoToNextHunkHeader",
+          ["<a-p>"] = "GoToPreviousHunkHeader",
 
           ["R"] = "RefreshBuffer",
           ["<C-x>R"] = "RefreshBuffer",

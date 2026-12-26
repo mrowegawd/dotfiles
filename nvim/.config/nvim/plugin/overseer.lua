@@ -50,12 +50,8 @@ add {
 
           ["<C-u>"] = "keymap.scroll_output_up",
           ["<C-d>"] = "keymap.scroll_output_down",
-          -- ["<A-n>"] = "keymap.scroll_output_up",
-          -- ["<A-p>"] = "keymap.scroll_output_down",
 
           ["P"] = "keymap.toggle_preview",
-          ["<A-p>"] = "keymap.prev_task",
-          ["<A-n>"] = "keymap.next_task",
 
           ["<C-k>"] = false,
           ["<C-j>"] = false,
@@ -64,9 +60,6 @@ add {
           ["<C-n>"] = "keymap.next_task",
 
           ["dd"] = { "keymap.run_action", opts = { action = "dispose" }, desc = "Task: dispose task [overseer]" },
-
-          ["<C-h>"] = false, -- disabled because conflict with move_cursor window
-          ["<C-l>"] = false,
 
           ["q"] = function()
             vim.cmd "OverseerClose"
@@ -96,14 +89,11 @@ add {
             ["<C-s>"] = "Submit",
             ["<C-c>"] = "Cancel",
 
-            ["<Tab>"] = "Next",
-            ["<S-Tab>"] = "Prev",
+            ["<Tab>"] = false,
+            ["<S-Tab>"] = false,
 
-            ["<A-n>"] = "Next",
-            ["<A-p>"] = "Prev",
-
-            ["<C-n>"] = false,
-            ["<C-p>"] = false,
+            ["<C-n>"] = "Next",
+            ["<C-p>"] = "Prev",
 
             ["<C-k>"] = false,
             ["<C-j>"] = false,
@@ -118,11 +108,8 @@ add {
             ["<Tab>"] = "Next",
             ["<S-Tab>"] = "Prev",
 
-            ["<A-n>"] = "Next",
-            ["<A-p>"] = "Prev",
-
-            ["<C-n>"] = false,
-            ["<C-p>"] = false,
+            ["<C-n>"] = "Next",
+            ["<C-p>"] = "Prev",
 
             ["<C-k>"] = false,
             ["<C-j>"] = false,

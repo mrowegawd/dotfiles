@@ -32,6 +32,7 @@ M.base_mapping_clue = {
   { "<Leader>d", group = "debug" },
   { "<Leader>db", group = "breakpoint" },
   { "<Leader>du", group = "toggle" },
+  { "<Leader>dB", group = "breakpoint MORE!" },
 
   { "<Leader>cb", group = "comment-box" },
   { "<Leader>cbs", group = "box sub title" },
@@ -43,6 +44,7 @@ M.base_mapping_clue = {
 
   { "<Leader>g", group = "git" },
   { "<Leader>go", group = "open" },
+  { "<Leader>gd", group = "diffbandit" },
 
   -- { "<Localleader>t", group = "terminals" },
 
@@ -60,6 +62,7 @@ M.base_mapping_clue = {
 
   --- GLOBAL <C-x>..
   { "<C-x>g", group = "git:commands" },
+  { "<C-x>f", group = "find" },
   { "<C-x>F", group = "filter" },
   { "<C-x><C-g>", group = "jump" },
   { "<C-x>u", group = "toggle:commands" },
